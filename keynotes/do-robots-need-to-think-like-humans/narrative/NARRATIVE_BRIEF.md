@@ -12,6 +12,9 @@ Balanced: intellectually engaging, technically credible, visually memorable, and
 ## Central thesis
 We do not need machines that imitate human beings. We need machines that can understand, predict, and act effectively in the physical world. Human-like embodiment is one possible design choice, not the definition of intelligence. World models are promising, but reliable closed-loop physical action remains a hard problem.
 
+## Title interpretation
+The word “think” is deliberately provocative and should not imply that robots need human consciousness or a human-like cognitive architecture. Early in the talk, clarify that the keynote is about functional capabilities: building useful representations of the world, anticipating action consequences, and adapting through feedback. The question is whether those capabilities need to resemble human thinking, not whether machines must reproduce human minds.
+
 ## Narrative arc
 1. **Provocation:** Why are we fascinated by humanoid robots? Does human-like form imply intelligence?
 2. **Reframe:** Moving and recognising are not the same as understanding physical consequences.
