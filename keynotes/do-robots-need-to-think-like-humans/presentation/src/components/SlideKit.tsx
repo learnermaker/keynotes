@@ -1,6 +1,7 @@
 import { createContext, useContext, type CSSProperties, type ReactNode } from 'react';
 import type { SlideDef } from '../deck/types';
 import { SOURCES } from '../data/sources';
+import type { Photo } from '../data/photos';
 
 export interface SlideCtx {
   slide: SlideDef;
@@ -28,89 +29,103 @@ interface RevealProps {
   at: number;
   /** Optional: dim (rather than hide) once the step reaches this value. */
   dimAt?: number;
-  /** Fade only, no upward motion. */
-  fade?: boolean;
-  as?: 'div' | 'span' | 'li' | 'g';
+  as?: 'div' | 'span' | 'li';
   className?: string;
   style?: CSSProperties;
   children: ReactNode;
 }
 
-export function Reveal({ at, dimAt, fade, as = 'div', className = '', style, children }: RevealProps) {
+export function Reveal({ at, dimAt, as = 'div', className = '', style, children }: RevealProps) {
   const step = useStep();
   const hidden = step < at;
   const dimmed = dimAt !== undefined && step >= dimAt;
-  const cls = `reveal ${fade || as === 'g' ? 'fade' : ''} ${hidden ? 'is-hidden' : ''} ${dimmed ? 'dimmed' : ''} ${className}`;
   const Tag = as as 'div';
   return (
-    <Tag className={cls} style={style} aria-hidden={hidden || undefined} inert={hidden || undefined}>
+    <Tag
+      className={`reveal ${hidden ? 'is-hidden' : ''} ${dimmed ? 'dimmed' : ''} ${className}`}
+      style={style}
+      aria-hidden={hidden || undefined}
+      inert={hidden || undefined}
+    >
       {children}
     </Tag>
   );
 }
 
-interface FrameProps {
-  children: ReactNode;
-  /** Hide the standard heading (e.g. the title slide). */
-  bare?: boolean;
-  /** Override the visible title (defaults to slide.title). */
-  title?: ReactNode;
-  /** Extra footer note shown before the citations. */
-  note?: ReactNode;
-  className?: string;
+/** SVG-side equivalent of Reveal: opacity only. */
+export function Show({ at, until, children }: { at: number; until?: number; children: ReactNode }) {
+  const step = useStep();
+  const on = step >= at && (until === undefined || step < until);
+  return (
+    <g style={{ opacity: on ? 1 : 0, transition: 'opacity 240ms ease-out' }} aria-hidden={!on || undefined}>
+      {children}
+    </g>
+  );
 }
 
-/** Standard slide chrome: kicker, title, body and citation footer. */
-export function SlideFrame({ children, bare, title, note, className = '' }: FrameProps) {
-  const { slide, count, isStatic } = useSlide();
+const year = (d: string) => d.slice(-4);
+
+interface FrameProps {
+  children: ReactNode;
+  /** No heading: the slide carries its own typography. */
+  bare?: boolean;
+  /** Override the visible headline (defaults to slide.title). */
+  title?: ReactNode;
+  /** Plain note shown before the citations. */
+  note?: ReactNode;
+  /** Photo credits shown in the footer (CC BY / BY-SA must stay visible). */
+  credits?: Photo[];
+  className?: string;
+  style?: CSSProperties;
+}
+
+/** Slide chrome: optional headline, body, and a quiet footer with notes, credits, citations and page number. */
+export function SlideFrame({ children, bare, title, note, credits, className = '', style }: FrameProps) {
+  const { slide, position, isStatic } = useSlide();
   const cites = (slide.sources ?? []).map((id) => SOURCES[id]).filter(Boolean);
+  const page = slide.section === 'appendix' ? slide.label : position > 1 ? String(position) : '';
+  const parts: ReactNode[] = [];
+  if (note) parts.push(note);
+  if (cites.length) parts.push(cites.map((c) => `${c.short}, ${year(c.date)}`).join('; '));
+  if (credits?.length) parts.push(`Photos: ${credits.map((c) => c.credit).join('; ')}`);
   return (
-    <section
-      className={`slide ${isStatic ? '' : 'animate-in'} ${className}`}
-      aria-roledescription="slide"
-      aria-label={`${slide.label}: ${slide.title}`}
-    >
-      {!bare && (
-        <header className="slide-head">
-          <div>
-            <div className="slide-kicker">
-              <span className="num">{slide.label}</span>
-              <span>{slide.section === 'appendix' ? 'Student appendix' : `of ${String(count).padStart(2, '0')}`}</span>
-              {slide.discipline && <span className="disc">{slide.discipline}</span>}
-            </div>
-            <h1 className="slide-title">{title ?? slide.title}</h1>
-          </div>
-        </header>
-      )}
+    <section className={`slide ${isStatic ? '' : 'animate-in'} ${className}`} style={style} aria-roledescription="slide" aria-label={`${slide.label}: ${slide.title}`}>
+      {!bare && <h1 className="slide-title">{title ?? slide.title}</h1>}
       <div className="slide-body">{children}</div>
       <footer className="slide-foot">
         <div className="cite">
-          {note}
-          {note && cites.length > 0 && ' · '}
-          {cites.length > 0 && (
-            <>
-              {cites.map((c, i) => (
-                <span key={c.id}>
-                  {i > 0 && '; '}
-                  <b>{c.short}</b> ({c.date}) [{c.id}]
-                </span>
-              ))}
-            </>
-          )}
+          {parts.map((p, i) => (
+            <span key={i}>
+              {i > 0 && '. '}
+              {p}
+            </span>
+          ))}
         </div>
-        <div className="brand" aria-hidden>
-          GSIRE 2.0 · AKRASC 4.0
-        </div>
+        <div className="page">{page}</div>
       </footer>
     </section>
   );
 }
 
-/** One of the three signature lines, given special visual emphasis. */
+/** One of the three signature lines. */
 export function KeyLine({ children, size = 64, style }: { children: ReactNode; size?: number; style?: CSSProperties }) {
   return (
-    <p className="keyline" style={{ fontSize: size, margin: 0, ...style }}>
+    <p className="keyline" style={{ fontSize: size, ...style }}>
       {children}
     </p>
+  );
+}
+
+/** A photograph with a plain caption line underneath. */
+export function Figure({ photo, height, caption, fit = 'cover', position = 'center', style }: { photo: Photo; height: number; caption?: ReactNode; fit?: 'cover' | 'contain'; position?: string; style?: CSSProperties }) {
+  return (
+    <figure style={{ margin: 0, ...style }}>
+      <img src={photo.src} alt={photo.alt} style={{ display: 'block', width: '100%', height, objectFit: fit, objectPosition: position }} />
+      {caption && (
+        <figcaption className="small" style={{ marginTop: 12 }}>
+          {caption}
+        </figcaption>
+      )}
+    </figure>
   );
 }

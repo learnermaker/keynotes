@@ -1,99 +1,86 @@
-/* Act 3 — Reality check (slides 10–12). */
+/* Act 3: reality check (slides 10–12). */
 import { Cup, Gripper } from '../../components/Cup';
+import { INK, INK3, InlineArrow } from '../../components/Draw';
 import { FixedArm, Humanoid, MobileManipulator, Specialised } from '../../components/Figures';
-import { ClipChip } from '../../components/MediaSlot';
-import { KeyLine, Reveal, SlideFrame, useStep } from '../../components/SlideKit';
+import { ClipLink } from '../../components/MediaSlot';
+import { KeyLine, Reveal, SlideFrame } from '../../components/SlideKit';
 import { mediaFor } from '../../data/media';
 
 /* ------------------------------------------------------------------ */
-/* 10 — A Convincing Video Can Still Fail in Reality                    */
+/* 10: A convincing video can still fail in reality                     */
 /* ------------------------------------------------------------------ */
 function PlausibleVideo() {
-  // Generated "video": ghost frames of a smooth, successful pick-and-place.
-  const frames = [0, 1, 2, 3, 4];
+  // The generated "video": dashed frames of a smooth, successful pick-and-place.
   return (
     <svg viewBox="0 0 760 300" style={{ width: '100%', height: 300 }} aria-hidden>
-      <line x1={20} y1={262} x2={740} y2={262} stroke="var(--line-2)" strokeWidth={3} />
-      <rect x={560} y={170} width={170} height={14} fill="var(--line-2)" />
-      {frames.map((i) => {
+      <line x1={20} y1={262} x2={740} y2={262} stroke={INK} strokeWidth={2} />
+      <rect x={560} y={170} width={170} height={12} fill="var(--fill)" stroke={INK} strokeWidth={1.5} />
+      {[0, 1, 2, 3, 4].map((i) => {
         const t = i / 4;
         const x = 130 + t * 510;
         const y = 205 - Math.sin(t * Math.PI) * 120 - t * 52;
         return (
           <g key={i} opacity={0.35 + t * 0.65}>
-            <Cup x={x} y={y} scale={0.36} fill={0.4} ghost />
+            <Cup x={x} y={y} scale={0.36} fill={0} ghost />
             <Gripper x={x} y={y + 18} gap={70} scale={0.42} ghost />
           </g>
         );
       })}
-      <text x={20} y={34} className="t-mono" fontSize={18} fill="var(--predict)">
-        ● GENERATED
-      </text>
-      <text x={740} y={34} textAnchor="end" className="t-display" fontSize={26} fontWeight={600} fill="var(--ok)">
-        Looks successful ✓
-      </text>
     </svg>
   );
 }
 
-function ExecutionReality() {
-  const checks = [
-    { q: 'Contact at the right point?', fail: 'Spatial-reasoning error' },
-    { q: 'Gripper reaches the pose?', fail: 'Unreachable / inconsistent geometry' },
-    { q: 'Contact holds under load?', fail: 'Unstable contact prediction' },
-    { q: 'Object deforms plausibly?', fail: 'Non-physical deformation' },
-  ];
-  return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 14, padding: '6px 4px' }}>
-      {checks.map((c) => (
-        <div key={c.q} style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: 16, alignItems: 'baseline', borderBottom: '1px solid var(--line)', paddingBottom: 12 }}>
-          <span style={{ fontSize: 29 }}>{c.q}</span>
-          <span className="mono c-risk" style={{ fontSize: 19 }}>
-            {c.fail}
-          </span>
-        </div>
-      ))}
-    </div>
-  );
-}
+const CHECKS = [
+  { q: 'Does contact happen at the right point?', fail: 'spatial reasoning errors' },
+  { q: 'Can the gripper actually reach that pose?', fail: 'inconsistent geometry' },
+  { q: 'Does the contact hold under load?', fail: 'unstable contact' },
+  { q: 'Does the object deform plausibly?', fail: 'non-physical deformation' },
+];
 
 export function S10Reality() {
   const clip = mediaFor('10')[0];
-  const stages = ['Generated video', 'Extract action sequence', 'Execute in reconstructed simulation', 'Did the task succeed?'];
+  const stages = ['generated video', 'extracted actions', 'reconstructed simulation', 'task success?'];
   return (
-    <SlideFrame note="RoboWM-Bench validates via real-to-sim reconstructed simulation — not a universal real-robot test; findings apply to the tested models and tasks">
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 40 }}>
-        <div className="card" style={{ padding: '20px 26px', borderColor: 'rgba(95,208,255,0.45)' }}>
-          <div className="mono c-predict" style={{ fontSize: 20, letterSpacing: '0.12em' }}>
-            WHAT THE VIDEO SHOWS
-          </div>
+    <SlideFrame note="RoboWM-Bench tests in a real-to-sim reconstruction, not on a real robot. Findings apply to the models and tasks tested">
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 80 }}>
+        <div>
+          <p className="label" style={{ color: 'var(--fg)' }}>
+            What the generated video shows
+          </p>
           <PlausibleVideo />
         </div>
-        <Reveal at={1} className="card" style={{ padding: '20px 26px', borderColor: 'rgba(255,179,71,0.5)' }}>
-          <div className="mono c-physical" style={{ fontSize: 20, letterSpacing: '0.12em', marginBottom: 12 }}>
-            WHAT A REAL ROBOT MUST SATISFY
-          </div>
-          <ExecutionReality />
+        <Reveal at={1}>
+          <p className="label" style={{ color: 'var(--fg)', marginBottom: 14 }}>
+            What a real robot has to satisfy
+          </p>
+          <table style={{ borderCollapse: 'collapse', width: '100%' }}>
+            <tbody>
+              {CHECKS.map((c) => (
+                <tr key={c.q} style={{ borderTop: '1.5px solid var(--rule)' }}>
+                  <td style={{ fontSize: 28, padding: '12px 0' }}>{c.q}</td>
+                  <td className="small" style={{ textAlign: 'right', padding: '12px 0 12px 20px', whiteSpace: 'nowrap' }}>
+                    {c.fail}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </Reveal>
       </div>
 
-      <Reveal at={2} style={{ marginTop: 28 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-          <span className="tag research">RoboWM-Bench</span>
+      <Reveal at={2} style={{ marginTop: 26 }}>
+        <p style={{ fontSize: 28, margin: 0, display: 'flex', alignItems: 'center', flexWrap: 'wrap' }}>
+          <span style={{ fontWeight: 600, marginRight: 22 }}>RoboWM-Bench tests this:</span>
           {stages.map((s, i) => (
-            <span key={s} style={{ display: 'contents' }}>
-              {i > 0 && <span className="muted" style={{ fontSize: 30 }}>→</span>}
-              <span style={{ fontSize: 26, padding: '10px 18px', borderRadius: 12, background: 'var(--ink-3)', border: '1.5px solid var(--line-2)', color: i === 3 ? 'var(--physical)' : undefined }}>
-                {s}
-              </span>
+            <span key={s} style={{ display: 'inline-flex', alignItems: 'center' }}>
+              {i > 0 && <InlineArrow w={36} />}
+              {s}
             </span>
           ))}
-        </div>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 16, gap: 24 }}>
-          <p style={{ fontSize: 27, margin: 0, color: 'var(--muted)' }}>
-            The authors report that reliable, physically executable behaviour <span style={{ color: 'var(--paper)' }}>remains difficult</span> for the tested models and tasks.
-          </p>
-          {clip && <ClipChip clip={clip} />}
+        </p>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 12, gap: 24 }}>
+          <p className="label">The authors report that physically executable behaviour remains difficult for the models they tested.</p>
+          {clip && <ClipLink clip={clip} />}
         </div>
       </Reveal>
 
@@ -107,47 +94,50 @@ export function S10Reality() {
 }
 
 /* ------------------------------------------------------------------ */
-/* 11 — Do World Models Actually Make Better Robots?                    */
+/* 11: Do world models actually make better robots?                     */
 /* ------------------------------------------------------------------ */
-function Dots({ n, cols, color, size = 18, gap = 9 }: { n: number; cols: number; color: string; size?: number; gap?: number }) {
-  const rows = Math.ceil(n / cols);
-  const pitch = size + gap;
+/** A plain proportional bar: one hairline box per benchmark, filled for the ones counted. */
+function Tally({ n, of }: { n: number; of: number }) {
+  const pitch = 8;
   return (
-    <svg width={cols * pitch} height={rows * pitch} aria-hidden>
-      {Array.from({ length: n }, (_, i) => (
-        <circle key={i} cx={(i % cols) * pitch + size / 2} cy={Math.floor(i / cols) * pitch + size / 2} r={size / 2} fill={color} />
-      ))}
+    <svg width={of * pitch} height={34} aria-hidden style={{ display: 'block' }}>
+      <rect x={0.75} y={0.75} width={of * pitch - 1.5} height={32.5} fill="none" stroke={INK3} strokeWidth={1.5} />
+      <rect x={0} y={0} width={n * pitch} height={34} fill={INK} />
     </svg>
   );
 }
 
 export function S11Evidence() {
   const rows = [
-    { at: 0, n: 160, label: 'evaluation benchmarks surveyed', col: 'var(--line-2)', num: 'var(--paper)' },
-    { at: 1, n: 11, label: 'explicitly compare VLA vs world models', col: 'var(--violet)', num: 'var(--violet)' },
-    { at: 2, n: 4, label: 'connect prediction to executed action', col: 'var(--physical)', num: 'var(--physical)' },
+    { at: 0, n: 160, label: 'evaluation benchmarks surveyed' },
+    { at: 1, n: 11, label: 'explicitly compare VLAs with world models' },
+    { at: 2, n: 4, label: 'connect prediction to an executed action' },
   ];
   return (
-    <SlideFrame note="Counts from Jena et al.'s benchmark taxonomy — not a census of all robotics evaluations">
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+    <SlideFrame note="Counts from the benchmark taxonomy in Jena et al. Not a census of all robotics evaluation">
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 30 }}>
         {rows.map((r) => (
           <Reveal key={r.n} at={r.at} dimAt={4}>
-            <div style={{ display: 'grid', gridTemplateColumns: '220px 1fr', alignItems: 'center', gap: 32 }}>
-              <span style={{ fontFamily: 'var(--f-display)', fontSize: r.n === 160 ? 120 : 96, fontWeight: 600, color: r.num, lineHeight: 1, textAlign: 'right' }}>{r.n}</span>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                <Dots n={r.n} cols={40} color={r.col} />
-                <span style={{ fontSize: 32 }}>{r.label}</span>
+            <div style={{ display: 'grid', gridTemplateColumns: '200px 1fr', alignItems: 'center', gap: 36 }}>
+              <span className="statement" style={{ fontSize: 96, textAlign: 'right', fontVariantNumeric: 'lining-nums' }}>
+                {r.n}
+              </span>
+              <div>
+                <Tally n={r.n} of={160} />
+                <p className="text" style={{ marginTop: 8 }}>
+                  {r.label}
+                </p>
               </div>
             </div>
           </Reveal>
         ))}
       </div>
-      <Reveal at={3} dimAt={4} style={{ marginTop: 22 }}>
-        <p style={{ fontFamily: 'var(--f-display)', fontSize: 46, fontWeight: 600, margin: 0 }}>
-          The advantage is <span className="c-physical">not yet settled.</span>
+      <Reveal at={3} dimAt={4} style={{ marginTop: 26 }}>
+        <p className="statement" style={{ fontSize: 44 }}>
+          The advantage is not yet settled.
         </p>
-        <p className="muted" style={{ fontSize: 25, margin: '6px 0 0' }}>
-          Better experiments: matched tasks, strong baselines. Measure completed tasks, recovery, safety and robustness — not just prediction quality.
+        <p className="label" style={{ marginTop: 6 }}>
+          Better experiments use matched tasks and strong baselines, and measure completed tasks, recovery and safety.
         </p>
       </Reveal>
       <Reveal at={4} style={{ marginTop: 30 }}>
@@ -160,65 +150,49 @@ export function S11Evidence() {
 }
 
 /* ------------------------------------------------------------------ */
-/* 12 — Physical Intelligence Is a Systems Problem                      */
+/* 12: Physical intelligence is a systems problem                       */
 /* ------------------------------------------------------------------ */
 const LAYERS = [
-  { k: 'State and perception', d: 'The robot never sees the whole state.', col: 'var(--predict)' },
-  { k: 'Prediction and uncertainty', d: 'Predictions can be wrong; uncertainty must be handled.', col: 'var(--violet)' },
-  { k: 'Contact and embodiment', d: 'Force, friction, compliance, touch and morphology.', col: 'var(--physical)' },
-  { k: 'Safety, feedback and recovery', d: 'Notice divergence, adapt or stop — and recover.', col: 'var(--risk)' },
+  { k: 'Perception', d: 'The robot never sees the whole state.' },
+  { k: 'Prediction', d: 'Predictions can be wrong; uncertainty must be handled.' },
+  { k: 'Contact', d: 'Force, friction, compliance, touch, the shape of the body.' },
+  { k: 'Recovery', d: 'Notice when reality diverges, then adapt or stop safely.' },
 ];
 
 export function S12Systems() {
-  const step = useStep();
-  const card = (i: number) => {
-    const l = LAYERS[i];
-    return (
-      <Reveal at={i + 1} className="card" style={{ borderLeft: `6px solid ${l.col}`, padding: '26px 30px' }}>
-        <div style={{ fontFamily: 'var(--f-display)', fontSize: 36, fontWeight: 600, color: l.col }}>{l.k}</div>
-        <div style={{ fontSize: 27, marginTop: 8, lineHeight: 1.3 }}>{l.d}</div>
-      </Reveal>
-    );
-  };
   return (
     <SlideFrame>
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 420px 1fr', gap: 36, alignItems: 'center' }}>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 28 }}>
-          {card(0)}
-          {card(2)}
-        </div>
-        <svg viewBox="-210 -230 420 440" style={{ width: '100%', height: 440 }} role="img" aria-label="A gripper holding a cup, surrounded by four interlocking rings for perception, prediction, contact and safety.">
-          {LAYERS.map((l, i) => (
-            <circle
-              key={l.k}
-              cx={[-50, 50, -50, 50][i]}
-              cy={[-50, -50, 50, 50][i]}
-              r={150}
-              fill="none"
-              stroke={l.col}
-              strokeWidth={4}
-              opacity={step >= i + 1 ? 0.85 : 0.08}
-              style={{ transition: 'opacity 500ms' }}
-            />
-          ))}
-          <Cup x={0} y={20} scale={0.55} fill={0.5} />
-          <Gripper x={0} y={40} gap={84} scale={0.6} color="var(--paper)" />
+      <div style={{ display: 'grid', gridTemplateColumns: '380px 1fr', gap: 80, alignItems: 'center' }}>
+        <svg viewBox="-190 -220 380 400" style={{ width: '100%', height: 400 }} role="img" aria-label="A gripper holding a cup: the thing every layer has to get right.">
+          <Cup x={0} y={20} scale={0.9} fill={0.5} />
+          <Gripper x={0} y={52} gap={136} scale={0.95} />
+          <line x1={-170} y1={96} x2={170} y2={96} stroke={INK} strokeWidth={2} />
         </svg>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 28 }}>
-          {card(1)}
-          {card(3)}
+        <div>
+          {LAYERS.map((l, i) => (
+            <Reveal key={l.k} at={i + 1}>
+              <div style={{ display: 'grid', gridTemplateColumns: '280px 1fr', gap: 32, alignItems: 'baseline', borderTop: '1.5px solid var(--rule)', padding: '20px 0' }}>
+                <span className="statement" style={{ fontSize: 40 }}>
+                  {l.k}
+                </span>
+                <span className="text" style={{ fontSize: 30 }}>
+                  {l.d}
+                </span>
+              </div>
+            </Reveal>
+          ))}
         </div>
       </div>
-      <Reveal at={5} style={{ marginTop: 30 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 40, borderTop: '1.5px solid var(--line)', paddingTop: 22 }}>
+      <Reveal at={5} style={{ marginTop: 34 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 48, borderTop: '1.5px solid var(--rule)', paddingTop: 24 }}>
           <svg viewBox="0 0 900 130" style={{ width: 640, height: 92 }} aria-hidden>
             <Humanoid x={110} y={125} scale={0.27} />
             <MobileManipulator x={330} y={125} scale={0.42} />
             <FixedArm x={560} y={125} scale={0.38} />
             <Specialised x={780} y={125} scale={0.42} />
           </svg>
-          <p style={{ fontFamily: 'var(--f-display)', fontSize: 40, fontWeight: 600, margin: 0 }}>
-            The best body <span className="c-physical">depends on the job.</span>
+          <p className="statement" style={{ fontSize: 42 }}>
+            The best body depends on the job.
           </p>
         </div>
       </Reveal>

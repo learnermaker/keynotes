@@ -1,0 +1,275 @@
+[
+ {
+  "title": "Atlas frontview 2013.jpg",
+  "sub": "robotics",
+  "file": "images/robotics/atlas-humanoid-darpa-2013.jpg",
+  "slides": "1,2",
+  "why": "Humanoid embodiment: early Atlas research platform (2013, not current Atlas)",
+  "page": "https://commons.wikimedia.org/wiki/File:Atlas_frontview_2013.jpg",
+  "lic": "Public domain",
+  "licurl": "",
+  "artist": "DARPA",
+  "credit": "Website / image",
+  "date": "2013",
+  "orig": [
+   3738,
+   5147
+  ],
+  "resized": true,
+  "bytes": 5804072,
+  "src": "https://upload.wikimedia.org/wikipedia/commons/8/81/Atlas_frontview_2013.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "mime": "image/jpeg"
+ },
+ {
+  "title": "Spot Robot Dog Web Summit 2025 (54919262503).jpg",
+  "sub": "robotics",
+  "file": "images/robotics/spot-quadruped-web-summit-2025.jpg",
+  "slides": "2",
+  "why": "Quadruped embodiment (Boston Dynamics Spot)",
+  "page": "https://commons.wikimedia.org/wiki/File:Spot_Robot_Dog_Web_Summit_2025_%2854919262503%29.jpg",
+  "lic": "CC BY 4.0",
+  "licurl": "https://creativecommons.org/licenses/by/4.0",
+  "artist": "Web Summit",
+  "credit": "DSC_1825",
+  "date": "2025-11-12",
+  "orig": [
+   4808,
+   3305
+  ],
+  "resized": true,
+  "bytes": 1192752,
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Spot_Robot_Dog_Web_Summit_2025_%2854919262503%29.jpg/3840px-Spot_Robot_Dog_Web_Summit_2025_%2854919262503%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "mime": "image/jpeg"
+ },
+ {
+  "title": "Humanoid robot at Science Square Tsukuba.jpg",
+  "sub": "robotics",
+  "file": "images/robotics/humanoid-tsukuba.jpg",
+  "slides": "2",
+  "why": "Generic humanoid in a public setting",
+  "page": "https://commons.wikimedia.org/wiki/File:Humanoid_robot_at_Science_Square_Tsukuba.jpg",
+  "lic": "CC0",
+  "licurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "artist": "Syced",
+  "credit": "Own work",
+  "date": "10 February 2024 (according to Exif data)",
+  "orig": [
+   3072,
+   4080
+  ],
+  "resized": true,
+  "bytes": 3668038,
+  "src": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Humanoid_robot_at_Science_Square_Tsukuba.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "mime": "image/jpeg"
+ },
+ {
+  "title": "StockholmOptimusLeft01.jpg",
+  "sub": "robotics",
+  "file": "images/robotics/optimus-humanoid-stockholm.jpg",
+  "slides": "2,12",
+  "why": "Humanoid prototype on display (not a deployment)",
+  "page": "https://commons.wikimedia.org/wiki/File:StockholmOptimusLeft01.jpg",
+  "lic": "Public domain",
+  "licurl": "",
+  "artist": "Ulkl",
+  "credit": "Ulf Klingström",
+  "date": "2024-05-13",
+  "orig": [
+   3456,
+   5184
+  ],
+  "resized": true,
+  "bytes": 4504274,
+  "src": "https://upload.wikimedia.org/wikipedia/commons/8/8f/StockholmOptimusLeft01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "mime": "image/jpeg"
+ },
+ {
+  "title": "Robonaut 2 working.jpg",
+  "sub": "robotics",
+  "file": "images/robotics/robonaut2-working-nasa.jpg",
+  "slides": "2,12,14",
+  "why": "Humanoid upper body doing a manipulation task",
+  "page": "https://commons.wikimedia.org/wiki/File:Robonaut_2_working.jpg",
+  "lic": "Public domain",
+  "licurl": "",
+  "artist": "Robert Markowitz",
+  "credit": "[1] on Robonaut 2 Gallery",
+  "date": "2009-07-28",
+  "orig": [
+   4256,
+   2832
+  ],
+  "resized": true,
+  "bytes": 480562,
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Robonaut_2_working.jpg/3840px-Robonaut_2_working.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "mime": "image/jpeg"
+ },
+ {
+  "title": "NIST Dexterous Manipulation Testbed (9502902636).jpg",
+  "sub": "mechanical",
+  "file": "images/mechanical/nist-dexterous-manipulation-testbed.jpg",
+  "slides": "3,14",
+  "why": "Dexterous robotic hand/arm manipulation testbed",
+  "page": "https://commons.wikimedia.org/wiki/File:NIST_Dexterous_Manipulation_Testbed_%289502902636%29.jpg",
+  "lic": "Public domain",
+  "licurl": "",
+  "artist": "National Institute of Standards and Technology",
+  "credit": "NIST Dexterous Manipulation Testbed",
+  "date": "2013-07-10 13:45",
+  "orig": [
+   3200,
+   2097
+  ],
+  "resized": true,
+  "bytes": 1885011,
+  "src": "https://upload.wikimedia.org/wikipedia/commons/d/de/NIST_Dexterous_Manipulation_Testbed_%289502902636%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "mime": "image/jpeg"
+ },
+ {
+  "title": "Shadow Hand Bulb large.jpg",
+  "sub": "mechanical",
+  "file": "images/mechanical/shadow-hand-bulb.jpg",
+  "slides": "3,13,14",
+  "why": "Tendon-driven dexterous hand holding a light bulb: contact and compliance",
+  "page": "https://commons.wikimedia.org/wiki/File:Shadow_Hand_Bulb_large.jpg",
+  "lic": "CC BY-SA 3.0",
+  "licurl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "artist": "Richard Greenhill and Hugo Elias (myself) of the Shadow Robot Company",
+  "credit": "http://www.shadowrobot.com/media/pictures.shtml",
+  "date": "2007-01-09",
+  "orig": [
+   2560,
+   3840
+  ],
+  "resized": false,
+  "bytes": 601751,
+  "src": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Shadow_Hand_Bulb_large.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "mime": "image/jpeg"
+ },
+ {
+  "title": "CONFORMAL ROBOTIC GRIPPER- JOHN VRANISH - DPLA - 19071efe43e237f6c58d73a76a464e1f.jpg",
+  "sub": "mechanical",
+  "file": "images/mechanical/nasa-conformal-gripper.jpg",
+  "slides": "13,14",
+  "why": "Compliant gripper conforming to an object",
+  "page": "https://commons.wikimedia.org/wiki/File:CONFORMAL_ROBOTIC_GRIPPER-_JOHN_VRANISH_-_DPLA_-_19071efe43e237f6c58d73a76a464e1f.jpg",
+  "lic": "Public domain",
+  "licurl": "",
+  "artist": "Chris Gunn",
+  "credit": "This file was contributed to Wikimedia Commons by National Archives and Records Administration as part of a cooperation project. The donation was facilitated by the Digital Public Library of America, via its partner Digital Public Library of America.\nRecord in source catalog\nDPLA identifier: 19071efe43e237f6c58d73a76a464e1f\nNational Archives Identifier: 18400688",
+  "date": "11 August 2006",
+  "orig": [
+   2982,
+   1981
+  ],
+  "resized": true,
+  "bytes": 3703041,
+  "src": "https://upload.wikimedia.org/wikipedia/commons/f/f0/CONFORMAL_ROBOTIC_GRIPPER-_JOHN_VRANISH_-_DPLA_-_19071efe43e237f6c58d73a76a464e1f.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "mime": "image/jpeg"
+ },
+ {
+  "title": "FANUC 6-axis welding robots.jpg",
+  "sub": "industrial",
+  "file": "images/industrial/fanuc-welding-robots-line.jpg",
+  "slides": "12",
+  "why": "Real industrial robot arms in production (non-humanoid deployment)",
+  "page": "https://commons.wikimedia.org/wiki/File:FANUC_6-axis_welding_robots.jpg",
+  "lic": "CC BY 3.0",
+  "licurl": "https://creativecommons.org/licenses/by/3.0",
+  "artist": "Phasmatisnox",
+  "credit": "Own work",
+  "date": "2009-05-27",
+  "orig": [
+   2048,
+   1536
+  ],
+  "resized": false,
+  "bytes": 901361,
+  "src": "https://upload.wikimedia.org/wikipedia/commons/9/9b/FANUC_6-axis_welding_robots.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "mime": "image/jpeg"
+ },
+ {
+  "title": "Fanuc LR Mate 200iD 7L aka “Roberta” counts meds and fills prescriptions Luke AFB.jpg",
+  "sub": "industrial",
+  "file": "images/industrial/fanuc-lr-mate-pharmacy-luke-afb.jpg",
+  "slides": "2,12",
+  "why": "Industrial arm repurposed for a real-world pick-and-place task",
+  "page": "https://commons.wikimedia.org/wiki/File:Fanuc_LR_Mate_200iD_7L_aka_%E2%80%9CRoberta%E2%80%9D_counts_meds_and_fills_prescriptions_Luke_AFB.jpg",
+  "lic": "Public domain",
+  "licurl": "",
+  "artist": "Caleb F. Butler",
+  "credit": "This image was released by the United States Air Force with the ID 210715-F-XS817-0247 (next).\nThis tag does not indicate the copyright status of the attached work. A normal copyright tag is still required. See Commons:Licensing.\n\n\nالعربية ∙ বাংলা ∙ \nBahasa Indonesia ∙ \nBahaso Jambi ∙ \nDeutsch ∙ Deutsch (Sie-Form) ∙ English ∙ español ∙ euskara ∙ فارسی ∙ français ∙ italiano ∙ 日本語 ∙ 한국어 ∙ македонски ∙ മലയാളം ∙ Plattdüütsch ∙ Nederlands ∙ polski ∙ پښتو ∙ português ∙ русский ∙ slovenščina ∙ svenska ∙ Türkçe ∙ українська ∙ 简体中文 ∙ 繁體中文 ∙ +/−",
+  "date": "2021-07-15",
+  "orig": [
+   6900,
+   4929
+  ],
+  "resized": true,
+  "bytes": 1834139,
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Fanuc_LR_Mate_200iD_7L_aka_%E2%80%9CRoberta%E2%80%9D_counts_meds_and_fills_prescriptions_Luke_AFB.jpg/3840px-Fanuc_LR_Mate_200iD_7L_aka_%E2%80%9CRoberta%E2%80%9D_counts_meds_and_fills_prescriptions_Luke_AFB.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "mime": "image/jpeg"
+ },
+ {
+  "title": "UR16e robot arm.png",
+  "sub": "industrial",
+  "file": "images/industrial/universal-robots-ur16e-cobot.png",
+  "slides": "2,12,16",
+  "why": "Collaborative robot arm (safety-oriented design)",
+  "page": "https://commons.wikimedia.org/wiki/File:UR16e_robot_arm.png",
+  "lic": "CC BY-SA 4.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "artist": "Auledas",
+  "credit": "Own work",
+  "date": "2020-02-17",
+  "orig": [
+   8605,
+   6963
+  ],
+  "resized": true,
+  "bytes": 10304332,
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/UR16e_robot_arm.png/3840px-UR16e_robot_arm.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "mime": "image/png"
+ },
+ {
+  "title": "Moscow, Valovaya 8c1, Yandex bots April 2025 14.jpg",
+  "sub": "sensors",
+  "file": "images/sensors/yandex-delivery-robots-2025.jpg",
+  "slides": "2,15",
+  "why": "Wheeled sidewalk delivery robots with visible sensors",
+  "page": "https://commons.wikimedia.org/wiki/File:Moscow%2C_Valovaya_8c1%2C_Yandex_bots_April_2025_14.jpg",
+  "lic": "CC0",
+  "licurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "artist": "Retired electrician",
+  "credit": "Own work",
+  "date": "2025-04-03 13:17:14",
+  "orig": [
+   4388,
+   3291
+  ],
+  "resized": true,
+  "bytes": 1201077,
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Moscow%2C_Valovaya_8c1%2C_Yandex_bots_April_2025_14.jpg/3840px-Moscow%2C_Valovaya_8c1%2C_Yandex_bots_April_2025_14.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "mime": "image/jpeg"
+ },
+ {
+  "title": "Silicon Sensor.webp",
+  "sub": "sensors",
+  "file": "images/sensors/silicon-tactile-sensor.webp",
+  "slides": "15",
+  "why": "Tactile sensor research image",
+  "page": "https://commons.wikimedia.org/wiki/File:Silicon_Sensor.webp",
+  "lic": "CC BY 4.0",
+  "licurl": "https://creativecommons.org/licenses/by/4.0",
+  "artist": "Mitsuhito Ando, Toshinobu Takei &amp; Hiromi Mochiyama",
+  "credit": "https://robomechjournal.springeropen.com/articles/10.1186/s40648-020-00162-5#rightslink",
+  "date": "2020-03-03",
+  "orig": [
+   685,
+   598
+  ],
+  "resized": false,
+  "bytes": 63334,
+  "src": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Silicon_Sensor.webp?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "mime": "image/webp"
+ }
+]

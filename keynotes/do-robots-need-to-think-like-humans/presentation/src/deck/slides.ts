@@ -17,7 +17,7 @@ type MainDef = Omit<SlideDef, 'durationSec' | 'label' | 'id'>;
 
 const MAIN: MainDef[] = [
   {
-    title: 'Do Robots Need to Think Like Humans?',
+    title: 'Do robots need to think like humans?',
     section: 'provocation',
     steps: 1,
     Component: S01Title,
@@ -35,7 +35,7 @@ const MAIN: MainDef[] = [
     },
   },
   {
-    title: 'A Human-Shaped Body Is a Design Choice',
+    title: 'A human-shaped body is a design choice',
     section: 'provocation',
     steps: 3,
     Component: S02Body,
@@ -52,7 +52,7 @@ const MAIN: MainDef[] = [
     },
   },
   {
-    title: 'The Cup Is Not a Simple Task',
+    title: 'The cup is not a simple task',
     section: 'gap',
     steps: 5,
     Component: S03Cup,
@@ -70,7 +70,7 @@ const MAIN: MainDef[] = [
     },
   },
   {
-    title: 'The Physical World Does Not Hold Still',
+    title: 'The physical world does not hold still',
     section: 'gap',
     steps: 5,
     Component: S04World,
@@ -86,7 +86,7 @@ const MAIN: MainDef[] = [
     },
   },
   {
-    title: 'Thinking Means Anticipating Consequences',
+    title: 'Thinking means anticipating consequences',
     section: 'gap',
     steps: 3,
     Component: S05Thinking,
@@ -101,7 +101,7 @@ const MAIN: MainDef[] = [
     },
   },
   {
-    title: 'What Is a World Model?',
+    title: 'What is a world model?',
     section: 'world-models',
     steps: 6,
     Component: S06WorldModel,
@@ -119,7 +119,7 @@ const MAIN: MainDef[] = [
     },
   },
   {
-    title: 'One Action. Many Possible Futures.',
+    title: 'One action, many possible futures',
     section: 'world-models',
     steps: 3,
     Component: S07Futures,
@@ -135,7 +135,7 @@ const MAIN: MainDef[] = [
     },
   },
   {
-    title: 'VLA, World Models and World-Action Models',
+    title: 'VLAs, world models and world-action models',
     section: 'world-models',
     steps: 3,
     Component: S08Terms,
@@ -153,7 +153,7 @@ const MAIN: MainDef[] = [
     },
   },
   {
-    title: 'The Frontier: Cosmos 3 and Genie 4',
+    title: 'The frontier: Cosmos 3 and Genie 4',
     section: 'world-models',
     steps: 1,
     Component: S09Frontier,
@@ -171,7 +171,7 @@ const MAIN: MainDef[] = [
     },
   },
   {
-    title: 'A Convincing Video Can Still Fail in Reality',
+    title: 'A convincing video can still fail in reality',
     section: 'reality',
     steps: 3,
     Component: S10Reality,
@@ -190,7 +190,7 @@ const MAIN: MainDef[] = [
     },
   },
   {
-    title: 'Do World Models Actually Make Better Robots?',
+    title: 'Do world models actually make better robots?',
     section: 'reality',
     steps: 4,
     Component: S11Evidence,
@@ -208,7 +208,7 @@ const MAIN: MainDef[] = [
     },
   },
   {
-    title: 'Physical Intelligence Is a Systems Problem',
+    title: 'Physical intelligence is a systems problem',
     section: 'reality',
     steps: 5,
     Component: S12Systems,
@@ -226,7 +226,7 @@ const MAIN: MainDef[] = [
     },
   },
   {
-    title: 'The Body Is Part of the Intelligence',
+    title: 'The body is part of the intelligence',
     section: 'engineering',
     discipline: 'Mechanical',
     steps: 3,
@@ -244,7 +244,7 @@ const MAIN: MainDef[] = [
     },
   },
   {
-    title: 'Contact Is Where Mechanics Meets Intelligence',
+    title: 'Contact is where mechanics meets intelligence',
     section: 'engineering',
     discipline: 'Mechanical',
     steps: 4,
@@ -262,7 +262,7 @@ const MAIN: MainDef[] = [
     },
   },
   {
-    title: 'A Robot Needs More Than Eyes',
+    title: 'A robot needs more than eyes',
     section: 'engineering',
     discipline: 'Electronics',
     steps: 3,
@@ -280,7 +280,7 @@ const MAIN: MainDef[] = [
     },
   },
   {
-    title: 'Two Time Scales. One Physical System.',
+    title: 'Two time scales, one physical system',
     section: 'engineering',
     discipline: 'Embedded systems',
     steps: 3,
@@ -298,7 +298,7 @@ const MAIN: MainDef[] = [
     },
   },
   {
-    title: 'The Next Breakthrough May Not Look Like a Humanoid',
+    title: 'The next breakthrough may not look like a humanoid',
     section: 'opportunity',
     steps: 5,
     Component: S17Close,
@@ -317,7 +317,7 @@ const MAIN: MainDef[] = [
 
 const APPENDIX: Omit<SlideDef, 'label' | 'id'>[] = [
   {
-    title: 'Physical AI Is an Engineering Team Sport',
+    title: 'Physical AI is an engineering team sport',
     section: 'appendix',
     steps: 0,
     Component: A1Team,
@@ -327,7 +327,7 @@ const APPENDIX: Omit<SlideDef, 'label' | 'id'>[] = [
     },
   },
   {
-    title: 'Mechanical Engineering Projects Students Can Build',
+    title: 'Mechanical projects students can build',
     section: 'appendix',
     discipline: 'Mechanical',
     steps: 0,
@@ -335,7 +335,7 @@ const APPENDIX: Omit<SlideDef, 'label' | 'id'>[] = [
     notes: { script: ['A progression from accessible to ambitious. Emphasise measurement over spectacle. Partner with electronics / instrumentation students.'] },
   },
   {
-    title: 'Electronics and Instrumentation Projects Students Can Build',
+    title: 'Electronics and instrumentation projects',
     section: 'appendix',
     discipline: 'Electronics',
     steps: 0,
@@ -343,7 +343,7 @@ const APPENDIX: Omit<SlideDef, 'label' | 'id'>[] = [
     notes: { script: ['Low-cost sensors are fine for controlled experiments — be honest about calibration, drift, hysteresis and bandwidth. Partner with mechanical / mechatronics students.'] },
   },
   {
-    title: 'AI, Robotics and World-Model Projects',
+    title: 'AI, robotics and world-model projects',
     section: 'appendix',
     discipline: 'AI + robotics',
     steps: 0,
@@ -351,7 +351,7 @@ const APPENDIX: Omit<SlideDef, 'label' | 'id'>[] = [
     notes: { script: ['The educational point: test whether predicting action consequences improves decisions over a defined baseline. Small models are fine.'] },
   },
   {
-    title: 'How to Turn a Project into Credible Research',
+    title: 'How to turn a project into credible research',
     section: 'appendix',
     steps: 0,
     Component: A5Research,

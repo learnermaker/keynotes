@@ -84,7 +84,9 @@ physical executability) and slide 11 (whether world models make robots measurabl
 
 ## Media and rights
 
-No third-party image or video is stored in this repository (see [`../assets/README.md`](../assets/README.md)).
+No third-party video is stored in this repository (see [`../assets/README.md`](../assets/README.md)).
+
+Six photographs with verified open licences (public domain, CC BY, CC BY-SA) are used on slides 1, 2, 13 and 14. Web-sized copies live in `src/assets/photos/`, made with `npm run photos` from the originals in `../assets/collected/images/`. Each credit is shown in the slide footer and logged in [`../assets/CAPTIONS_AND_ATTRIBUTION.md`](../assets/CAPTIONS_AND_ATTRIBUTION.md). The registry is [`src/data/photos.ts`](src/data/photos.ts).
 
 - **Genie 4 (VID-01, slide 9)** loads only when clicked. It plays through YouTube's privacy-enhanced embed, which is the standard playback method.
 - **Cosmos 3 (VID-06), RoboWM-Bench (VID-07) and the optional Atlas clip (VID-03)** open on the official publisher pages.
@@ -98,16 +100,16 @@ No third-party image or video is stored in this repository (see [`../assets/READ
 
 ## Design system
 
-The look is an engineering drawing at night: dark ink background, faint grid, line-art figures. Each colour has one meaning, used the same way on every slide:
+The look is an engineering drawing or lab notebook: ink on off-white paper. Why it changed from the first version is in [`review/AI_AESTHETIC_REVIEW.md`](review/AI_AESTHETIC_REVIEW.md).
 
-| Colour | Meaning |
-|---|---|
-| Cyan | Prediction, imagined futures, world models |
-| Amber | Physical reality: contact, force, the body; also the signature lines |
-| Coral | Failure, risk, safety |
-| Green | Success, verified outcome |
+- **One accent.** Signal red-orange is used only for the cup and the three signature lines. Everything else is ink and greys.
+- **Drawing conventions instead of colour codes.** Solid line: physical reality. Dashed line: predicted or imagined, as hidden lines are dashed in a drawing. Hatching: unknown or missing. Drawing primitives are in `src/components/Draw.tsx`.
+- **Type.** Source Serif 4 for headlines and statements, Source Sans 3 for text and labels. IBM Plex Mono only on the presenter's screen (timers). Fonts are bundled locally, Latin subset only.
+- **Headlines** are sentence case. No boxes or badges; items are separated by space and hairlines.
+- **Motion.** Builds are a short plain fade. Motion is kept only where it is the argument: the predict, act, check loop on slide 17, the clock sweep on slide 15 and the stall on slide 16.
+- **Closing.** The last build holds the final line during questions. Put the speaker's name in `SPEAKER` in `src/slides/main/closing.tsx` to show it there.
 
-Type is Space Grotesk (display), IBM Plex Sans (text) and IBM Plex Mono (labels, data, timers). The fonts are bundled locally, Latin subset only.
+The presenter view and overlays keep a dark theme (`src/styles/chrome.css`), which suits the speaker's screen in a dim hall.
 
 Every slide is a fixed 1920×1080 canvas, scaled to fit any screen. Builds (step reveals) are declared per slide. Animations respect `prefers-reduced-motion`.
 

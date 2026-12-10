@@ -5,7 +5,14 @@ Use this file to record the exact media actually placed in the keynote. The asse
 | Asset ID | Slide | Creator / publisher | Exact source URL | Licence / permission | Attribution text | Modifications | Access date |
 |---|---:|---|---|---|---|---|---|
 | VID-01 | 9 | Google DeepMind | https://www.youtube.com/watch?v=sFfPkUJd_Jk | Standard YouTube embed (privacy-enhanced), click to load; no download or edit | “Google DeepMind — Genie 4” (shown on slide) | None. **In/out points pending verification** | — |
-|  |  |  |  |  |  |  |  |
+| IMG-atlas | 1, 2 | DARPA | https://commons.wikimedia.org/wiki/File:Atlas_frontview_2013.jpg | Public domain | Atlas (2013): DARPA, public domain | Resized to 900 px wide | 2026-12-10 |
+| IMG-spot | 2 | Web Summit | https://commons.wikimedia.org/wiki/File:Spot_Robot_Dog_Web_Summit_2025_%2854919262503%29.jpg | CC BY 4.0 | Spot: Web Summit, CC BY 4.0 | Cropped to the robot, resized to 1100 px wide | 2026-12-10 |
+| IMG-fanuc-welding | 2 | Phasmatisnox | https://commons.wikimedia.org/wiki/File:FANUC_6-axis_welding_robots.jpg | CC BY 3.0 | Welding line: Phasmatisnox, CC BY 3.0 | Resized to 1100 px wide | 2026-12-10 |
+| IMG-fanuc-pharmacy | 2 | Caleb F. Butler, US Air Force | https://commons.wikimedia.org/wiki/File:Fanuc_LR_Mate_200iD_7L_aka_%E2%80%9CRoberta%E2%80%9D_counts_meds_and_fills_prescriptions_Luke_AFB.jpg | Public domain | Pharmacy cell: Caleb F. Butler, US Air Force, public domain | Resized to 1100 px wide | 2026-12-10 |
+| IMG-shadow-hand | 13 | Richard Greenhill and Hugo Elias, Shadow Robot Company | https://commons.wikimedia.org/wiki/File:Shadow_Hand_Bulb_large.jpg | CC BY-SA 3.0 | Shadow Hand: Richard Greenhill and Hugo Elias, Shadow Robot Company, CC BY-SA 3.0, resized | Resized to 1000 px wide | 2026-12-10 |
+| IMG-conformal-gripper | 14 | Chris Gunn, NASA | https://commons.wikimedia.org/wiki/File:CONFORMAL_ROBOTIC_GRIPPER-_JOHN_VRANISH_-_DPLA_-_19071efe43e237f6c58d73a76a464e1f.jpg | Public domain | Conformal gripper (John Vranish, NASA): photo Chris Gunn, public domain | Resized to 1200 px wide | 2026-12-10 |
+
+Photo credits are shown in each slide's footer. Web copies are made by `presentation/scripts/prepare-photos.mjs` from the originals in `assets/collected/images/`; per-file licence checks are in `assets/collected/ATTRIBUTION_LINES.md`.
 
 ## Important
 - Publicly viewable does not mean freely reusable.

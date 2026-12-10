@@ -1,29 +1,25 @@
-/* Engineering bridge — how physical intelligence is realised in hardware (slides 13–16). */
+/* Engineering bridge: how physical intelligence is realised in hardware (slides 13–16). */
 import { useState } from 'react';
 import { Cup, CUP_BODY } from '../../components/Cup';
-import { Reveal, SlideFrame, useSlide, useStep } from '../../components/SlideKit';
-
-const Arrow = ({ id, color }: { id: string; color: string }) => (
-  <marker id={id} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-    <path d="M0 0 L10 5 L0 10 z" fill={color} />
-  </marker>
-);
+import { DASH, INK, INK2, INK3, InlineArrow, useArrow, useForceArrow, useHatch } from '../../components/Draw';
+import { Reveal, Show, SlideFrame, useSlide, useStep } from '../../components/SlideKit';
+import { PHOTOS } from '../../data/photos';
 
 /* ------------------------------------------------------------------ */
-/* 13 — The Body Is Part of the Intelligence                            */
+/* 13: The body is part of the intelligence                             */
 /* ------------------------------------------------------------------ */
 const CHAIN = [
-  { k: 'Actuation', a: 'Motor / torque', b: 'Power + heat' },
-  { k: 'Transmission', a: 'Tendon / gear / linkage', b: 'Friction + backlash' },
-  { k: 'Compliance', a: 'Spring / soft joint', b: 'Yield + stiffness' },
-  { k: 'Contact', a: 'Fingertip / object', b: 'Force + slip' },
+  { k: 'Actuation', a: 'motor, torque', b: 'power and heat' },
+  { k: 'Transmission', a: 'tendon, gear, linkage', b: 'friction and backlash' },
+  { k: 'Compliance', a: 'spring, soft joint', b: 'yield and stiffness' },
+  { k: 'Contact', a: 'fingertip on object', b: 'force and slip' },
 ];
 
 type Stiff = 'rigid' | 'compliant' | 'adjustable';
 const STIFF: Record<Stiff, { gain: string; cost: string }> = {
-  rigid: { gain: 'Precise, high load', cost: 'Small contact patch; sensitive to impact and shape error' },
-  compliant: { gain: 'Adapts to shape; absorbs impact', cost: 'Less precise; lower load; harder to model and control' },
-  adjustable: { gain: 'Tune stiffness to the task phase', cost: 'Adds mass, complexity, hysteresis and wear' },
+  rigid: { gain: 'precise, carries high load', cost: 'small contact patch; sensitive to impact and shape error' },
+  compliant: { gain: 'adapts to shape, absorbs impact', cost: 'less precise, lower load, harder to model' },
+  adjustable: { gain: 'stiffness tuned to each phase of the task', cost: 'more mass, complexity, hysteresis and wear' },
 };
 
 function StiffnessDemo({ mode }: { mode: Stiff }) {
@@ -33,35 +29,35 @@ function StiffnessDemo({ mode }: { mode: Stiff }) {
     return soft ? (
       <path
         d={side < 0 ? `M${x - 34} -70 Q${x - 6} -20 ${x + 14} 0 Q${x - 6} 30 ${x - 34} 70 Z` : `M${x + 34} -70 Q${x + 6} -20 ${x - 14} 0 Q${x + 6} 30 ${x + 34} 70 Z`}
-        fill="var(--physical-soft)"
-        stroke="var(--physical)"
-        strokeWidth={3}
+        fill="var(--fill)"
+        stroke={INK}
+        strokeWidth={2.5}
       />
     ) : (
-      <rect x={side < 0 ? x - 46 : x + 6} y={-70} width={40} height={140} rx={6} fill="var(--ink-3)" stroke="var(--paper)" strokeWidth={3} />
+      <rect x={side < 0 ? x - 46 : x + 6} y={-70} width={40} height={140} fill="var(--fill)" stroke={INK} strokeWidth={2.5} />
     );
   };
   return (
-    <svg viewBox="-220 -120 440 240" style={{ width: '100%', height: 230 }} aria-hidden>
-      <path d={CUP_BODY} transform="scale(0.85)" fill="var(--ink-2)" stroke="var(--paper)" strokeWidth={3} />
+    <svg viewBox="-220 -110 440 220" style={{ width: '100%', height: 220 }} aria-hidden>
+      <path d={CUP_BODY} transform="scale(0.85)" fill="var(--bg)" stroke="var(--accent)" strokeWidth={3} />
       {pad(-1)}
       {pad(1)}
-      {/* contact patches */}
+      {/* contact patch, drawn heavy */}
       {soft ? (
         <>
-          <path d="M-62 -34 Q-56 0 -60 34" stroke="var(--ok)" strokeWidth={8} fill="none" strokeLinecap="round" />
-          <path d="M62 -34 Q56 0 60 34" stroke="var(--ok)" strokeWidth={8} fill="none" strokeLinecap="round" />
+          <path d="M-62 -34 Q-56 0 -60 34" stroke={INK} strokeWidth={7} fill="none" strokeLinecap="round" />
+          <path d="M62 -34 Q56 0 60 34" stroke={INK} strokeWidth={7} fill="none" strokeLinecap="round" />
         </>
       ) : (
         <>
-          <circle cx={-60} cy={-8} r={7} fill="var(--ok)" />
-          <circle cx={60} cy={-8} r={7} fill="var(--ok)" />
+          <circle cx={-60} cy={-8} r={6} fill={INK} />
+          <circle cx={60} cy={-8} r={6} fill={INK} />
         </>
       )}
       {mode === 'adjustable' && (
-        <g className="pulse">
-          <path d="M-190 -60 l20 0 l-10 -14 z M-190 60 l20 0 l-10 14 z" fill="var(--predict)" />
-          <text x={-180} y={6} textAnchor="middle" className="t-mono" fontSize={18} fill="var(--predict)">
+        <g>
+          <path d="M-190 -50 V50 M-198 -40 L-190 -54 L-182 -40 M-198 40 L-190 54 L-182 40" stroke={INK} strokeWidth={2} fill="none" />
+          <text x={-170} y={8} className="serif" fontStyle="italic" fontSize={26} fill={INK}>
             k
           </text>
         </g>
@@ -74,68 +70,63 @@ export function S13Body() {
   const [mode, setMode] = useState<Stiff>('compliant');
   const { isStatic } = useSlide();
   return (
-    <SlideFrame note="Compliance trades precision, load capacity, control complexity and durability against adaptability and impact tolerance">
-      <p className="lede" style={{ margin: 0, fontSize: 34 }}>
-        The model may predict the right grasp — <span className="c-physical">and the robot may still fail.</span> The body is not a neutral output device.
+    <SlideFrame note="Compliance trades precision, load, control effort and durability against adaptability and impact tolerance" credits={[PHOTOS.shadowHand]}>
+      <p className="text" style={{ fontSize: 34, maxWidth: 1500 }}>
+        The model can predict the right grasp and the robot can still fail. The body is not a neutral output device.
       </p>
 
       <Reveal at={1} style={{ marginTop: 34 }}>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 0, alignItems: 'stretch' }}>
+        <div style={{ display: 'flex', alignItems: 'flex-start' }}>
           {CHAIN.map((c, i) => (
-            <div key={c.k} style={{ display: 'flex', alignItems: 'center' }}>
-              <div className="card" style={{ flex: 1, padding: '24px 26px', borderTop: '4px solid var(--physical)' }}>
-                <div style={{ fontFamily: 'var(--f-display)', fontSize: 38, fontWeight: 600 }}>{c.k}</div>
-                <div style={{ fontSize: 25, marginTop: 6 }}>{c.a}</div>
-                <div className="mono c-physical" style={{ fontSize: 19, marginTop: 6 }}>
-                  {c.b}
-                </div>
-              </div>
-              {i < 3 && (
-                <span className="muted" style={{ fontSize: 40, padding: '0 10px' }} aria-hidden>
-                  →
+            <div key={c.k} style={{ display: 'flex', alignItems: 'flex-start' }}>
+              {i > 0 && (
+                <span style={{ padding: '14px 18px 0', color: 'var(--fg-2)' }}>
+                  <InlineArrow w={44} />
                 </span>
               )}
+              <div style={{ width: 290 }}>
+                <p className="statement" style={{ fontSize: 36 }}>
+                  {c.k}
+                </p>
+                <p style={{ fontSize: 25, margin: '6px 0 0' }}>{c.a}</p>
+                <p className="small" style={{ marginTop: 2 }}>
+                  limits: {c.b}
+                </p>
+              </div>
             </div>
           ))}
         </div>
       </Reveal>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 44, marginTop: 34 }}>
-        <Reveal at={2} className="card" style={{ padding: '20px 28px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 300px 520px', gap: 48, marginTop: 40, alignItems: 'start' }}>
+        <Reveal at={2} style={{ borderTop: '1.5px solid var(--rule)', paddingTop: 18 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span className="mono muted" style={{ fontSize: 18, letterSpacing: '0.12em' }}>
-              STIFFNESS IS A DESIGN VARIABLE
-            </span>
+            <span style={{ fontSize: 26, fontWeight: 600 }}>Stiffness is a design choice</span>
             <div role="radiogroup" aria-label="Finger stiffness" style={{ display: 'flex', gap: 8 }}>
               {(['rigid', 'compliant', 'adjustable'] as Stiff[]).map((m) => (
-                <button
-                  key={m}
-                  role="radio"
-                  aria-checked={mode === m}
-                  disabled={isStatic}
-                  onClick={() => setMode(m)}
-                  className="media-btn"
-                  style={{ fontSize: 17, padding: '6px 14px', borderColor: mode === m ? 'var(--physical)' : undefined, color: mode === m ? 'var(--physical)' : undefined }}
-                >
+                <button key={m} role="radio" aria-checked={mode === m} disabled={isStatic} onClick={() => setMode(m)} className="slide-btn" style={{ fontSize: 18, padding: '5px 12px' }}>
                   {m}
                 </button>
               ))}
             </div>
           </div>
           <StiffnessDemo mode={mode} />
-          <div style={{ fontSize: 24 }}>
-            <span className="c-ok">+ {STIFF[mode].gain}</span>
-            <span className="muted"> · − {STIFF[mode].cost}</span>
-          </div>
-        </Reveal>
-        <Reveal at={3} style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 22 }}>
-          <p style={{ fontFamily: 'var(--f-display)', fontSize: 42, fontWeight: 600, margin: 0, lineHeight: 1.15 }}>
-            Mechanical design sets the actions that are <span className="c-physical">physically possible.</span>
+          <p style={{ fontSize: 23, margin: 0, lineHeight: 1.4 }}>
+            Gains: {STIFF[mode].gain}.
+            <br />
+            <span className="fg-2">Costs: {STIFF[mode].cost}.</span>
           </p>
-          <ul className="pill-list" style={{ gap: 12 }}>
-            <li style={{ fontSize: 28 }}>Mechanism and morphology: geometry makes some tasks easy</li>
-            <li style={{ fontSize: 28 }}>Thermal, mass and energy limits bound every action</li>
-          </ul>
+        </Reveal>
+        <Reveal at={3}>
+          <img src={PHOTOS.shadowHand.src} alt={PHOTOS.shadowHand.alt} style={{ display: 'block', width: '100%', height: 380, objectFit: 'cover', objectPosition: '50% 20%' }} />
+        </Reveal>
+        <Reveal at={3} style={{ alignSelf: 'center' }}>
+          <p className="statement" style={{ fontSize: 40 }}>
+            Mechanical design decides which actions are physically possible.
+          </p>
+          <p className="label" style={{ marginTop: 16 }}>
+            In this hand, tendons, joints, fingertips and sensing were designed together.
+          </p>
         </Reveal>
       </div>
     </SlideFrame>
@@ -143,9 +134,9 @@ export function S13Body() {
 }
 
 /* ------------------------------------------------------------------ */
-/* 14 — Contact Is Where Mechanics Meets Intelligence                   */
+/* 14: Contact is where mechanics meets intelligence                    */
 /* ------------------------------------------------------------------ */
-// Tactile map intensities (5 rows × 8 cols), conceptual only.
+// Tactile map intensities (5 rows × 8 cols), conceptual only. 5 = slipping.
 const MAPS = {
   first: [
     [0, 0, 0, 0, 0, 0, 0, 0],
@@ -169,35 +160,55 @@ const MAPS = {
     [5, 5, 5, 5, 5, 5, 5, 5],
   ],
 };
-const heat = (v: number) => (v === 5 ? 'var(--risk)' : `rgba(255,179,71,${0.08 + v * 0.22})`);
 
 function ContactStage({ stage }: { stage: 'first' | 'stable' | 'slip' }) {
+  const [force, forceDef] = useForceArrow(INK);
+  const [arrow, arrowDef] = useArrow(INK);
+  const [hatch, hatchDef] = useHatch(INK, 6);
   const squeeze = stage === 'first' ? 1 : stage === 'stable' ? 2 : 3;
   const fingerX = stage === 'first' ? 78 : 70;
   return (
-    <svg viewBox="-200 -170 400 400" style={{ width: '100%', height: 270 }} aria-hidden>
+    <svg viewBox="-200 -170 400 400" style={{ width: '100%', height: 280 }} aria-hidden>
       <defs>
-        <Arrow id={`fa-${stage}`} color="var(--physical)" />
-        <Arrow id={`fg-${stage}`} color="var(--ok)" />
-        <Arrow id={`fr-${stage}`} color="var(--risk)" />
+        {forceDef}
+        {arrowDef}
+        {hatchDef}
       </defs>
-      {stage === 'slip' && <Cup y={-10} scale={0.7} fill={0} ghost opacity={0.5} />}
+      {stage === 'slip' && <Cup y={-10} scale={0.7} fill={0} ghost />}
       <Cup y={stage === 'slip' ? 14 : 0} scale={0.7} fill={0.55} />
       {[-1, 1].map((s) => (
-        <rect key={s} x={s < 0 ? -fingerX - 36 : fingerX} y={-60} width={36} height={110} rx={10} fill="var(--ink-3)" stroke="var(--paper)" strokeWidth={3} />
+        <rect key={s} x={s < 0 ? -fingerX - 36 : fingerX} y={-60} width={36} height={110} fill="var(--fill)" stroke={INK} strokeWidth={2.5} />
       ))}
-      {/* normal forces */}
+      {/* normal force: line weight grows with squeeze */}
       {[-1, 1].map((s) => (
-        <path key={s} d={`M${s * (fingerX + 70 + squeeze * 14)} -5 H${s * (fingerX + 44)}`} stroke="var(--physical)" strokeWidth={4 + squeeze * 2} markerEnd={`url(#fa-${stage})`} />
+        <path key={s} d={`M${s * (fingerX + 76 + squeeze * 14)} -5 H${s * (fingerX + 42)}`} stroke={INK} strokeWidth={2 + squeeze * 1.5} markerEnd={force} />
       ))}
       {/* friction holding the weight */}
-      {stage !== 'first' &&
-        [-1, 1].map((s) => <path key={s} d={`M${s * (fingerX + 18)} 70 V${-20}`} stroke="var(--ok)" strokeWidth={4} markerEnd={`url(#fg-${stage})`} opacity={0.9} />)}
-      {stage === 'slip' && <path d="M0 -160 V-104" stroke="var(--risk)" strokeWidth={5} markerEnd={`url(#fr-${stage})`} />}
-      {/* tactile map */}
+      {stage !== 'first' && [-1, 1].map((s) => <path key={s} d={`M${s * (fingerX + 18)} 70 V-20`} stroke={INK2} strokeWidth={2} strokeDasharray="6 5" markerEnd={arrow} />)}
+      {stage === 'slip' && (
+        <>
+          <path d="M0 -160 V-108" stroke={INK} strokeWidth={2.5} markerEnd={arrow} />
+          <text x={14} y={-132} fontSize={22} fill={INK}>
+            slip
+          </text>
+        </>
+      )}
+      {/* tactile map: darker = more pressure; hatched = slipping */}
       <g transform="translate(-96 120)">
         {MAPS[stage].map((row, r) =>
-          row.map((v, c) => <rect key={`${r}-${c}`} x={c * 24} y={r * 18} width={21} height={15} rx={3} fill={heat(v)} />),
+          row.map((v, c) => (
+            <rect
+              key={`${r}-${c}`}
+              x={c * 24}
+              y={r * 18}
+              width={22}
+              height={16}
+              fill={v === 5 ? hatch : INK}
+              fillOpacity={v === 5 ? 1 : 0.06 + v * 0.2}
+              stroke={v === 5 ? INK : 'none'}
+              strokeWidth={1}
+            />
+          )),
         )}
       </g>
     </svg>
@@ -206,137 +217,35 @@ function ContactStage({ stage }: { stage: 'first' | 'stable' | 'slip' }) {
 
 export function S14Contact() {
   const stages = [
-    { s: 'first' as const, t: 'First contact', d: 'Contact forms', at: 1 },
-    { s: 'stable' as const, t: 'Stable grasp', d: 'Normal force + friction hold the load', at: 2 },
-    { s: 'slip' as const, t: 'Slip detected → regrip', d: 'Touch reveals slip; squeeze harder', at: 3 },
+    { s: 'first' as const, t: 'First contact', d: 'Contact forms.', at: 1 },
+    { s: 'stable' as const, t: 'Stable grasp', d: 'Squeeze and friction hold the weight.', at: 2 },
+    { s: 'slip' as const, t: 'Slip, then regrip', d: 'Touch reveals the slip; squeeze harder.', at: 3 },
   ];
   return (
-    <SlideFrame note="Conceptual sequence · a simple two-finger gripper can be the correct engineering solution">
-      <p className="lede" style={{ margin: 0, fontSize: 36 }}>
-        Dexterity is not just moving fingers — <span className="c-physical">it is controlling contact.</span>
+    <SlideFrame note="Conceptual sequence. A simple two-finger gripper can be the correct engineering answer" credits={[PHOTOS.conformalGripper]}>
+      <p className="statement" style={{ fontSize: 40, fontWeight: 400 }}>
+        Dexterity is not just moving fingers. It is controlling contact.
       </p>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 30, marginTop: 28 }}>
-        {stages.map((st) => (
-          <Reveal key={st.s} at={st.at} className="card" style={{ padding: '16px 24px 22px', borderColor: st.s === 'slip' ? 'rgba(255,122,102,0.55)' : undefined }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 56, marginTop: 24 }}>
+        {stages.map((st, i) => (
+          <Reveal key={st.s} at={st.at}>
             <ContactStage stage={st.s} />
-            <div style={{ fontFamily: 'var(--f-display)', fontSize: 34, fontWeight: 600, color: st.s === 'slip' ? 'var(--risk)' : undefined }}>{st.t}</div>
-            <div className="muted" style={{ fontSize: 24 }}>
+            <p style={{ fontSize: 30, margin: '10px 0 0', fontWeight: 600 }}>
+              <span className="fg-3" style={{ fontWeight: 400, marginRight: 14 }}>
+                {i + 1}
+              </span>
+              {st.t}
+            </p>
+            <p className="label" style={{ marginTop: 2 }}>
               {st.d}
-            </div>
+            </p>
           </Reveal>
         ))}
       </div>
-      <Reveal at={4} style={{ marginTop: 26, display: 'flex', gap: 14, flexWrap: 'wrap' }}>
-        {['Underactuated + tendon-driven hands', 'Soft / compliant end-effectors', 'Contact geometry + friction', 'Slip, force + grasp stability'].map((t) => (
-          <span key={t} className="tag" style={{ fontSize: 20, color: 'var(--paper)', textTransform: 'none', letterSpacing: 0 }}>
-            {t}
-          </span>
-        ))}
-        <span className="muted" style={{ fontSize: 22, alignSelf: 'center', marginLeft: 8 }}>
-          Fingertips, tendon routing, compliance and touch — designed together.
-        </span>
-      </Reveal>
-    </SlideFrame>
-  );
-}
-
-/* ------------------------------------------------------------------ */
-/* 15 — A Robot Needs More Than Eyes                                    */
-/* ------------------------------------------------------------------ */
-interface Lane {
-  k: string;
-  d: string;
-  col: string;
-  ticks: number[];
-  gap?: [number, number];
-  specialised?: boolean;
-}
-const span = (n: number, from = 0, to = 1) => Array.from({ length: n }, (_, i) => from + ((to - from) * i) / (n - 1));
-const LANES: Lane[] = [
-  { k: 'RGB / depth', d: 'Scene + geometry', col: 'var(--predict)', ticks: span(7) },
-  { k: 'Force / torque', d: 'Loads + interaction', col: 'var(--ok)', ticks: span(26) },
-  { k: 'Tactile', d: 'Contact, pressure + slip', col: 'var(--physical)', ticks: span(22).filter((t) => t < 0.52 || t > 0.66), gap: [0.53, 0.65] },
-  { k: 'Encoders / IMU', d: 'Motion + body state', col: 'var(--violet)', ticks: span(34) },
-  { k: 'Event vision', d: 'Fast changes (specialised)', col: 'var(--muted)', ticks: [0.04, 0.07, 0.08, 0.22, 0.41, 0.43, 0.44, 0.46, 0.7, 0.71, 0.9, 0.93], specialised: true },
-];
-
-export function S15Sensors() {
-  const step = useStep();
-  const X0 = 360;
-  const X1 = 1020;
-  const laneH = 84;
-  return (
-    <SlideFrame note="Choose sensors for the task — not every robot needs every modality">
-      <p className="lede" style={{ margin: 0, fontSize: 34 }}>
-        Vision tells a robot what it can see. <span className="c-physical">Touch, force and proprioception</span> tell it what is happening during interaction.
-      </p>
-      <svg viewBox="0 0 1700 470" style={{ width: '100%', height: 470, marginTop: 26 }} role="img" aria-label="Five sensor streams with different, partly asynchronous sampling, one with a dropout, aligned on a shared clock and fused into a state estimate with confidence.">
-        <defs>
-          <Arrow id="s15a" color="var(--muted)" />
-        </defs>
-        {LANES.map((l, i) => {
-          const y = 20 + i * laneH;
-          return (
-            <g key={l.k}>
-              <text x={0} y={y + 32} className="t-display" fontSize={30} fontWeight={600} fill={l.col}>
-                {l.k}
-              </text>
-              <text x={0} y={y + 62} fontSize={21} fill="var(--muted)">
-                {l.d}
-              </text>
-              <g style={{ opacity: step >= 1 ? 1 : 0, transition: 'opacity 500ms' }}>
-                <line x1={X0} y1={y + 40} x2={X1} y2={y + 40} stroke="var(--line)" strokeWidth={2} />
-                {l.ticks.map((t, j) => (
-                  <line key={j} x1={X0 + t * (X1 - X0)} y1={y + 24} x2={X0 + t * (X1 - X0)} y2={y + 56} stroke={l.col} strokeWidth={l.specialised ? 2.5 : 3.5} strokeDasharray={l.specialised ? '4 3' : undefined} />
-                ))}
-                {l.gap && (
-                  <g>
-                    <rect x={X0 + l.gap[0] * (X1 - X0)} y={y + 18} width={(l.gap[1] - l.gap[0]) * (X1 - X0)} height={44} fill="var(--risk-soft)" stroke="var(--risk)" strokeDasharray="5 5" />
-                    <text x={X0 + ((l.gap[0] + l.gap[1]) / 2) * (X1 - X0)} y={y + 12} textAnchor="middle" className="t-mono" fontSize={15} fill="var(--risk)">
-                      DROPOUT
-                    </text>
-                  </g>
-                )}
-                <path d={`M${X1 + 10} ${y + 40} C${X1 + 120} ${y + 40} ${X1 + 120} 215 ${X1 + 190} 215`} fill="none" stroke={l.col} strokeWidth={2.5} opacity={0.6} />
-              </g>
-            </g>
-          );
-        })}
-        {/* shared clock cursor */}
-        <g style={{ opacity: step >= 2 ? 1 : 0, transition: 'opacity 500ms' }}>
-          <line x1={X0} y1={6} x2={X0} y2={440} stroke="var(--paper)" strokeWidth={2.5}>
-            {step >= 2 && <animate attributeName="x1" values={`${X0};${X1};${X0}`} dur="6s" repeatCount="indefinite" />}
-            {step >= 2 && <animate attributeName="x2" values={`${X0};${X1};${X0}`} dur="6s" repeatCount="indefinite" />}
-          </line>
-          <text x={(X0 + X1) / 2} y={458} textAnchor="middle" className="t-mono" fontSize={17} fill="var(--muted)">
-            SHARED CLOCK · DIFFERENT RATES · ASYNCHRONOUS EVENTS
-          </text>
-          <rect x={X1 + 190} y={140} width={240} height={150} rx={20} fill="var(--ink-3)" stroke="var(--line-2)" strokeWidth={3} />
-          <text x={X1 + 310} y={202} textAnchor="middle" className="t-display" fontSize={28} fontWeight={600} fill="var(--paper)">
-            Time-aligned
-          </text>
-          <text x={X1 + 310} y={238} textAnchor="middle" className="t-display" fontSize={28} fontWeight={600} fill="var(--paper)">
-            fusion
-          </text>
-          <path d={`M${X1 + 432} 215 H${X1 + 470}`} stroke="var(--muted)" strokeWidth={4} markerEnd="url(#s15a)" />
-          <rect x={X1 + 478} y={130} width={200} height={170} rx={20} fill="var(--ok-soft)" stroke="var(--ok)" strokeWidth={3} />
-          <text x={X1 + 578} y={192} textAnchor="middle" className="t-display" fontSize={28} fontWeight={600} fill="var(--ok)">
-            State
-          </text>
-          <text x={X1 + 578} y={226} textAnchor="middle" className="t-display" fontSize={28} fontWeight={600} fill="var(--ok)">
-            estimate
-          </text>
-          <text x={X1 + 578} y={264} textAnchor="middle" fontSize={19} fill="var(--muted)">
-            + confidence
-          </text>
-        </g>
-      </svg>
-      <Reveal at={3} style={{ marginTop: 18 }}>
-        <p style={{ fontSize: 27, margin: 0 }}>
-          <span className="c-physical" style={{ fontFamily: 'var(--f-display)', fontWeight: 600 }}>
-            Fusion is an engineering problem:{' '}
-          </span>
-          <span className="muted">calibration · coordinate frames · timestamps · sampling rates · noise · drift · bandwidth · missing data</span>
+      <Reveal at={4} style={{ marginTop: 26, display: 'grid', gridTemplateColumns: '300px 1fr', gap: 40, alignItems: 'center', borderTop: '1.5px solid var(--rule)', paddingTop: 20 }}>
+        <img src={PHOTOS.conformalGripper.src} alt={PHOTOS.conformalGripper.alt} style={{ display: 'block', width: '100%', height: 150, objectFit: 'cover' }} />
+        <p className="text" style={{ fontSize: 28 }}>
+          Fingertip shape, tendon routing, compliance and touch sensing are designed together. This NASA gripper conforms to whatever is pressed into it.
         </p>
       </Reveal>
     </SlideFrame>
@@ -344,16 +253,122 @@ export function S15Sensors() {
 }
 
 /* ------------------------------------------------------------------ */
-/* 16 — Two Time Scales. One Physical System.                           */
+/* 15: A robot needs more than eyes                                     */
 /* ------------------------------------------------------------------ */
-function Dial({ period, stalled, color }: { period: number; stalled?: boolean; color: string }) {
+interface Lane {
+  k: string;
+  d: string;
+  ticks: number[];
+  gap?: [number, number];
+  specialised?: boolean;
+}
+const span = (n: number, from = 0, to = 1) => Array.from({ length: n }, (_, i) => from + ((to - from) * i) / (n - 1));
+const LANES: Lane[] = [
+  { k: 'Camera and depth', d: 'scene and geometry', ticks: span(7) },
+  { k: 'Force and torque', d: 'loads during interaction', ticks: span(26) },
+  { k: 'Touch', d: 'contact, pressure, slip', ticks: span(22).filter((t) => t < 0.52 || t > 0.66), gap: [0.53, 0.65] },
+  { k: 'Encoders and IMU', d: 'the body’s own motion', ticks: span(34) },
+  { k: 'Event camera', d: 'fast changes; specialised', ticks: [0.04, 0.07, 0.08, 0.22, 0.41, 0.43, 0.44, 0.46, 0.7, 0.71, 0.9, 0.93], specialised: true },
+];
+
+export function S15Sensors() {
+  const step = useStep();
+  const [arrow, arrowDef] = useArrow(INK);
+  const [hatch, hatchDef] = useHatch(INK3, 8);
+  const X0 = 380;
+  const X1 = 1020;
+  const laneH = 84;
   return (
-    <svg viewBox="-40 -40 80 80" width={84} height={84} aria-hidden>
-      <circle r={34} fill="none" stroke={color} strokeWidth={4} opacity={stalled ? 0.3 : 1} />
-      <line x1={0} y1={0} x2={0} y2={-26} stroke={stalled ? 'var(--dim)' : color} strokeWidth={5} strokeLinecap="round">
+    <SlideFrame note="Choose sensors for the task. Not every robot needs every one">
+      <p className="text" style={{ fontSize: 34, maxWidth: 1500 }}>
+        Vision tells a robot what it can see. Touch, force and its sense of its own body tell it what is happening during contact.
+      </p>
+      <svg viewBox="0 0 1700 470" style={{ width: '100%', height: 470, marginTop: 26 }} role="img" aria-label="Five sensor streams sampled at different rates, one with a dropout, aligned on a shared clock and fused into a state estimate with a confidence.">
+        <defs>
+          {arrowDef}
+          {hatchDef}
+        </defs>
+        {LANES.map((l, i) => {
+          const y = 20 + i * laneH;
+          return (
+            <g key={l.k}>
+              <text x={0} y={y + 34} fontSize={30} fontWeight={600} fill={INK}>
+                {l.k}
+              </text>
+              <text x={0} y={y + 64} fontSize={22} fill={INK2}>
+                {l.d}
+              </text>
+              <Show at={1}>
+                <line x1={X0} y1={y + 40} x2={X1} y2={y + 40} stroke="var(--rule)" strokeWidth={1.5} />
+                {l.ticks.map((t, j) => (
+                  <line key={j} x1={X0 + t * (X1 - X0)} y1={y + 26} x2={X0 + t * (X1 - X0)} y2={y + 54} stroke={l.specialised ? INK2 : INK} strokeWidth={2.5} />
+                ))}
+                {l.gap && (
+                  <>
+                    <rect x={X0 + l.gap[0] * (X1 - X0)} y={y + 20} width={(l.gap[1] - l.gap[0]) * (X1 - X0)} height={40} fill={hatch} stroke={INK} strokeWidth={1.25} />
+                    <text x={X0 + ((l.gap[0] + l.gap[1]) / 2) * (X1 - X0)} y={y + 12} textAnchor="middle" fontSize={19} fill={INK}>
+                      dropout
+                    </text>
+                  </>
+                )}
+                <path d={`M${X1 + 10} ${y + 40} C${X1 + 120} ${y + 40} ${X1 + 120} 215 ${X1 + 186} 215`} fill="none" stroke={INK3} strokeWidth={1.5} />
+              </Show>
+            </g>
+          );
+        })}
+        <Show at={2}>
+          {/* the shared clock sweeps across all streams */}
+          <line x1={X0} y1={6} x2={X0} y2={440} stroke="var(--accent)" strokeWidth={2}>
+            {step >= 2 && <animate attributeName="x1" values={`${X0};${X1};${X0}`} dur="6s" repeatCount="indefinite" />}
+            {step >= 2 && <animate attributeName="x2" values={`${X0};${X1};${X0}`} dur="6s" repeatCount="indefinite" />}
+          </line>
+          <text x={(X0 + X1) / 2} y={462} textAnchor="middle" fontSize={21} fill={INK2}>
+            one clock, different rates, events that arrive out of step
+          </text>
+          <rect x={X1 + 190} y={150} width={230} height={130} fill="none" stroke={INK} strokeWidth={2} />
+          <text x={X1 + 305} y={208} textAnchor="middle" fontSize={28} fontWeight={600} fill={INK}>
+            Time-aligned
+          </text>
+          <text x={X1 + 305} y={242} textAnchor="middle" fontSize={28} fontWeight={600} fill={INK}>
+            fusion
+          </text>
+          <path d={`M${X1 + 422} 215 H${X1 + 468}`} stroke={INK} strokeWidth={2} markerEnd={arrow} />
+          <rect x={X1 + 476} y={140} width={200} height={150} fill="var(--fill)" stroke={INK} strokeWidth={2.5} />
+          <text x={X1 + 576} y={200} textAnchor="middle" fontSize={28} fontWeight={600} fill={INK}>
+            State
+          </text>
+          <text x={X1 + 576} y={234} textAnchor="middle" fontSize={28} fontWeight={600} fill={INK}>
+            estimate
+          </text>
+          <text x={X1 + 576} y={268} textAnchor="middle" fontSize={21} fill={INK2}>
+            with confidence
+          </text>
+        </Show>
+      </svg>
+      <Reveal at={3} style={{ marginTop: 18 }}>
+        <p style={{ fontSize: 28, margin: 0 }}>
+          <b style={{ fontWeight: 600 }}>Fusion is an engineering problem: </b>
+          <span className="fg-2">calibration, coordinate frames, timestamps, sampling rates, noise, drift, bandwidth and missing data.</span>
+        </p>
+      </Reveal>
+    </SlideFrame>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* 16: Two time scales, one physical system                             */
+/* ------------------------------------------------------------------ */
+function Dial({ period, stalled }: { period: number; stalled?: boolean }) {
+  return (
+    <svg viewBox="-40 -40 80 80" width={80} height={80} aria-hidden>
+      <circle r={34} fill="none" stroke={INK} strokeWidth={2} strokeDasharray={stalled ? DASH : undefined} />
+      {[0, 90, 180, 270].map((a) => (
+        <line key={a} x1={0} y1={-34} x2={0} y2={-28} stroke={INK} strokeWidth={2} transform={`rotate(${a})`} />
+      ))}
+      <line x1={0} y1={0} x2={0} y2={-26} stroke={INK} strokeWidth={3} strokeLinecap="round">
         {!stalled && <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur={`${period}s`} repeatCount="indefinite" />}
       </line>
-      <circle r={5} fill={color} />
+      <circle r={4} fill={INK} />
     </svg>
   );
 }
@@ -362,69 +377,56 @@ export function S16TimeScales() {
   const step = useStep();
   const { isStatic } = useSlide();
   const [stalled, setStalled] = useState(false);
-  const tier = (at: number, title: string, verbs: string, hw: string, color: string, period: number, isStalled = false) => (
+  const tier = (at: number, title: string, verbs: string, hw: string, period: number, isStalled = false) => (
     <Reveal at={at}>
       <div
-        className="card"
         style={{
           display: 'grid',
-          gridTemplateColumns: '96px 1fr auto',
+          gridTemplateColumns: '96px 1fr 340px',
           gap: 26,
           alignItems: 'center',
-          padding: '22px 30px',
-          borderLeft: `6px solid ${color}`,
-          opacity: isStalled ? 0.45 : 1,
-          transition: 'opacity 400ms',
+          borderTop: '1.5px solid var(--rule)',
+          padding: '18px 0',
+          opacity: isStalled ? 0.4 : 1,
+          transition: 'opacity 240ms',
         }}
       >
-        <Dial period={period} color={color} stalled={isStalled} />
+        <Dial period={period} stalled={isStalled} />
         <div>
-          <div style={{ fontFamily: 'var(--f-display)', fontSize: 38, fontWeight: 600, color }}>
+          <p className="statement" style={{ fontSize: 36 }}>
             {title}
-            {isStalled && <span className="mono c-risk" style={{ fontSize: 20, marginLeft: 18 }}>● MODEL STALLED — NO NEW PLAN</span>}
-          </div>
-          <div style={{ fontSize: 28, marginTop: 4 }}>{verbs}</div>
+          </p>
+          <p style={{ fontSize: 27, margin: '4px 0 0' }}>{verbs}</p>
         </div>
-        <div className="mono muted" style={{ fontSize: 18, textAlign: 'right', maxWidth: 360 }}>
+        <p className="small" style={{ textAlign: 'right', margin: 0 }}>
           {hw}
-        </div>
+        </p>
       </div>
     </Reveal>
   );
   return (
-    <SlideFrame note="Conceptual layered architecture — exact partitioning and rates depend on the actuator, plant dynamics and safety case">
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 380px', gap: 36, flex: 1 }}>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
-          {tier(1, 'High-level intelligence', 'Understand · predict · plan · select', 'Edge GPU / accelerator (implementation-dependent)', 'var(--predict)', 6, stalled)}
-          <Reveal at={1} fade>
-            <div className="mono muted" style={{ fontSize: 18, textAlign: 'center' }}>
-              ↓ goals and setpoints · state estimates ↑
-            </div>
-          </Reveal>
-          {tier(2, 'Real-time control', 'Sense · close feedback loops · regulate motion and force', 'Real-time controller / MCU / drive as appropriate', 'var(--ok)', 0.7)}
-          {tier(
-            3,
-            stalled ? 'Actuators + independent safety · holding safe state' : 'Actuators + independent safety',
-            'Limits · watchdogs · interlocks · emergency stop · safe-state handling',
-            'Does not depend on the AI model',
-            'var(--risk)',
-            0.7,
-          )}
+    <SlideFrame note="Conceptual layering. Exact partitioning and rates depend on the actuator, the dynamics and the safety case">
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 420px', gap: 56, flex: 1 }}>
+        <div style={{ display: 'flex', flexDirection: 'column' }}>
+          {tier(1, stalled ? 'High-level model: stalled, no new plan' : 'High-level model', 'Understand, predict, plan, choose', 'Edge GPU or accelerator, depending on the system', 6, stalled)}
+          {tier(2, 'Real-time control', 'Close feedback loops on motion and force', 'Real-time controller, microcontroller or drive', 0.7)}
+          {tier(3, stalled ? 'Independent safety: holding a safe state' : 'Independent safety', 'Limits, watchdogs, interlocks, emergency stop', 'Does not depend on the AI model', 0.7)}
+          <div style={{ borderTop: '1.5px solid var(--rule)' }} />
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 30 }}>
           <Reveal at={2}>
-            <p style={{ fontFamily: 'var(--f-display)', fontSize: 38, fontWeight: 600, margin: 0, lineHeight: 1.15 }}>
-              Real-time loops <span className="c-ok">cannot wait</span> for a large model.
+            <p className="statement" style={{ fontSize: 40 }}>
+              Real-time loops cannot wait for a large model.
             </p>
           </Reveal>
           <Reveal at={3}>
-            <p style={{ fontFamily: 'var(--f-display)', fontSize: 38, fontWeight: 600, margin: 0, lineHeight: 1.15 }}>
-              Safety must <span className="c-risk">survive model failure.</span>
+            <p className="statement" style={{ fontSize: 40 }}>
+              Safety has to survive the model failing.
             </p>
           </Reveal>
           {step >= 3 && !isStatic && (
-            <button className="media-btn" onClick={() => setStalled((s) => !s)} aria-pressed={stalled} style={{ alignSelf: 'flex-start' }}>
-              {stalled ? '↺ Restore model' : '⏸ Simulate model stall'}
+            <button className="slide-btn" onClick={() => setStalled((s) => !s)} aria-pressed={stalled} style={{ alignSelf: 'flex-start' }}>
+              {stalled ? 'Restore the model' : 'Stall the model'}
             </button>
           )}
         </div>

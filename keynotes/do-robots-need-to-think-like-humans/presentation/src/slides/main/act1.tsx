@@ -1,53 +1,40 @@
-/* Act 1 — Provocation and the intelligence gap (slides 1–5). */
+/* Act 1: provocation and the intelligence gap (slides 1–5). */
 import { Cup, Gripper } from '../../components/Cup';
-import { FixedArm, Humanoid, MobileManipulator, Specialised } from '../../components/Figures';
-import { ClipChip } from '../../components/MediaSlot';
-import { KeyLine, Reveal, SlideFrame, useStep } from '../../components/SlideKit';
-import { mediaFor } from '../../data/media';
+import { Cross, DASH, INK, INK2, INK3, Leader, Tick, useArrow, useHatch } from '../../components/Draw';
+import { KeyLine, Reveal, Show, SlideFrame, useStep } from '../../components/SlideKit';
+import { PHOTOS } from '../../data/photos';
 
 /* ------------------------------------------------------------------ */
-/* 01 — Do Robots Need to Think Like Humans?                           */
+/* 01: Do robots need to think like humans?                            */
 /* ------------------------------------------------------------------ */
 export function S01Title() {
   const step = useStep();
   return (
-    <SlideFrame bare className="s01">
-      <svg viewBox="0 0 1920 1080" style={{ position: 'absolute', left: -112, top: -88, width: 1920, height: 1080 }} role="img" aria-label="A humanoid robot looks at an ordinary cup on a workbench.">
-        <line x1={1100} y1={850} x2={1880} y2={850} stroke="var(--line-2)" strokeWidth={4} />
-        <rect x={1500} y={850} width={380} height={18} fill="var(--ink-3)" stroke="var(--line-2)" strokeWidth={3} />
-        <Humanoid x={1320} y={850} scale={1.25} />
-        <Cup x={1720} y={746} scale={0.62} fill={0.5} />
-        <path d="M1370 357 L1670 690" stroke="var(--predict)" strokeWidth={2.5} className="flow" fill="none" opacity={0.8} />
-        <g className="pulse">
-          <circle cx={1720} cy={746} r={110} fill="none" stroke="var(--predict)" strokeWidth={2} strokeDasharray="6 10" />
-          <text x={1800} y={620} className="t-display" fontSize={84} fontWeight={600} fill="var(--predict)">
-            ?
-          </text>
-        </g>
+    <SlideFrame bare credits={[PHOTOS.atlas]}>
+      {/* A real humanoid, and the ordinary object it has to deal with. */}
+      <img src={PHOTOS.atlas.src} alt={PHOTOS.atlas.alt} style={{ position: 'absolute', right: 230, top: -40, height: 900, mixBlendMode: 'multiply' }} />
+      <svg viewBox="0 0 1920 1080" style={{ position: 'absolute', left: -128, top: -92, width: 1920, height: 1080, pointerEvents: 'none' }} aria-hidden>
+        <line x1={1080} y1={928} x2={1860} y2={928} stroke={INK} strokeWidth={2} />
+        <Cup x={1720} y={858} scale={0.42} fill={0.5} />
       </svg>
 
-      <div style={{ position: 'absolute', left: 0, top: 120, width: 1020 }}>
-        <div style={{ position: 'absolute', top: 160, opacity: step >= 1 ? 0 : 1, transition: 'opacity 500ms', pointerEvents: 'none' }} aria-hidden={step >= 1}>
-          <p className="mono" style={{ fontSize: 24, letterSpacing: '0.16em', color: 'var(--muted)', textTransform: 'uppercase', margin: 0 }}>
-            Imagine…
-          </p>
-          <p style={{ fontFamily: 'var(--f-display)', fontSize: 84, lineHeight: 1.05, fontWeight: 600, margin: '24px 0 0', letterSpacing: '-0.02em' }}>
-            Does looking human make a robot <span className="c-predict">intelligent?</span>
+      <div style={{ position: 'absolute', left: 0, top: 70, width: 900 }}>
+        <div style={{ position: 'absolute', top: 120, opacity: step >= 1 ? 0 : 1, transition: 'opacity 300ms' }} aria-hidden={step >= 1}>
+          <p className="statement" style={{ fontSize: 88 }}>
+            Does looking human make a robot intelligent?
           </p>
         </div>
-
         <Reveal at={1}>
-          <p className="mono" style={{ fontSize: 22, letterSpacing: '0.16em', color: 'var(--physical)', textTransform: 'uppercase', margin: 0 }}>
-            Keynote · GSIRE 2.0 / AKRASC 4.0
-          </p>
-          <h1 style={{ fontFamily: 'var(--f-display)', fontSize: 104, lineHeight: 0.98, fontWeight: 600, letterSpacing: '-0.03em', margin: '28px 0 0' }}>
-            Do Robots Need to <span className="c-predict">Think</span> Like Humans to Work in Our World?
+          <h1 className="statement" style={{ fontSize: 96, lineHeight: 1.02 }}>
+            Do robots need to think like humans to work in our world?
           </h1>
-          <p style={{ fontSize: 32, lineHeight: 1.35, color: 'var(--muted)', margin: '40px 0 0', maxWidth: 900 }}>
-            Beyond Humanoid Robotics: World Models, Physical Intelligence and the Future of Autonomous Systems
+          <p style={{ fontSize: 34, lineHeight: 1.35, color: 'var(--fg-2)', margin: '40px 0 0', maxWidth: 820 }}>
+            Beyond humanoid robotics: world models, physical intelligence and the future of autonomous systems
           </p>
-          <p className="mono" style={{ fontSize: 20, color: 'var(--dim)', margin: '56px 0 0', letterSpacing: '0.06em' }}>
-            IEEE Robotics and Automation Society · Kerala Chapter
+          <p style={{ fontSize: 24, lineHeight: 1.45, color: 'var(--fg-2)', margin: '64px 0 0' }}>
+            GSIRE 2.0 and AKRASC 4.0
+            <br />
+            IEEE Robotics and Automation Society, Kerala Chapter
           </p>
         </Reveal>
       </div>
@@ -56,67 +43,49 @@ export function S01Title() {
 }
 
 /* ------------------------------------------------------------------ */
-/* 02 — A Human-Shaped Body Is a Design Choice                          */
+/* 02: A human-shaped body is a design choice                          */
 /* ------------------------------------------------------------------ */
-const FORMS = [
-  { name: 'Humanoid', use: 'Human-designed spaces', Fig: Humanoid, scale: 0.52, tone: 'var(--predict)' },
-  { name: 'Mobile manipulator', use: 'Moving work across spaces', Fig: MobileManipulator, scale: 0.82, tone: 'var(--ok)' },
-  { name: 'Fixed arm', use: 'Precise repetitive workcells', Fig: FixedArm, scale: 0.78, tone: 'var(--physical)' },
-  { name: 'Specialised', use: 'Purpose-built capability', Fig: Specialised, scale: 0.8, tone: 'var(--violet)' },
-];
-
 export function S02Body() {
-  const clip = mediaFor('2')[0];
+  const strip = [
+    { p: PHOTOS.atlas, cap: 'Humanoid', use: 'spaces built for people', w: 250, blend: true },
+    { p: PHOTOS.spot, cap: 'Legged', use: 'rough or changing ground', w: 400 },
+    { p: PHOTOS.fanucWelding, cap: 'Fixed arms', use: 'the same weld, thousands of times', w: 470 },
+    { p: PHOTOS.fanucPharmacy, cap: 'Enclosed cell', use: 'one specialised task', w: 470 },
+  ];
   return (
-    <SlideFrame note="Form follows task — original diagram after assets/diagrams/embodiment-spectrum.svg">
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 28 }}>
-        {FORMS.map(({ name, use, Fig, scale, tone }) => (
-          <div key={name} className="card" style={{ padding: '18px 24px 24px', borderTop: `4px solid ${tone}` }}>
-            <svg viewBox="-200 -280 400 300" style={{ width: '100%', height: 240 }} aria-hidden>
-              <line x1={-180} y1={0} x2={180} y2={0} stroke="var(--line)" strokeWidth={3} />
-              <Fig scale={scale} />
-            </svg>
-            <div style={{ fontFamily: 'var(--f-display)', fontSize: 34, fontWeight: 600 }}>{name}</div>
-            <div className="muted" style={{ fontSize: 24, marginTop: 6 }}>
-              {use}
-            </div>
-          </div>
+    <SlideFrame credits={[PHOTOS.spot, PHOTOS.fanucWelding, PHOTOS.fanucPharmacy, PHOTOS.atlas]}>
+      <div style={{ display: 'flex', gap: 28, alignItems: 'flex-end' }}>
+        {strip.map(({ p, cap, use, w, blend }) => (
+          <figure key={cap} style={{ margin: 0, width: w }}>
+            <img src={p.src} alt={p.alt} style={{ display: 'block', width: '100%', height: 340, objectFit: blend ? 'contain' : 'cover', mixBlendMode: blend ? 'multiply' : undefined }} />
+            <figcaption style={{ marginTop: 12, fontSize: 25, lineHeight: 1.3 }}>
+              <b style={{ fontWeight: 600 }}>{cap}</b>
+              <span className="fg-2">, {use}</span>
+            </figcaption>
+          </figure>
         ))}
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1.25fr 1fr', gap: 64, marginTop: 52, alignItems: 'start' }}>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 520px', gap: 80, marginTop: 56 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
           <Reveal at={1}>
-            <p style={{ fontFamily: 'var(--f-display)', fontSize: 60, fontWeight: 600, margin: 0, letterSpacing: '-0.02em' }}>
-              Form <span className="c-physical">≠</span> intelligence
+            <p className="statement" style={{ fontSize: 52 }}>
+              Form is not intelligence.
             </p>
           </Reveal>
           <Reveal at={2}>
-            <p style={{ fontSize: 38, margin: 0 }}>
-              Human-like body <span className="c-physical">≠</span> human-like understanding
+            <p className="statement" style={{ fontSize: 40, fontWeight: 400 }}>
+              A human-like body is not human-like understanding.
             </p>
           </Reveal>
           <Reveal at={3}>
-            <p style={{ fontSize: 38, margin: 0 }}>Capability is task- and environment-dependent</p>
+            <p className="statement" style={{ fontSize: 40, fontWeight: 400 }}>
+              Capability depends on the task and the environment.
+            </p>
           </Reveal>
         </div>
-        <Reveal at={3} className="card" style={{ padding: '28px 32px' }}>
-          <div className="mono muted" style={{ fontSize: 18, letterSpacing: '0.12em', textTransform: 'uppercase' }}>
-            Three separate variables
-          </div>
-          <div style={{ display: 'flex', gap: 14, marginTop: 18, flexWrap: 'wrap' }}>
-            {['Embodiment', 'Cognition', 'Task competence'].map((v, i) => (
-              <span key={v} style={{ fontSize: 30, fontFamily: 'var(--f-display)', fontWeight: 600, color: ['var(--predict)', 'var(--violet)', 'var(--ok)'][i] }}>
-                {v}
-                {i < 2 && <span className="muted"> ·</span>}
-              </span>
-            ))}
-          </div>
-          {clip && (
-            <div style={{ marginTop: 22 }}>
-              <ClipChip clip={clip} />
-            </div>
-          )}
+        <Reveal at={3} style={{ borderLeft: '1.5px solid var(--rule)', paddingLeft: 36, alignSelf: 'end' }}>
+          <p className="label">Embodiment, cognition and task competence are three separate variables.</p>
         </Reveal>
       </div>
     </SlideFrame>
@@ -124,66 +93,44 @@ export function S02Body() {
 }
 
 /* ------------------------------------------------------------------ */
-/* 03 — The Cup Is Not a Simple Task                                    */
+/* 03: The cup is not a simple task                                     */
 /* ------------------------------------------------------------------ */
-interface Callout {
-  label: string;
-  q: string;
-  at: number;
-  side: 'l' | 'r';
-  y: number;
-  /** Anchor on the cup (SVG coords). */
-  ax: number;
-  ay: number;
-}
-const CUP_X = 848;
-const CUP_Y = 300;
-const CALLOUTS: Callout[] = [
-  { label: 'Pose', q: 'Upright? Which way is the handle?', at: 1, side: 'l', y: 70, ax: CUP_X - 90, ay: CUP_Y - 128 },
-  { label: 'Material', q: 'Ceramic or paper?', at: 1, side: 'r', y: 70, ax: CUP_X + 84, ay: CUP_Y - 90 },
-  { label: 'Fill level', q: 'Full or empty?', at: 2, side: 'l', y: 210, ax: CUP_X - 70, ay: CUP_Y - 40 },
-  { label: 'Centre of mass', q: 'Where is the weight?', at: 2, side: 'r', y: 210, ax: CUP_X, ay: CUP_Y + 40 },
-  { label: 'Grip', q: 'Handle or body? Is the handle strong?', at: 3, side: 'r', y: 350, ax: CUP_X + 160, ay: CUP_Y - 10 },
-  { label: 'Friction', q: 'Is the surface wet?', at: 3, side: 'l', y: 350, ax: CUP_X - 84, ay: CUP_Y + 40 },
-  { label: 'Contact force', q: 'How much force is enough?', at: 4, side: 'l', y: 490, ax: CUP_X - 74, ay: CUP_Y + 100 },
-  { label: 'Slip', q: 'What if it starts slipping?', at: 4, side: 'r', y: 490, ax: CUP_X + 70, ay: CUP_Y + 110 },
+const CX = 832;
+const CY = 290;
+const LEFT_X = 520;
+const RIGHT_X = 1144;
+const CALLOUTS: { label: string; sub: string; at: number; side: 'l' | 'r'; y: number; a: [number, number] }[] = [
+  { label: 'Pose', sub: 'Upright? Where is the handle?', at: 1, side: 'l', y: 60, a: [CX - 86, CY - 128] },
+  { label: 'Material', sub: 'Ceramic or paper?', at: 1, side: 'r', y: 60, a: [CX + 70, CY - 100] },
+  { label: 'Fill level', sub: 'Full or empty?', at: 2, side: 'l', y: 190, a: [CX - 74, CY - 44] },
+  { label: 'Centre of mass', sub: 'Where is the weight?', at: 2, side: 'r', y: 190, a: [CX + 6, CY + 40] },
+  { label: 'Grip', sub: 'Handle or body? Is the handle strong?', at: 3, side: 'r', y: 320, a: [CX + 166, CY - 10] },
+  { label: 'Friction', sub: 'Is the surface wet?', at: 3, side: 'l', y: 320, a: [CX - 88, CY + 40] },
+  { label: 'Contact force', sub: 'How much is enough?', at: 4, side: 'l', y: 450, a: [CX - 76, CY + 104] },
+  { label: 'Slip', sub: 'What if it starts to slide?', at: 4, side: 'r', y: 450, a: [CX + 66, CY + 112] },
 ];
 
 export function S03Cup() {
   const step = useStep();
   return (
     <SlideFrame note="Labels are explanatory, not measured values">
-      <svg viewBox="0 0 1696 560" style={{ width: '100%', height: 560 }} role="img" aria-label="A cup recognised by a detector, with hidden physical variables revealed around it: pose, material, fill level, centre of mass, grip, friction, contact force and slip.">
-        <Cup x={CUP_X} y={CUP_Y} scale={1.6} fill={0.62} />
-        {/* recognition: the easy part */}
-        <g opacity={step >= 1 ? 0.45 : 1} style={{ transition: 'opacity 500ms' }}>
-          <rect x={CUP_X - 120} y={CUP_Y - 150} width={300} height={290} fill="none" stroke="var(--predict)" strokeWidth={3} rx={6} />
-          <rect x={CUP_X - 120} y={CUP_Y - 190} width={210} height={40} fill="var(--predict)" rx={6} />
-          <text x={CUP_X - 106} y={CUP_Y - 162} className="t-mono" fontSize={22} fontWeight={600} fill="var(--ink)">
-            CUP · recognised
+      <svg viewBox="0 0 1664 560" style={{ width: '100%', height: 560 }} role="img" aria-label="A cup that a detector has recognised, with the physical properties it cannot see labelled around it: pose, material, fill level, centre of mass, grip, friction, contact force and slip.">
+        <Cup x={CX} y={CY} scale={1.6} fill={0.62} />
+        {/* What recognition gives you: a box and a word. */}
+        <g opacity={step >= 1 ? 0.35 : 1} style={{ transition: 'opacity 300ms' }}>
+          <rect x={CX - 118} y={CY - 150} width={300} height={290} fill="none" stroke={INK2} strokeWidth={1.5} strokeDasharray={DASH} />
+          <text x={CX - 118} y={CY - 162} fontSize={24} fill={INK2}>
+            cup (detected)
           </text>
         </g>
-        {CALLOUTS.map((c) => {
-          const visible = step >= c.at;
-          const lx = c.side === 'l' ? 470 : 1226;
-          const tx = c.side === 'l' ? 440 : 1256;
-          const anchor = c.side === 'l' ? 'end' : 'start';
-          return (
-            <g key={c.label} style={{ opacity: visible ? 1 : 0, transition: 'opacity 500ms var(--ease)' }} aria-hidden={!visible}>
-              <path d={`M${c.ax} ${c.ay} L${lx} ${c.y + 18}`} stroke="var(--physical)" strokeWidth={2} fill="none" opacity={0.7} />
-              <circle cx={c.ax} cy={c.ay} r={8} fill="var(--physical)" />
-              <text x={tx} y={c.y + 14} textAnchor={anchor} className="t-display" fontSize={38} fontWeight={600} fill="var(--physical)">
-                {c.label}
-              </text>
-              <text x={tx} y={c.y + 52} textAnchor={anchor} fontSize={25} fill="var(--muted)">
-                {c.q}
-              </text>
-            </g>
-          );
-        })}
+        {CALLOUTS.map((c) => (
+          <Show key={c.label} at={c.at}>
+            <Leader from={c.a} to={[c.side === 'l' ? LEFT_X : RIGHT_X, c.y]} label={c.label} sub={c.sub} anchor={c.side === 'l' ? 'end' : 'start'} size={32} />
+          </Show>
+        ))}
       </svg>
-      <Reveal at={5} style={{ marginTop: 20 }}>
-        <KeyLine size={58}>
+      <Reveal at={5} style={{ marginTop: 26 }}>
+        <KeyLine size={62}>
           Recognising a cup is not the same as knowing how to <span className="mark">pick it up.</span>
         </KeyLine>
       </Reveal>
@@ -192,88 +139,79 @@ export function S03Cup() {
 }
 
 /* ------------------------------------------------------------------ */
-/* 04 — The Physical World Does Not Hold Still                          */
+/* 04: The physical world does not hold still                           */
 /* ------------------------------------------------------------------ */
 const CHALLENGES = ['Partial observations', 'Hidden properties', 'Contact and friction', 'Unpredictable change', 'Errors that compound'];
 
 export function S04World() {
   const step = useStep();
-  const on = (n: number) => ({ opacity: step >= n ? 1 : 0, transition: 'opacity 500ms var(--ease)' });
+  const [hatch, hatchDef] = useHatch(INK3);
+  const [arrow, arrowDef] = useArrow(INK);
   return (
-    <SlideFrame note="Structured automation remains highly capable — the challenge is reliable operation in less structured settings">
-      <div style={{ display: 'grid', gridTemplateColumns: '600px 1fr', gap: 56, alignItems: 'center', flex: 1 }}>
-        <ol className="pill-list" style={{ gap: 30 }}>
+    <SlideFrame note="Structured automation remains highly capable. The challenge is reliable operation in less structured settings">
+      <div style={{ display: 'grid', gridTemplateColumns: '560px 1fr', gap: 64, alignItems: 'center', flex: 1 }}>
+        <ol className="list" style={{ gap: 26 }}>
           {CHALLENGES.map((c, i) => (
-            <Reveal as="li" key={c} at={i + 1} style={{ fontSize: 40 }}>
-              <span>
-                <span className="mono c-physical" style={{ fontSize: 22, marginRight: 14 }}>
-                  0{i + 1}
-                </span>
-                {c}
-              </span>
+            <Reveal as="li" key={c} at={i + 1} style={{ fontSize: 38 }}>
+              {c}
             </Reveal>
           ))}
         </ol>
-        <svg viewBox="0 0 960 660" style={{ width: '100%', height: 660 }} role="img" aria-label="A robot workspace. Overlays show an occluded view, an unknown weight, contact and friction at the gripper, a person entering, and prediction uncertainty that widens over time.">
+        <svg viewBox="0 0 980 660" style={{ width: '100%', height: 660 }} role="img" aria-label="A robot workspace seen by a camera. Part of the scene is hidden, the cup's mass is unknown, the gripper meets friction, a person walks in and the cup moves, and the uncertainty of each prediction grows with every step.">
           <defs>
-            <pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-              <line x1="0" y1="0" x2="0" y2="14" stroke="var(--risk)" strokeWidth="3" opacity="0.5" />
-            </pattern>
+            {hatchDef}
+            {arrowDef}
           </defs>
-          {/* camera frustum */}
-          <path d="M60 40 L560 300 L560 470 L60 120 Z" fill="var(--predict-soft)" stroke="var(--predict)" strokeWidth={1.5} strokeDasharray="6 8" />
-          <rect x={20} y={40} width={60} height={40} rx={8} fill="var(--ink-3)" stroke="var(--predict)" strokeWidth={3} />
-          <text x={20} y={28} className="t-mono" fontSize={18} fill="var(--predict)">
-            CAMERA VIEW
+          <rect x={20} y={40} width={64} height={40} fill="var(--fill)" stroke={INK} strokeWidth={2} />
+          <path d="M84 60 L560 290 M84 60 L560 470" stroke={INK3} strokeWidth={1.25} strokeDasharray="4 6" />
+          <text x={20} y={26} fontSize={22} fill={INK2}>
+            camera
           </text>
-          {/* table */}
-          <line x1={140} y1={470} x2={900} y2={470} stroke="var(--line-2)" strokeWidth={5} />
-          {/* cup, drifting when the world changes */}
-          <g style={{ transform: step >= 4 ? 'translateX(60px)' : 'none', transition: 'transform 900ms var(--ease)' }}>
+          <line x1={140} y1={470} x2={920} y2={470} stroke={INK} strokeWidth={2.5} />
+          {Array.from({ length: 13 }, (_, i) => (
+            <line key={i} x1={150 + i * 60} y1={470} x2={130 + i * 60} y2={490} stroke={INK3} strokeWidth={1.25} />
+          ))}
+          <g style={{ transform: step >= 4 ? 'translateX(70px)' : 'none', transition: 'transform 500ms ease-out' }}>
             <Cup x={560} y={396} scale={0.9} fill={0.5} />
           </g>
-          {step >= 4 && <Cup x={560} y={396} scale={0.9} fill={0} ghost opacity={0.5} />}
-          {/* 1 occlusion */}
-          <g style={on(1)}>
-            <rect x={400} y={320} width={110} height={150} fill="url(#hatch)" stroke="var(--risk)" strokeWidth={3} rx={6} />
-            <text x={455} y={305} textAnchor="middle" className="t-mono" fontSize={18} fill="var(--risk)">
-              OCCLUDED
+          <Show at={4}>
+            <Cup x={560} y={396} scale={0.9} fill={0} ghost />
+            <path d="M560 300 H620" stroke={INK} strokeWidth={1.5} markerEnd={arrow} />
+          </Show>
+          <Show at={1}>
+            <rect x={392} y={322} width={110} height={148} fill={hatch} stroke={INK} strokeWidth={1.5} />
+            <text x={447} y={308} textAnchor="middle" fontSize={22} fill={INK2}>
+              not visible
             </text>
-          </g>
-          {/* 2 hidden properties */}
-          <g style={on(2)}>
-            <text x={640} y={250} className="t-display" fontSize={44} fontWeight={600} fill="var(--physical)">
-              ? kg
+          </Show>
+          <Show at={2}>
+            <text x={735} y={232} className="serif" fontSize={46} fontWeight={600} fill={INK}>
+              m = ?
             </text>
-            <text x={640} y={282} className="t-mono" fontSize={18} fill="var(--muted)">
-              mass · fill · material
+            <text x={735} y={264} fontSize={22} fill={INK2}>
+              mass, fill, material
             </text>
-          </g>
-          {/* 3 contact */}
-          <g style={on(3)}>
-            <Gripper x={step >= 4 ? 620 : 560} y={430} gap={150} scale={0.82} color="var(--paper)" />
-            <path d="M470 400 l-38 0 m0 0 l12 -9 m-12 9 l12 9" stroke="var(--physical)" strokeWidth={4} fill="none" />
-            <text x={300} y={395} className="t-mono" fontSize={18} fill="var(--physical)">
-              FRICTION?
+          </Show>
+          <Show at={3}>
+            <Gripper x={step >= 4 ? 630 : 560} y={432} gap={150} scale={0.82} />
+            <text x={250} y={404} className="serif" fontSize={30} fill={INK}>
+              μ = ?
             </text>
-          </g>
-          {/* 4 unpredictable change: a person enters */}
-          <g style={on(4)}>
-            <circle cx={905} cy={300} r={26} fill="none" stroke="var(--risk)" strokeWidth={4} />
-            <path d="M905 330 L905 400 M905 345 L870 385 M905 400 L888 466 M905 400 L925 466" stroke="var(--risk)" strokeWidth={6} strokeLinecap="round" fill="none" />
-            <path d="M940 340 h16 M942 362 h14" stroke="var(--risk)" strokeWidth={3} />
-          </g>
-          {/* 5 compounding error */}
-          <g style={on(5)}>
-            <text x={60} y={535} className="t-mono" fontSize={18} fill="var(--muted)">
-              PREDICTION UNCERTAINTY OVER STEPS
+          </Show>
+          <Show at={4}>
+            <circle cx={900} cy={292} r={22} fill="none" stroke={INK} strokeWidth={2.5} />
+            <path d="M900 316 L900 392 M900 332 L868 368 M900 392 L884 466 M900 392 L918 466" stroke={INK} strokeWidth={2.5} strokeLinecap="round" fill="none" />
+          </Show>
+          <Show at={5}>
+            <text x={140} y={548} fontSize={22} fill={INK2}>
+              uncertainty of each prediction, step by step
             </text>
-            <path d="M60 600 C300 595 600 570 900 535 L900 650 C600 625 300 610 60 610 Z" fill="var(--predict-soft)" />
-            <path d="M60 605 C300 604 600 600 900 592" stroke="var(--predict)" strokeWidth={3} fill="none" />
+            <path d="M140 606 C380 604 640 590 920 560 L920 652 C640 626 380 612 140 610 Z" fill="var(--fill)" />
+            <path d="M140 608 C380 607 640 606 920 606" stroke={INK} strokeWidth={1.5} fill="none" />
             {[0, 1, 2, 3, 4, 5].map((i) => (
-              <circle key={i} cx={60 + i * 168} cy={605 - i * 2.5} r={6} fill="var(--predict)" />
+              <line key={i} x1={140 + i * 156} y1={600} x2={140 + i * 156} y2={616} stroke={INK} strokeWidth={1.5} />
             ))}
-          </g>
+          </Show>
         </svg>
       </div>
     </SlideFrame>
@@ -281,83 +219,69 @@ export function S04World() {
 }
 
 /* ------------------------------------------------------------------ */
-/* 05 — Thinking Means Anticipating Consequences                        */
+/* 05: Thinking means anticipating consequences                         */
 /* ------------------------------------------------------------------ */
 function PushFrame({ mode }: { mode: 'observe' | 'consider' | 'select' }) {
-  // Top-down view of a table; the drop-off edge is on the right.
-  const bx = 300;
+  const [arrow, arrowDef] = useArrow(INK);
+  const [hatch, hatchDef] = useHatch(INK3, 10);
+  const bx = 290;
   const by = 170;
   return (
-    <svg viewBox="0 0 480 330" style={{ width: '100%', height: 300 }} aria-hidden>
-      <rect x={20} y={20} width={400} height={290} rx={10} fill="var(--ink-2)" stroke="var(--line-2)" strokeWidth={3} />
-      <line x1={420} y1={20} x2={420} y2={310} stroke="var(--risk)" strokeWidth={5} strokeDasharray="12 8" />
-      <text x={438} y={170} className="t-mono" fontSize={16} fill="var(--risk)" transform="rotate(90 438 170)" textAnchor="middle">
-        EDGE
+    <svg viewBox="0 0 480 350" style={{ width: '100%', height: 310 }} aria-hidden>
+      <defs>
+        {arrowDef}
+        {hatchDef}
+      </defs>
+      <rect x={20} y={20} width={390} height={290} fill="none" stroke={INK} strokeWidth={2} />
+      <rect x={410} y={20} width={50} height={290} fill={hatch} />
+      <text x={435} y={340} textAnchor="middle" fontSize={20} fill={INK2}>
+        edge
       </text>
       {mode === 'consider' && (
         <>
-          {/* push A: towards the edge → falls */}
-          <rect x={bx + 90} y={by - 35} width={70} height={70} rx={8} fill="none" stroke="var(--risk)" strokeWidth={3} strokeDasharray="8 6" transform={`rotate(24 ${bx + 125} ${by})`} />
-          <path d={`M${bx - 110} ${by} h70`} stroke="var(--risk)" strokeWidth={5} markerEnd="url(#arrR)" />
-          <text x={bx + 150} y={by + 70} textAnchor="middle" fontSize={22} fill="var(--risk)" fontWeight={600}>
-            ✕ falls
-          </text>
-          {/* push B: along the edge → stays */}
-          <rect x={bx - 35} y={by - 140} width={70} height={70} rx={8} fill="none" stroke="var(--ok)" strokeWidth={3} strokeDasharray="8 6" />
-          <path d={`M${bx} ${by + 120} v-70`} stroke="var(--ok)" strokeWidth={5} markerEnd="url(#arrG)" />
-          <text x={bx - 60} y={by - 150} textAnchor="end" fontSize={22} fill="var(--ok)" fontWeight={600}>
-            ✓ stays
-          </text>
+          <rect x={bx + 90} y={by - 35} width={70} height={70} fill="none" stroke={INK2} strokeWidth={2} strokeDasharray={DASH} transform={`rotate(24 ${bx + 125} ${by})`} />
+          <path d={`M${bx - 120} ${by} H${bx - 50}`} stroke={INK} strokeWidth={2} markerEnd={arrow} />
+          <Cross x={bx + 125} y={by + 72} s={0.9} />
+          <rect x={bx - 35} y={by - 145} width={70} height={70} fill="none" stroke={INK2} strokeWidth={2} strokeDasharray={DASH} />
+          <path d={`M${bx} ${by + 120} V${by + 50}`} stroke={INK} strokeWidth={2} markerEnd={arrow} />
+          <Tick x={bx - 70} y={by - 106} s={0.9} />
         </>
       )}
-      <defs>
-        <marker id="arrR" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-          <path d="M0 0 L10 5 L0 10 z" fill="var(--risk)" />
-        </marker>
-        <marker id="arrG" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-          <path d="M0 0 L10 5 L0 10 z" fill="var(--ok)" />
-        </marker>
-      </defs>
-      <rect
-        x={bx - 35}
-        y={(mode === 'select' ? by - 105 : by) - 35}
-        width={70}
-        height={70}
-        rx={8}
-        fill="var(--physical-soft)"
-        stroke="var(--physical)"
-        strokeWidth={4}
-      />
-      {mode === 'select' && <rect x={bx - 35} y={by - 35} width={70} height={70} rx={8} fill="none" stroke="var(--line-2)" strokeWidth={2} strokeDasharray="6 6" />}
+      {mode === 'select' && <rect x={bx - 35} y={by - 35} width={70} height={70} fill="none" stroke={INK3} strokeWidth={1.5} strokeDasharray={DASH} />}
+      <rect x={bx - 35} y={(mode === 'select' ? by - 110 : by) - 35} width={70} height={70} fill="var(--fill)" stroke={INK} strokeWidth={2.5} />
     </svg>
   );
 }
 
 export function S05Thinking() {
   const frames: { mode: 'observe' | 'consider' | 'select'; t: string; d: string; at: number }[] = [
-    { mode: 'observe', t: '1 · Observe', d: 'A block near the edge', at: 1 },
-    { mode: 'consider', t: '2 · Imagine two pushes', d: 'Predict each outcome first', at: 2 },
-    { mode: 'select', t: '3 · Choose the safer one', d: 'Act, then check', at: 3 },
+    { mode: 'observe', t: 'Observe', d: 'A block near the edge.', at: 1 },
+    { mode: 'consider', t: 'Imagine two pushes', d: 'Dashed: predicted, not yet real.', at: 2 },
+    { mode: 'select', t: 'Choose the safer one', d: 'Then act, and check.', at: 3 },
   ];
   return (
-    <SlideFrame title={<>“Thinking” means anticipating consequences</>} note="Functional analogy — not a claim that human cognition runs an explicit physics simulation">
-      <div style={{ display: 'flex', gap: 56, alignItems: 'baseline', flexWrap: 'wrap' }}>
-        <p style={{ fontSize: 44, margin: 0, color: 'var(--muted)' }}>Not consciousness.</p>
-        <p style={{ fontSize: 44, margin: 0, color: 'var(--muted)' }}>Not a human mind.</p>
-        <Reveal at={1}>
-          <p style={{ fontFamily: 'var(--f-display)', fontSize: 56, fontWeight: 600, margin: 0 }} className="c-predict">
-            Useful prediction before action.
-          </p>
-        </Reveal>
-      </div>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 32, marginTop: 44 }}>
-        {frames.map((f) => (
-          <Reveal key={f.t} at={f.at} className="card" style={{ padding: '22px 26px' }}>
+    <SlideFrame title="“Thinking” means anticipating consequences" note="A functional analogy, not a claim that human cognition runs an explicit physics simulation">
+      <p className="statement" style={{ fontSize: 44, color: 'var(--fg-3)', fontWeight: 400 }}>
+        Not consciousness. Not a human mind.
+      </p>
+      <Reveal at={1}>
+        <p className="statement" style={{ fontSize: 60, marginTop: 10 }}>
+          Useful prediction before action.
+        </p>
+      </Reveal>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 72, marginTop: 44 }}>
+        {frames.map((f, i) => (
+          <Reveal key={f.t} at={f.at}>
             <PushFrame mode={f.mode} />
-            <div style={{ fontFamily: 'var(--f-display)', fontSize: 32, fontWeight: 600, marginTop: 10 }}>{f.t}</div>
-            <div className="muted" style={{ fontSize: 24 }}>
+            <p style={{ fontSize: 30, margin: '14px 0 0', fontWeight: 600 }}>
+              <span className="fg-3" style={{ fontWeight: 400, marginRight: 14 }}>
+                {i + 1}
+              </span>
+              {f.t}
+            </p>
+            <p className="label" style={{ marginTop: 4 }}>
               {f.d}
-            </div>
+            </p>
           </Reveal>
         ))}
       </div>

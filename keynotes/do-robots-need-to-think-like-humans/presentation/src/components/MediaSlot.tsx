@@ -4,10 +4,9 @@ import { useSlide } from './SlideKit';
 
 /**
  * A video slot that never blocks the keynote:
- * - Shows the original-diagram fallback by default (works offline).
- * - YouTube clips load only on click, via the publisher's privacy-enhanced embed.
- * - Other clips open on the official page (no downloading or re-hosting).
- * Source and planned duration stay visible on the slide.
+ * - shows an original drawing by default (works offline);
+ * - YouTube clips load only on click, via the publisher's privacy-enhanced embed;
+ * - other clips open on the official page (no downloading or re-hosting).
  */
 export function MediaSlot({ clip, fallback, height = 420 }: { clip: MediaClip; fallback: ReactNode; height?: number }) {
   const { isStatic } = useSlide();
@@ -20,66 +19,46 @@ export function MediaSlot({ clip, fallback, height = 420 }: { clip: MediaClip; f
       (clip.endSec ? `&end=${clip.endSec}` : '');
 
   return (
-    <figure style={{ margin: 0, display: 'flex', flexDirection: 'column', gap: 12 }}>
-      <div
-        style={{
-          position: 'relative',
-          height,
-          borderRadius: 18,
-          overflow: 'hidden',
-          border: '1.5px solid var(--line)',
-          background: 'var(--ink-2)',
-        }}
-      >
+    <figure style={{ margin: 0 }}>
+      <div style={{ position: 'relative', height, border: '1.5px solid var(--rule)', background: 'var(--bg)' }}>
         {playing && embed && !isStatic ? (
           <iframe
             src={embed}
             title={`${clip.publisher}: ${clip.title}`}
             allow="autoplay; encrypted-media; picture-in-picture"
             referrerPolicy="strict-origin-when-cross-origin"
-            style={{ width: '100%', height: '100%', border: 0 }}
+            style={{ width: '100%', height: '100%', border: 0, background: '#000' }}
           />
         ) : (
-          <>
-            <div style={{ position: 'absolute', inset: 0 }}>{fallback}</div>
-            {!isStatic && (
-              <div style={{ position: 'absolute', right: 16, bottom: 16, display: 'flex', gap: 10 }}>
-                {embed ? (
-                  <button className="media-btn" onClick={() => setPlaying(true)} aria-label={`Play ${clip.title} (${clip.plannedSec} seconds)`}>
-                    ▶ Play {clip.plannedSec}s
-                  </button>
-                ) : (
-                  <a className="media-btn" href={clip.url} target="_blank" rel="noreferrer noopener" aria-label={`Open ${clip.title} on the official page`}>
-                    ↗ Official clip · {clip.plannedSec}s
-                  </a>
-                )}
-              </div>
-            )}
-          </>
-        )}
-        {playing && (
-          <button className="media-btn" style={{ position: 'absolute', top: 12, right: 12 }} onClick={() => setPlaying(false)} aria-label="Close video">
-            ✕
-          </button>
+          <div style={{ position: 'absolute', inset: 0 }}>{fallback}</div>
         )}
       </div>
-      <figcaption className="mono" style={{ fontSize: 17, color: 'var(--dim)', display: 'flex', gap: 12, alignItems: 'baseline' }}>
-        <span style={{ color: 'var(--muted)' }}>{clip.id}</span>
+      <figcaption className="small" style={{ marginTop: 12, display: 'flex', justifyContent: 'space-between', gap: 20, alignItems: 'baseline' }}>
         <span>
-          {clip.publisher} — “{clip.title}”
+          {clip.publisher}, “{clip.title}”
         </span>
+        {!isStatic &&
+          (embed ? (
+            <button className="slide-btn" onClick={() => setPlaying((p) => !p)} aria-label={playing ? 'Close video' : `Play ${clip.title}, about ${clip.plannedSec} seconds`}>
+              {playing ? 'Close video' : `Play clip, ${clip.plannedSec} s`}
+            </button>
+          ) : (
+            <a className="slide-btn" href={clip.url} target="_blank" rel="noreferrer noopener">
+              Open official clip, {clip.plannedSec} s
+            </a>
+          ))}
       </figcaption>
     </figure>
   );
 }
 
-/** Compact link to an optional official clip, for slides where an inline slot would crowd the design. */
-export function ClipChip({ clip }: { clip: MediaClip }) {
+/** Plain link to an optional official clip. */
+export function ClipLink({ clip }: { clip: MediaClip }) {
   const { isStatic } = useSlide();
   if (isStatic) return null;
   return (
-    <a className="media-btn" href={clip.url} target="_blank" rel="noreferrer noopener" aria-label={`Optional clip: ${clip.publisher}, ${clip.title}`}>
-      ↗ {clip.optional ? 'Optional clip' : 'Clip'} · {clip.publisher} · {clip.plannedSec}s
+    <a className="slide-btn" href={clip.url} target="_blank" rel="noreferrer noopener">
+      {clip.optional ? 'Optional clip' : 'Clip'}: {clip.publisher}, {clip.plannedSec} s
     </a>
   );
 }
