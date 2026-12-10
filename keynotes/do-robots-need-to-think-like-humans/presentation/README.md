@@ -1,0 +1,146 @@
+# Presentation app — Do Robots Need to Think Like Humans?
+
+An interactive React keynote for GSIRE 2.0 / AKRASC 4.0 (IEEE RAS Kerala Chapter):
+**17 timed slides (exactly 20:00)** plus a **5-slide student appendix** that is untimed.
+
+The research, narrative and source documents in the parent folder are the source of truth. This app
+presents them and does not replace them. Speaker notes are condensed from
+[`../narrative/SLIDE_STORYBOARD.md`](../narrative/SLIDE_STORYBOARD.md) and
+[`../narrative/ENGINEERING_AND_STUDENT_ADDENDUM.md`](../narrative/ENGINEERING_AND_STUDENT_ADDENDUM.md).
+
+## Run it
+
+```powershell
+npm install
+npm run dev          # http://localhost:5173
+```
+
+| Command | Result |
+|---|---|
+| `npm run build` | `dist/` — static site (serve with `npm run preview`) |
+| `npm run build:single` | `dist-single/index.html` — **one self-contained file** (JS, CSS and fonts inlined, ~0.75 MB). Copy it to the venue laptop and USB stick as the offline fallback. |
+| `npm test` | Timing and navigation unit tests (checks the 17 durations sum to 20:00) |
+| `npm run typecheck` | TypeScript check |
+
+## Presenting
+
+1. Open the deck on the projector screen and press **F** for full screen.
+2. Press **S** to open the **presenter view** in a second window on your laptop screen. Both windows stay in sync, and either one can drive the deck.
+3. Press **P** (or *Start keynote clock*) when you begin speaking.
+
+| Key | Action |
+|---|---|
+| → ↓ Space PgDn | Next build / slide (works with standard clickers) |
+| ← ↑ PgUp | Previous build / slide |
+| Shift + ← → | Skip builds |
+| `7` Enter · `a2` Enter | Jump to slide 7 · appendix A2 |
+| P | Start / pause the keynote clock |
+| Q | Start / pause the 10-minute Q&A timer |
+| T | Rehearsal timing overlay on the audience screen |
+| O | Overview of all slides |
+| R | Sources (reference register) |
+| B or . | Black screen |
+| ? | Keyboard help |
+
+**Presenter view** shows:
+- the current and next build
+- speaker notes, including audience prompts, transitions, evidence and claims to avoid
+- the total clock against 20:00, and a per-slide timer against its target
+- an **ahead / on pace / behind** badge, measured against each slide's planned window (±10 s tolerance)
+- a clickable timeline of all 17 slides, showing time spent per slide
+- the Q&A countdown and video budget
+
+The keynote clock **only runs on main slides**. Moving into the appendix freezes it. Clock state persists in `localStorage`, so a reload does not lose your time. *Reset* clears it.
+
+**Print / PDF fallback:** open `?view=print` and use the browser's Print → Save as PDF; every slide prints fully built. `?view=print&notes=1` adds speaker notes for a paper copy at the lectern.
+
+URLs deep-link to slides: `#/9`, `#/a3`.
+
+## Timing (fixed editorial constraints)
+
+| # | Slide | Target | Ends |
+|--:|---|--:|--:|
+| 1 | Do Robots Need to Think Like Humans? | 0:50 | 0:50 |
+| 2 | A Human-Shaped Body Is a Design Choice | 1:05 | 1:55 |
+| 3 | The Cup Is Not a Simple Task | 1:20 | 3:15 |
+| 4 | The Physical World Does Not Hold Still | 1:10 | 4:25 |
+| 5 | Thinking Means Anticipating Consequences | 1:05 | 5:30 |
+| 6 | What Is a World Model? | 1:25 | 6:55 |
+| 7 | One Action. Many Possible Futures. | 1:10 | 8:05 |
+| 8 | VLA, World Models and World-Action Models | 1:05 | 9:10 |
+| 9 | The Frontier: Cosmos 3 and Genie 4 | 1:10 | 10:20 |
+| 10 | A Convincing Video Can Still Fail in Reality | 1:25 | 11:45 |
+| 11 | Do World Models Actually Make Better Robots? | 1:20 | 13:05 |
+| 12 | Physical Intelligence Is a Systems Problem | 1:10 | 14:15 |
+| 13 | The Body Is Part of the Intelligence | 1:00 | 15:15 |
+| 14 | Contact Is Where Mechanics Meets Intelligence | 1:00 | 16:15 |
+| 15 | A Robot Needs More Than Eyes | 1:00 | 17:15 |
+| 16 | Two Time Scales. One Physical System. | 1:00 | 18:15 |
+| 17 | The Next Breakthrough May Not Look Like a Humanoid | 1:45 | 20:00 |
+
+The three signature lines appear on the slide where each one lands, with an amber key-line treatment:
+slide 3 (recognising a cup is not knowing how to pick it up), slide 10 (visual plausibility is not
+physical executability) and slide 11 (whether world models make robots measurably better).
+
+## Media and rights
+
+No third-party image or video is stored in this repository (see [`../assets/README.md`](../assets/README.md)).
+
+- **Genie 4 (VID-01, slide 9)** loads only when clicked. It plays through YouTube's privacy-enhanced embed, which is the standard playback method.
+- **Cosmos 3 (VID-06), RoboWM-Bench (VID-07) and the optional Atlas clip (VID-03)** open on the official publisher pages.
+- Every video slot shows an **original illustration by default**, so a dead network never costs keynote time.
+- Planned playback is **45 s core + 10 s optional = 55 s**, within the 45–60 s budget. The presenter view tracks this.
+
+**Before the event:**
+- [ ] Preview each clip and set the real `startSec` / `endSec` in [`src/data/media.ts`](src/data/media.ts). In/out points are placeholders until verified; set `inOutVerified: true` once done. The presenter view flags any clip still unverified.
+- [ ] Record each clip you play in [`../assets/CAPTIONS_AND_ATTRIBUTION.md`](../assets/CAPTIONS_AND_ATTRIBUTION.md).
+- [ ] Test playback on the event laptop and network, and re-check Cosmos 3 / Genie 4 access shortly before 12 December 2026.
+
+## Design system
+
+The look is an engineering drawing at night: dark ink background, faint grid, line-art figures. Each colour has one meaning, used the same way on every slide:
+
+| Colour | Meaning |
+|---|---|
+| Cyan | Prediction, imagined futures, world models |
+| Amber | Physical reality: contact, force, the body; also the signature lines |
+| Coral | Failure, risk, safety |
+| Green | Success, verified outcome |
+
+Type is Space Grotesk (display), IBM Plex Sans (text) and IBM Plex Mono (labels, data, timers). The fonts are bundled locally, Latin subset only.
+
+Every slide is a fixed 1920×1080 canvas, scaled to fit any screen. Builds (step reveals) are declared per slide. Animations respect `prefers-reduced-motion`.
+
+All diagrams are **original React/SVG**. Six of them re-draw the repository diagrams in
+[`../assets/diagrams/`](../assets/diagrams/) in the keynote's visual language, so they can animate in stages:
+
+| Repository diagram | Slides |
+|---|---|
+| `embodiment-spectrum` | 2, 12 |
+| `world-model-loop` | 6 |
+| `multiple-futures` | 7 |
+| `mechanical-body-intelligence` | 13 |
+| `sensor-fusion-robot` | 15 |
+| `two-time-scale-control` | 16 |
+
+The original SVGs are unchanged. The recurring cup (`src/components/Cup.tsx`) is the narrative anchor on slides 1, 3, 4, 7, 9, 10, 12, 14 and 17.
+
+Interactive moments, all optional, so the talk works without them:
+- **Slide 7:** click a branch to focus one possible future.
+- **Slide 13:** switch finger stiffness between rigid, compliant and adjustable to show the trade-off.
+- **Slide 16:** *Simulate model stall*. The planner freezes while real-time control and the safety layer carry on.
+
+## Code map
+
+```
+src/
+  deck/        slides.ts (registry + speaker notes), timing.ts, store.ts (synced state), tests
+  data/        sources.ts (mirror of SOURCE_REGISTER), media.ts (clip plan + budget)
+  components/  SlideKit (frame, Reveal, KeyLine), Stage, Cup, Figures, MediaSlot
+  slides/      main/act1–act3, engineering, closing · appendix/
+  views/       AudienceView, PresenterView, PrintView, Overlays, shared (keys, timing view)
+  styles/      global.css (design tokens, slides), chrome.css (presenter, overlays, print)
+```
+
+To change slide content, edit the slide component and its notes in `src/deck/slides.ts`. Change durations in
+`src/deck/timing.ts` **only** if the editorial timing changes; the tests enforce exactly 20:00.

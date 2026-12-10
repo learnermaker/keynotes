@@ -6,7 +6,7 @@ A workspace for researching, preparing, delivering, and preserving keynote prese
 
 | Folder | Topic | Status |
 |---|---|---|
-| [do-robots-need-to-think-like-humans](keynotes/do-robots-need-to-think-like-humans/) | Do Robots Need to Think Like Humans to Work in Our World? | Research, core storyboard, engineering extensions and student addendum prepared |
+| [do-robots-need-to-think-like-humans](keynotes/do-robots-need-to-think-like-humans/) | Do Robots Need to Think Like Humans to Work in Our World? | Interactive React keynote built (17 slides, 20:00 + 5-slide student appendix) |
 
 ## Project conventions
 

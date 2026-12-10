@@ -1,0 +1,373 @@
+/**
+ * The deck: 17 timed main slides + 5 untimed student appendix slides.
+ * Speaker notes are condensed from narrative/SLIDE_STORYBOARD.md (slides 1–12, 17)
+ * and narrative/ENGINEERING_AND_STUDENT_ADDENDUM.md (slides 13–16, A1–A5).
+ * Those documents remain the source of truth.
+ */
+import type { SlideDef } from './types';
+import { MAIN_DURATIONS_SEC } from './timing';
+import { S01Title, S02Body, S03Cup, S04World, S05Thinking } from '../slides/main/act1';
+import { S06WorldModel, S07Futures, S08Terms, S09Frontier } from '../slides/main/act2';
+import { S10Reality, S11Evidence, S12Systems } from '../slides/main/act3';
+import { S13Body, S14Contact, S15Sensors, S16TimeScales } from '../slides/main/engineering';
+import { S17Close } from '../slides/main/closing';
+import { A1Team, A2Mechanical, A3Electronics, A4AI, A5Research } from '../slides/appendix/appendix';
+
+type MainDef = Omit<SlideDef, 'durationSec' | 'label' | 'id'>;
+
+const MAIN: MainDef[] = [
+  {
+    title: 'Do Robots Need to Think Like Humans?',
+    section: 'provocation',
+    steps: 1,
+    Component: S01Title,
+    notes: {
+      script: [
+        'Open with no introduction or biography.',
+        '“Imagine a robot that looks exactly like a human. Two arms, two legs, cameras for eyes, sophisticated AI. Now put an unfamiliar object in front of it. Ask it to pick it up, understand how it behaves, and adapt when something unexpected happens.”',
+        '“Does looking human make it intelligent? And does a robot need to think like us to work in our world?”',
+        'Pause — then click to reveal the title.',
+      ],
+      audience: 'Let the question sit for two seconds. No show of hands yet.',
+      transition: '“To answer that, we need to separate the body of a robot from the intelligence of a robot.”',
+      evidence: ['Conceptual original illustration — not documentary evidence.'],
+      avoid: ['Do not imply humanoid robots are unintelligent or that human form has no practical value.'],
+    },
+  },
+  {
+    title: 'A Human-Shaped Body Is a Design Choice',
+    section: 'provocation',
+    steps: 3,
+    Component: S02Body,
+    notes: {
+      script: [
+        '“We are fascinated by humanoids because our world is built around human dimensions: doors, stairs, tools, shelves, workstations. A human-like body may be useful in those spaces.”',
+        '“But a body is an engineering choice. A robot arm may be better at welding. A wheeled manipulator may be better at moving through a factory. A specialised machine may be safer, cheaper and more reliable.”',
+        'Make it explicit: embodiment, cognition and task competence are separate variables.',
+      ],
+      audience: '“If the task is welding the same seam ten thousand times, would you choose a humanoid?”',
+      transition: '“The more interesting question is not what shape the robot has. It is what the robot must know before it acts.”',
+      evidence: ['Original diagram (embodiment-spectrum). Optional 8–10 s Atlas clip (VID-03) — cut first if over the video budget.'],
+      avoid: ['Not a humanoid-versus-non-humanoid debate. The point is fit-for-purpose design.'],
+    },
+  },
+  {
+    title: 'The Cup Is Not a Simple Task',
+    section: 'gap',
+    steps: 5,
+    Component: S03Cup,
+    notes: {
+      script: [
+        '“Suppose I ask a robot to pick up this cup. Recognition is the easy part.”',
+        'Click through the hidden variables: “Is it upright? Ceramic or paper? Full or empty? Where is its centre of mass? Is the handle strong? Is the surface wet? How much force is enough? What if it starts slipping?”',
+        'A robot may need visual, depth, proprioceptive, force or tactile information — no single sensor reveals everything.',
+        'Final click: deliver signature line 1 slowly.',
+      ],
+      audience: '“What is the first thing that could go wrong?” Take one or two quick answers, then continue.',
+      transition: '“This is why the physical world is harder than a clean digital prompt.”',
+      evidence: ['Labels are explanatory, not measured values.'],
+      avoid: ['Do not imply every cup-picking task needs a foundation model. Conventional perception, grasp planning and control work well in many constrained settings.'],
+    },
+  },
+  {
+    title: 'The Physical World Does Not Hold Still',
+    section: 'gap',
+    steps: 5,
+    Component: S04World,
+    notes: {
+      script: [
+        '“In a structured workcell, the robot may know where the object is, where it should go, and what trajectory to follow.”',
+        '“In a less structured environment, the object may move, deform, be occluded, or behave differently than expected. The robot sees only part of the state.”',
+        '“Its action changes the world — and the next observation is different because it acted.” Errors compound.',
+        'Traditional automation remains highly capable; the challenge is extending reliable operation into less structured conditions.',
+      ],
+      transition: '“So what do we mean when we say a robot needs to ‘think’?”',
+      avoid: ['Do not frame structured automation as obsolete.'],
+    },
+  },
+  {
+    title: 'Thinking Means Anticipating Consequences',
+    section: 'gap',
+    steps: 3,
+    Component: S05Thinking,
+    notes: {
+      script: [
+        '“When I use the word ‘think’ today, I am not talking about consciousness or copying the human brain.”',
+        '“I mean something much more practical: can a machine build a useful representation of its surroundings, anticipate what might happen if it acts, and adjust when reality differs from its expectation?”',
+        'Walk the block-push frames: observe → imagine two pushes → choose the safer one. A system that evaluates consequences has more than recognition; it has action-relevant prediction.',
+      ],
+      transition: '“This brings us to one of the most interesting ideas in robotics today: the world model.”',
+      avoid: ['Do not say human cognition is literally an explicit physics simulator.'],
+    },
+  },
+  {
+    title: 'What Is a World Model?',
+    section: 'world-models',
+    steps: 6,
+    Component: S06WorldModel,
+    sources: ['R01', 'R02', 'R03'],
+    notes: {
+      script: [
+        'Read the definition: “an internal representation or learned model that predicts how relevant parts of an environment may evolve — including how they may change under candidate actions.”',
+        'Click through the loop: Observe the scene → Estimate state and uncertainty → Predict possible outcomes under actions → Evaluate against goal and constraints → Act → Observe again and correct.',
+        'Emphasise: a conceptual pattern, not one universal architecture. Prediction may be visual, spatial, dynamical or task-specific.',
+      ],
+      audience: '“What is missing if the robot predicts but never checks what actually happened?” → feedback and correction (reveal the loop).',
+      transition: '“The important word is ‘possible’. A robot should not imagine only one future.”',
+      evidence: ['Original diagram informed by world-model surveys R01–R03.'],
+      avoid: ['Do not portray this as the exact architecture of Cosmos, Genie or any specific system.'],
+    },
+  },
+  {
+    title: 'One Action. Many Possible Futures.',
+    section: 'world-models',
+    steps: 3,
+    Component: S07Futures,
+    notes: {
+      script: [
+        '“Imagine the robot wants to move this cup. It could push, lift, tilt — or let go. Each action creates a different future.”',
+        '“The robot can compare those futures before committing. But predictions are not certainties.” Point at the spread of ghosts: wider spread = less certain.',
+        '“A useful system must represent uncertainty, not simply produce a confident-looking answer.” Judge prediction quality by whether it improves the decision — not how beautiful the predicted image is.',
+        'Tip: click a branch to highlight it.',
+      ],
+      transition: '“This is where several research directions meet — and where terminology can become confusing.”',
+      avoid: ['Do not suggest a model can exhaustively simulate every possible future.'],
+    },
+  },
+  {
+    title: 'VLA, World Models and World-Action Models',
+    section: 'world-models',
+    steps: 3,
+    Component: S08Terms,
+    sources: ['R04', 'R13'],
+    notes: {
+      script: [
+        '“Vision-Language-Action models connect what a robot sees and is asked to do with actions.”',
+        '“World models focus on predicting how the environment changes, often conditioned on actions.”',
+        '“A newer term, World-Action Models, describes approaches that bring world prediction and executable action generation or evaluation closer together.”',
+        'Qualify: “These are useful distinctions, but the boundaries are not settled. Real systems can combine them.” Not all VLAs are simple reactive policies.',
+      ],
+      transition: '“This is no longer just theory. Major labs and industry teams are building systems around these ideas.”',
+      evidence: ['Lu et al. WAM survey (R04, arXiv preprint); Jena et al. (R13); world-model surveys R01–R03.'],
+      avoid: ['Do not imply WAM is a universally accepted successor to VLA.'],
+    },
+  },
+  {
+    title: 'The Frontier: Cosmos 3 and Genie 4',
+    section: 'world-models',
+    steps: 1,
+    Component: S09Frontier,
+    sources: ['R07', 'R08'],
+    notes: {
+      script: [
+        '“Two recent examples show how quickly this space is moving.”',
+        '“NVIDIA presents Cosmos 3 as a Physical AI foundation model combining vision reasoning, world generation and action prediction.”',
+        '“Google DeepMind presents Genie 4 as a real-time interactive world simulation model that can be steered while the scene evolves.”',
+        'Clip budget here: ~18 s Genie 4 + ~12 s Cosmos 3. Then click for the key question.',
+      ],
+      audience: '“If a model can generate a convincing world, does that mean the world is physically faithful enough to train a robot?”',
+      evidence: ['NVIDIA Cosmos 3 announcement, 31 May 2026 (R07) — vendor claims.', 'Google DeepMind Genie 4 announcement, 27 Oct 2026 (R08) — lab claims.', 'Verify demo clips and access status shortly before the event.'],
+      avoid: ['Do not equate interactive visual simulation with a validated physics simulator, or imply these are complete robot systems.', 'If running late: shorten this slide’s footage first (saves 20–30 s).'],
+    },
+  },
+  {
+    title: 'A Convincing Video Can Still Fail in Reality',
+    section: 'reality',
+    steps: 3,
+    Component: S10Reality,
+    sources: ['R05', 'R06'],
+    notes: {
+      script: [
+        '“Here is the critical distinction. A generated video may look like a robot successfully placing an object. But can that behaviour be translated into actions for a real robot?”',
+        '“Will contact happen at the right point? Will the object deform correctly? Will the gripper reach the intended pose?”',
+        'RoboWM-Bench: generated manipulation behaviour is translated into embodied action sequences and checked in reconstructed simulation environments. The authors report that reliable physically executable behaviour remains difficult — spatial reasoning, contact prediction and non-physical deformation are among the failure modes.',
+        'Final click: signature line 2.',
+      ],
+      audience: '“Which should count as success — a plausible video, or a task completed by the robot?”',
+      transition: '“And even after we build better predictive models, we still have to answer a harder scientific question.”',
+      evidence: ['Jiang et al., RoboWM-Bench, arXiv 21 Apr 2026 (R05); project page (R06). Validation is real-to-sim reconstructed simulation.'],
+      avoid: ['Do not say all world models fail. Findings apply to the tested models, tasks and protocol.', 'Do not call it a universal real-robot deployment test.', 'Never cut this slide for time.'],
+    },
+  },
+  {
+    title: 'Do World Models Actually Make Better Robots?',
+    section: 'reality',
+    steps: 4,
+    Component: S11Evidence,
+    sources: ['R13'],
+    notes: {
+      script: [
+        '“This is the question I find most important. We can show impressive demonstrations. We can publish world-model architectures. But do they make robots measurably better?”',
+        'Jena et al.: of 160 benchmarks in their taxonomy, only 11 explicitly compare VLA and world-model approaches, and only four bridge prediction to executed action. (138 are model-agnostic.) The field cannot yet say whether world models give a measurable closed-loop advantage, or for which capabilities.',
+        '“This is not an argument against world models. It is an argument for better experiments. Compare strong baselines on matched tasks. Measure completed tasks, recovery, safety, robustness and performance under change — not just prediction quality.”',
+        'Final click: signature line 3.',
+      ],
+      transition: '“If that is the frontier, what are the engineering problems we need to solve?”',
+      evidence: ['Jena et al., arXiv 2609.29669, 30 Aug 2026 (R13). Counts follow the authors’ taxonomy.'],
+      avoid: ['Do not present 11/160 and 4 as field-wide counts.', 'Do not claim world models are proven superior or necessary.', 'Never cut this slide for time.'],
+    },
+  },
+  {
+    title: 'Physical Intelligence Is a Systems Problem',
+    section: 'reality',
+    steps: 5,
+    Component: S12Systems,
+    sources: ['R01', 'R02', 'R03', 'R12'],
+    notes: {
+      script: [
+        '“Physical intelligence is not one model. It is a systems problem.” One sentence per layer:',
+        'State and perception — the robot never sees the whole state. Prediction and uncertainty — predictions can be wrong; uncertainty must be handled. Contact and embodiment — force, friction, compliance, tactile sensing and morphology. Safety, feedback and recovery — notice divergence, adapt or stop, and recover.',
+        '“The best body depends on the job. A humanoid may navigate human-designed spaces; a specialised arm may be the better solution for a fixed, repetitive operation.”',
+        'Optional, brief, verbal only: Figure 02 at BMW Spartanburg (2025) — a bounded sheet-metal loading task, company-reported metrics. BMW’s 2026 AEON Leipzig pilot is a separate programme. Value is evaluated task by task.',
+      ],
+      transition: '“So what has to be engineered in the body and its electronics for prediction to become useful action?”',
+      evidence: ['Surveys R01–R03, R12. BMW / Figure: R09, R10 — company-reported; do not conflate the two deployments.'],
+      avoid: ['Do not use deployment metrics as proof of general-purpose autonomy.'],
+    },
+  },
+  {
+    title: 'The Body Is Part of the Intelligence',
+    section: 'engineering',
+    discipline: 'Mechanical',
+    steps: 3,
+    Component: S13Body,
+    sources: ['R15', 'R16'],
+    notes: {
+      script: [
+        '“Imagine the robot predicts the correct grasp. But its fingers are too rigid, the transmission has backlash, the tendon path has friction, or the actuator cannot deliver the force without overheating. The model may be right and the robot may still fail.”',
+        'Actuation: how energy becomes motion and force. Transmission: how it reaches joints and fingers — gears, linkages, tendons, screws. Compliance / variable stiffness: how the mechanism yields, absorbs impact or changes stiffness. Morphology: geometry that makes some tasks easier.',
+        'Optionally toggle rigid / compliant / adjustable to show the trade-off.',
+      ],
+      transition: '“But a capable mechanism still needs to know what is happening at the point where it touches the world.”',
+      evidence: ['Nguyen et al. 2026 (R15) — hand architectures; Xu et al. 2 Nov 2026 (R16) — variable-stiffness trade-offs.'],
+      avoid: ['Do not imply variable stiffness is always superior or that soft robots are inherently safer in every task.'],
+    },
+  },
+  {
+    title: 'Contact Is Where Mechanics Meets Intelligence',
+    section: 'engineering',
+    discipline: 'Mechanical',
+    steps: 4,
+    Component: S14Contact,
+    sources: ['R14', 'R19'],
+    notes: {
+      script: [
+        '“Picking up an object is not one motion. It is a sequence of contacts that form, hold, shift and sometimes fail.”',
+        'The cup again: first contact → grip force → incipient slip → adjust grip. The control policy needs physical feedback, not only a visual target.',
+        '“A hand must accommodate shape variation, detect slip, redistribute force and sometimes regrasp — so contact mechanics, fingertip design, tendon routing, compliance and tactile sensing must be designed together.”',
+      ],
+      transition: '“To close this loop, the robot needs more than cameras.”',
+      evidence: ['Ahmed et al. 2026 (R14): friction, hysteresis and calibration drift erode repeatability in tendon-driven hands; vision–tactile fusion often improves robustness, depending on design.', 'Gu et al. 2026 (R19): deformable objects as a frontier.'],
+      avoid: ['Do not claim a universal robotic hand is imminent. A simple two-finger gripper can be the correct solution.'],
+    },
+  },
+  {
+    title: 'A Robot Needs More Than Eyes',
+    section: 'engineering',
+    discipline: 'Electronics',
+    steps: 3,
+    Component: S15Sensors,
+    sources: ['R17', 'R18', 'R20'],
+    notes: {
+      script: [
+        '“Consider the cup again. A camera may estimate where the cup is. A joint encoder tells us where the finger is. A force sensor can indicate load. A tactile sensor can reveal contact distribution or slip. An IMU helps estimate motion.”',
+        '“An event camera can be useful when motion is fast or lighting is difficult — but it is not a universal replacement for ordinary cameras.”',
+        'Fusion is an engineering problem: calibration, coordinate frames, timestamp alignment, sampling rates, noise, drift, bandwidth and missing data (point at the dropout).',
+      ],
+      transition: '“Now the electronics must turn all those measurements into timely action.”',
+      evidence: ['Ko 2026 (R17) — modalities, fusion, timing; Devulapally et al. 2026 (R18) — event cameras; Ge et al. 2026 (R20) — emerging tactile transduction.'],
+      avoid: ['Do not state that every robot needs every sensor. Select modalities by observability, speed, environment, cost, power and robustness.'],
+    },
+  },
+  {
+    title: 'Two Time Scales. One Physical System.',
+    section: 'engineering',
+    discipline: 'Embedded systems',
+    steps: 3,
+    Component: S16TimeScales,
+    sources: ['R17', 'R14', 'R18'],
+    notes: {
+      script: [
+        '“A world model may help choose what to do next. But a motor controller cannot wait for a cloud round trip or a slow generative model before responding to a sudden load, collision or slip. Real robots need layered computation.”',
+        'High-level compute: understanding, prediction, planning. Real-time control: current/torque, position/velocity, force feedback. Independent safety: e-stop, limits, watchdogs, interlocks and safe states that do not depend on a generative model.',
+        'Optional: press “Simulate model stall” — the planner stops, the real-time loop and the safety layer carry on.',
+      ],
+      transition: '“Physical intelligence emerges only when prediction, mechanics, sensing and control work as one system.”',
+      evidence: ['Ko 2026 (R17) — latency, multi-rate fusion; Ahmed et al. 2026 (R14) — model-based/hybrid control more consistent on real hardware in the reviewed corpus.'],
+      avoid: ['Do not state a specific sampling frequency or a universal hardware prescription.', 'Do not suggest the AI model itself is the safety system.'],
+    },
+  },
+  {
+    title: 'The Next Breakthrough May Not Look Like a Humanoid',
+    section: 'opportunity',
+    steps: 5,
+    Component: S17Close,
+    notes: {
+      script: [
+        '“Perhaps the future of robotics is not about creating machines that look like us. It is about creating machines that can build useful models of the world, anticipate before acting, learn from physical experience, and adapt when reality does not match their expectations.”',
+        '“If you are building the next generation of robots, do not ask only: can it see? Can it move? Can it follow an instruction? Ask:” — click each question.',
+        '“The next breakthrough may not come from someone building another humanoid robot. It may come from someone solving one of the fundamental problems that makes intelligent interaction with the physical world possible.”',
+        'Reveal the final line. Pause. Thank the audience — start the Q&A timer.',
+      ],
+      transition: 'Q&A handoff: “I would be particularly interested in your questions about where predictive models can genuinely improve robot performance — and where conventional robotics remains the better answer.”',
+      avoid: ['No last-minute list of products, companies or papers. End on the engineering challenge.', 'Keep this slide intact — never cut it for time.'],
+    },
+  },
+];
+
+const APPENDIX: Omit<SlideDef, 'label' | 'id'>[] = [
+  {
+    title: 'Physical AI Is an Engineering Team Sport',
+    section: 'appendix',
+    steps: 0,
+    Component: A1Team,
+    notes: {
+      script: ['No single discipline builds a capable physical agent. Walk the layers: mechanical, electronics, instrumentation, CS/AI, mechatronics — plus materials and manufacturing.'],
+      audience: '“You do not need to build a humanoid. You need to solve one measurable physical-interaction problem.”',
+    },
+  },
+  {
+    title: 'Mechanical Engineering Projects Students Can Build',
+    section: 'appendix',
+    discipline: 'Mechanical',
+    steps: 0,
+    Component: A2Mechanical,
+    notes: { script: ['A progression from accessible to ambitious. Emphasise measurement over spectacle. Partner with electronics / instrumentation students.'] },
+  },
+  {
+    title: 'Electronics and Instrumentation Projects Students Can Build',
+    section: 'appendix',
+    discipline: 'Electronics',
+    steps: 0,
+    Component: A3Electronics,
+    notes: { script: ['Low-cost sensors are fine for controlled experiments — be honest about calibration, drift, hysteresis and bandwidth. Partner with mechanical / mechatronics students.'] },
+  },
+  {
+    title: 'AI, Robotics and World-Model Projects',
+    section: 'appendix',
+    discipline: 'AI + robotics',
+    steps: 0,
+    Component: A4AI,
+    notes: { script: ['The educational point: test whether predicting action consequences improves decisions over a defined baseline. Small models are fine.'] },
+  },
+  {
+    title: 'How to Turn a Project into Credible Research',
+    section: 'appendix',
+    steps: 0,
+    Component: A5Research,
+    notes: { script: ['A visually impressive demo alone is not a research result. Baseline, one changed factor, held-out conditions, repeated trials, reported failures.'] },
+  },
+];
+
+if (MAIN.length !== MAIN_DURATIONS_SEC.length) throw new Error('Main slide count and durations differ');
+
+export const SLIDES: SlideDef[] = [
+  ...MAIN.map((s, i) => ({ ...s, id: String(i + 1), label: String(i + 1).padStart(2, '0'), durationSec: MAIN_DURATIONS_SEC[i] })),
+  ...APPENDIX.map((s, i) => ({ ...s, id: `a${i + 1}`, label: `A${i + 1}` })),
+];
+
+export const MAIN_COUNT = MAIN.length;
+export const APPENDIX_COUNT = APPENDIX.length;
+
+export const isMain = (index: number) => index < MAIN_COUNT;
+export const indexOfId = (id: string) => SLIDES.findIndex((s) => s.id === id.toLowerCase());

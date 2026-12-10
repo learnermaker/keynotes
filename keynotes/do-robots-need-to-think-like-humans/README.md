@@ -5,7 +5,7 @@
 **Host:** John Cox Memorial CSI Institute of Technology, Thiruvananthapuram  
 **Keynote format:** 20 minutes + 10 minutes Q&A  
 **Working subtitle:** Beyond Humanoid Robotics: World Models, Physical Intelligence and the Future of Autonomous Systems  
-**Status:** Research foundation reviewed; 13-slide core storyboard, four engineering extensions and student addendum prepared.
+**Status:** Research foundation reviewed; 17-slide / 20-minute keynote and 5-slide student appendix built as an interactive React presentation ([presentation/](presentation/)). Video in/out points still to be verified before the event.
 
 ## Central thesis
 
@@ -13,6 +13,7 @@ We do not need machines that imitate human beings. We need machines that can und
 
 ## Key deliverables
 
+- [Presentation app](presentation/) — React keynote with presenter view, rehearsal timer, pace tracking, offline single-file build and print/PDF fallback.
 - [Research synthesis](research/RESEARCH_SYNTHESIS.md)
 - [Core slide storyboard](narrative/SLIDE_STORYBOARD.md)
 - [Engineering and student addendum](narrative/ENGINEERING_AND_STUDENT_ADDENDUM.md) — four technical slide insertions; revised 17-slide / 20-minute timing; optional student pathways and feasible project ideas.
