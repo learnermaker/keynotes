@@ -5,7 +5,15 @@ This folder contains the keynote's visual asset plan and original diagrams.
 ## Contents
 - [MEDIA_ASSET_REGISTER.md](MEDIA_ASSET_REGISTER.md) — curated image/video sources, slide mapping and rights cautions.
 - [CAPTIONS_AND_ATTRIBUTION.md](CAPTIONS_AND_ATTRIBUTION.md) — final provenance and permission log.
-- `diagrams/` — original SVG diagrams created for this keynote.
+- `diagrams/` — original editable SVG diagrams created for this keynote.
+
+## Original diagrams
+- [world-model-loop.svg](diagrams/world-model-loop.svg) — predictive feedback loop.
+- [multiple-futures.svg](diagrams/multiple-futures.svg) — candidate actions and possible outcomes.
+- [embodiment-spectrum.svg](diagrams/embodiment-spectrum.svg) — task-led robot forms.
+- [mechanical-body-intelligence.svg](diagrams/mechanical-body-intelligence.svg) — actuation, transmission, compliance and contact.
+- [sensor-fusion-robot.svg](diagrams/sensor-fusion-robot.svg) — multimodal sensor inputs and time-aligned state estimation.
+- [two-time-scale-control.svg](diagrams/two-time-scale-control.svg) — high-level AI, real-time control and independent safety.
 
 ## Directory plan
 - `images/` — selected still images, only when reuse terms permit local storage.
