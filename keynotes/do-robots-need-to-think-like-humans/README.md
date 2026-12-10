@@ -5,7 +5,7 @@
 **Host:** John Cox Memorial CSI Institute of Technology, Thiruvananthapuram  
 **Keynote format:** 20 minutes + 10 minutes Q&A  
 **Working subtitle:** Beyond Humanoid Robotics: World Models, Physical Intelligence and the Future of Autonomous Systems  
-**Status:** Research foundation created; slide production not yet started.
+**Status:** Research foundation reviewed; 13-slide storyboard and initial media pack prepared.
 
 ## Central thesis
 
@@ -14,20 +14,25 @@ We do not need machines that imitate human beings. We need machines that can und
 ## Project structure
 
 - [Research](research/README.md) — evidence, concepts, technology landscape, limitations, and research notes.
-- [Narrative](narrative/README.md) — keynote argument, story arc, opening/closing, timing, and Q&A.
-- [Assets](assets/README.md) — planned images, video clips, diagrams, and attribution/usage tracking.
+- [Narrative](narrative/README.md) — keynote argument, story arc, opening/closing, timing, slide storyboard and Q&A.
+- [Assets](assets/README.md) — original SVG diagrams, curated images/videos, attribution and rights tracking.
 - [References](references/README.md) — source register with publication dates, source types, and claims supported.
+
+## Key deliverables
+
+- [Research synthesis](research/RESEARCH_SYNTHESIS.md)
+- [Slide-by-slide storyboard](narrative/SLIDE_STORYBOARD.md)
+- [Narrative brief](narrative/NARRATIVE_BRIEF.md)
+- [Media asset register](assets/MEDIA_ASSET_REGISTER.md)
+- [Captions and attribution log](assets/CAPTIONS_AND_ATTRIBUTION.md)
+- [Source register](references/SOURCE_REGISTER.md)
 
 ## Editorial rules
 
 1. Separate independently verified facts from vendor claims and interpretation.
 2. Distinguish research prototypes, demonstrations, pilots, and scaled production deployments.
-3. For every time-sensitive claim, record both the publication date and the date of the underlying event.
+3. For every time-sensitive claim, record both publication date and underlying event date.
 4. Do not equate visual realism with physical accuracy, or prediction with executable control.
 5. Describe world models as a family of approaches, not one settled architecture.
-6. Use original explanatory diagrams for the keynote; use research figures only with proper attribution and permission/licence checks.
+6. Use original explanatory diagrams; use research figures only with proper attribution and permission/licence checks.
 7. Keep the talk robotics-first. AI concepts should explain advances and limitations in physical systems, not displace the robotics engineering perspective.
-
-## Current content
-
-Start with [the research synthesis](research/RESEARCH_SYNTHESIS.md), then review the [narrative brief](../narrative/NARRATIVE_BRIEF.md) and [source register](../references/SOURCE_REGISTER.md).
