@@ -19,7 +19,9 @@ Use this list to close evidence gaps before final slide production.
 - [ ] Read RoboWM-Bench paper, task suite, metrics, and limitations.
 - [ ] Verify award status and exact award name from the workshop source.
 - [ ] Find a real or benchmark example where plausible video prediction fails on contact, geometry, or executable action.
+- [x] Add the Jena et al. (2026) evaluation-gap survey to the source base; distinguish the authors’ benchmark counts from a universal census.
 - [ ] Compare open-loop visual metrics with closed-loop task success.
+- [ ] Identify matched experimental studies that compare a world-model-enabled policy with a strong direct VLA baseline on the same robot tasks.
 - [ ] Check whether any 2026 benchmark directly compares VLA and world-model-enabled policies under matched conditions.
 
 ## Embodiment and deployment
