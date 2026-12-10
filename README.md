@@ -6,7 +6,7 @@ A workspace for researching, preparing, delivering, and preserving keynote prese
 
 | Folder | Topic | Status |
 |---|---|---|
-| [do-robots-need-to-think-like-humans](keynotes/do-robots-need-to-think-like-humans/) | Do Robots Need to Think Like Humans to Work in Our World? | Research, 13-slide storyboard and initial assets prepared |
+| [do-robots-need-to-think-like-humans](keynotes/do-robots-need-to-think-like-humans/) | Do Robots Need to Think Like Humans to Work in Our World? | Research, core storyboard, engineering extensions and student addendum prepared |
 
 ## Project conventions
 
