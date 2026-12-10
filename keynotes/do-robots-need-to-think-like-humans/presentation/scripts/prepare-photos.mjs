@@ -25,6 +25,9 @@ const PHOTOS = {
   'fanuc-pharmacy.jpg': ['industrial/fanuc-lr-mate-pharmacy-luke-afb.jpg', 1100],
   'shadow-hand.jpg': ['mechanical/shadow-hand-bulb.jpg', 1000],
   'conformal-gripper.jpg': ['mechanical/nasa-conformal-gripper.jpg', 1200],
+  // RoboWM-Bench qualitative results, "Robot Real" column: two tasks (put on plate, pick banana).
+  'robowm-plate.jpg': ['research/robowm-bench-qualitative_results.png', 900, { left: 0.338, top: 0.276, width: 0.322, height: 0.226 }],
+  'robowm-banana.jpg': ['research/robowm-bench-qualitative_results.png', 900, { left: 0.338, top: 0.776, width: 0.322, height: 0.224 }],
 };
 
 for (const [name, [file, width, crop]] of Object.entries(PHOTOS)) {

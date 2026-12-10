@@ -10,6 +10,8 @@ import fanucWelding from '../assets/photos/fanuc-welding.jpg';
 import fanucPharmacy from '../assets/photos/fanuc-pharmacy.jpg';
 import shadowHand from '../assets/photos/shadow-hand.jpg';
 import conformalGripper from '../assets/photos/conformal-gripper.jpg';
+import robowmPlate from '../assets/photos/robowm-plate.jpg';
+import robowmBanana from '../assets/photos/robowm-banana.jpg';
 
 export interface Photo {
   src: string;
@@ -32,5 +34,15 @@ export const PHOTOS = {
     src: conformalGripper,
     alt: 'A conformal gripper made of many small sliding pins, which have taken the shape of a pencil pressed into them.',
     credit: 'Conformal gripper (John Vranish, NASA): photo Chris Gunn, public domain',
+  },
+  robowmPlate: {
+    src: robowmPlate,
+    alt: 'RoboWM-Bench, put on plate: three frames of a world-model video of a robot arm, beside the same actions executed in a reconstructed simulation; the first step passes, the next two fail.',
+    credit: 'RoboWM-Bench figures: Jiang et al., CC BY-SA 4.0 (licence stated on the project page), cropped',
+  },
+  robowmBanana: {
+    src: robowmBanana,
+    alt: 'RoboWM-Bench, pick banana: the generated video shows the arm lifting the banana, but in the executed simulation the grasp fails after the first step.',
+    credit: 'RoboWM-Bench figures: Jiang et al., CC BY-SA 4.0 (licence stated on the project page), cropped',
   },
 } satisfies Record<string, Photo>;

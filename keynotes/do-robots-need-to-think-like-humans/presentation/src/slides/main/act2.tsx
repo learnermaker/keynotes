@@ -1,9 +1,9 @@
 /* Act 2: world models (slides 6–9). */
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { Cup, Gripper } from '../../components/Cup';
 import { Cross, DASH, INK, INK2, INK3, Tick, useArrow } from '../../components/Draw';
 import { MediaSlot } from '../../components/MediaSlot';
-import { Reveal, Show, SlideFrame, useStep } from '../../components/SlideKit';
+import { Reveal, Show, SlideFrame, useSlide, useStep } from '../../components/SlideKit';
 import { mediaFor } from '../../data/media';
 
 /* ------------------------------------------------------------------ */
@@ -77,7 +77,44 @@ const BRANCHES: { act: string; out: string; v: Verdict; spread: number; ghost: {
   { act: 'Release', out: 'Drops, hard to undo', v: 'no', spread: 7, ghost: { dx: 20, dy: 40, tilt: 85 } },
 ];
 
+// Three.js is loaded only when slide 7 is first shown.
+const Futures3D = lazy(() => import('../../components/Futures3D'));
+
+function webglAvailable() {
+  try {
+    return !!document.createElement('canvas').getContext('webgl2');
+  } catch {
+    return false;
+  }
+}
+
 export function S07Futures() {
+  const { isStatic } = useSlide();
+  if (isStatic || !webglAvailable()) return <S07Drawing />;
+  return <S07Live />;
+}
+
+function S07Live() {
+  const step = useStep();
+  return (
+    <SlideFrame note="Conceptual model; no quantitative claims. Each fan is a set of sampled predictions; its width is the uncertainty">
+      <Suspense fallback={<div style={{ height: 640 }} />}>
+        <Futures3D step={step} height={640} />
+      </Suspense>
+      <Reveal at={3} style={{ marginTop: -20 }}>
+        <p className="statement" style={{ fontSize: 42 }}>
+          Predictions are hypotheses about outcomes, not guarantees.
+        </p>
+        <p className="label" style={{ marginTop: 8 }}>
+          Judge a prediction by whether it improves the decision, not by how convincing it looks.
+        </p>
+      </Reveal>
+    </SlideFrame>
+  );
+}
+
+/** Print, thumbnails and machines without WebGL. */
+function S07Drawing() {
   const step = useStep();
   const [sel, setSel] = useState<number | null>(null);
   const rowY = (i: number) => 70 + i * 135;

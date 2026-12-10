@@ -3,6 +3,8 @@ import { Cup, Gripper } from '../../components/Cup';
 import { Cross, DASH, INK, INK2, INK3, Leader, Tick, useArrow, useHatch } from '../../components/Draw';
 import { KeyLine, Reveal, Show, SlideFrame, useStep } from '../../components/SlideKit';
 import { PHOTOS } from '../../data/photos';
+import { ClipLink } from '../../components/MediaSlot';
+import { mediaFor } from '../../data/media';
 
 /* ------------------------------------------------------------------ */
 /* 01: Do robots need to think like humans?                            */
@@ -86,6 +88,7 @@ export function S02Body() {
         </div>
         <Reveal at={3} style={{ borderLeft: '1.5px solid var(--rule)', paddingLeft: 36, alignSelf: 'end' }}>
           <p className="label">Embodiment, cognition and task competence are three separate variables.</p>
+          <div style={{ marginTop: 18 }}>{mediaFor('2')[0] && <ClipLink clip={mediaFor('2')[0]} />}</div>
         </Reveal>
       </div>
     </SlideFrame>

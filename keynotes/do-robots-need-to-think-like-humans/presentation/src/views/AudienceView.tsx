@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Stage } from '../components/Stage';
+import { ViewerContext, ViewerWindow } from '../components/Viewer';
 import { SLIDES, indexOfId } from '../deck/slides';
 import { useDeckState, type DeckStore } from '../deck/store';
 import { HelpOverlay, OverviewOverlay, RehearsalHud, SourcesOverlay } from './Overlays';
@@ -67,7 +68,8 @@ export function AudienceView({ store }: { store: DeckStore }) {
   }, []);
 
   return (
-    <main className={`audience ${idle && overlay === 'none' ? 'is-idle' : ''}`}>
+    <ViewerContext.Provider value={(viewer) => store.dispatch({ type: 'openViewer', viewer })}>
+    <main className={`audience ${idle && overlay === 'none' && !s.viewer ? 'is-idle' : ''}`}>
       <Stage>
         <SlideView key={s.index} index={s.index} step={s.step} />
       </Stage>
@@ -96,6 +98,8 @@ export function AudienceView({ store }: { store: DeckStore }) {
           }}
         />
       )}
+      {s.viewer && <ViewerWindow viewer={s.viewer} onClose={() => store.dispatch({ type: 'closeViewer' })} />}
     </main>
+    </ViewerContext.Provider>
   );
 }

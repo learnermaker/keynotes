@@ -17,6 +17,15 @@ export interface Clock {
   since: number | null;
 }
 
+/** A web page or video shown in the in-deck viewer window. */
+export interface Viewer {
+  title: string;
+  /** Page shown in the viewer (an embed URL for videos). */
+  src: string;
+  /** Page opened by "open in new tab". */
+  url: string;
+}
+
 export interface DeckState {
   index: number;
   step: number;
@@ -27,6 +36,8 @@ export interface DeckState {
   /** Separate 10-minute Q&A countdown. */
   qa: Clock;
   blank: boolean;
+  /** Open viewer window, shared so the presenter can open media on the audience screen. */
+  viewer: Viewer | null;
   rev: number;
   origin: string;
 }
@@ -47,7 +58,9 @@ export type Action =
   | { type: 'resetClock' }
   | { type: 'toggleQa' }
   | { type: 'resetQa' }
-  | { type: 'toggleBlank' };
+  | { type: 'toggleBlank' }
+  | { type: 'openViewer'; viewer: Viewer }
+  | { type: 'closeViewer' };
 
 export const newClock = (): Clock => ({ running: false, accumulatedMs: 0, since: null });
 
@@ -59,6 +72,7 @@ export function initialState(meta: DeckMeta, origin = 'init'): DeckState {
     slideMs: Array(meta.mainCount).fill(0),
     qa: newClock(),
     blank: false,
+    viewer: null,
     rev: 0,
     origin,
   };
@@ -144,6 +158,12 @@ export function reduce(prev: DeckState, action: Action, meta: DeckMeta, now: num
     case 'toggleBlank':
       s.blank = !s.blank;
       break;
+    case 'openViewer':
+      s.viewer = action.viewer;
+      break;
+    case 'closeViewer':
+      s.viewer = null;
+      break;
   }
   return resume(s, meta, now);
 }
@@ -183,7 +203,7 @@ export function createDeckStore(meta: DeckMeta, initialIndex?: number): DeckStor
   let state = initialState(meta, origin);
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null');
-    if (isValid(saved, meta)) state = { ...saved, step: Math.min(saved.step, meta.steps[saved.index]) };
+    if (isValid(saved, meta)) state = { ...saved, viewer: null, step: Math.min(saved.step, meta.steps[saved.index]) };
   } catch {
     /* ignore corrupt storage */
   }
@@ -210,7 +230,7 @@ export function createDeckStore(meta: DeckMeta, initialIndex?: number): DeckStor
   const accept = (incoming: unknown) => {
     if (!isValid(incoming, meta)) return;
     const newer = incoming.rev > state.rev || (incoming.rev === state.rev && incoming.origin > state.origin);
-    if (newer) publish(incoming, false);
+    if (newer) publish({ ...incoming, viewer: incoming.viewer ?? null }, false);
   };
 
   channel?.addEventListener('message', (e) => accept(e.data));

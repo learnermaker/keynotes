@@ -55,6 +55,16 @@ describe('deck reducer', () => {
     expect(clockMs(s.clock, 62000)).toBe(11000); // resumes on main
   });
 
+  it('opens and closes the shared viewer without moving the deck', () => {
+    const v = { title: 'Clip', src: 'https://example.org/embed', url: 'https://example.org' };
+    let s = reduce(initialState(meta), { type: 'goto', index: 1, step: 1 }, meta, 0);
+    s = reduce(s, { type: 'openViewer', viewer: v }, meta, 10);
+    expect(s.viewer).toEqual(v);
+    expect([s.index, s.step]).toEqual([1, 1]);
+    s = reduce(s, { type: 'closeViewer' }, meta, 20);
+    expect(s.viewer).toBeNull();
+  });
+
   it('pauses and resets', () => {
     let s = initialState(meta);
     s = reduce(s, { type: 'toggleClock' }, meta, 0);

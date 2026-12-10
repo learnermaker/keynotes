@@ -4,6 +4,26 @@ import { SOURCES, TYPE_LABEL } from '../data/sources';
 import { fmt } from '../deck/timing';
 import { Stage } from '../components/Stage';
 import { KEYMAP, SlideView, type TimingView } from './shared';
+import { NewTabIcon, useOpenViewer } from '../components/Viewer';
+
+/** Opens a source in the in-deck viewer; the icon opens it in a new tab. */
+function SourceLink({ url, label }: { url: string; label: string }) {
+  const open = useOpenViewer();
+  return (
+    <span style={{ display: 'inline-flex', gap: 8, alignItems: 'center' }}>
+      {open ? (
+        <button className="link-btn" onClick={() => open({ title: label, src: url, url })}>
+          {label}
+        </button>
+      ) : (
+        <a href={url}>{label}</a>
+      )}
+      <a href={url} target="_blank" rel="noreferrer noopener" title="Open in a new tab" aria-label={`Open ${label} in a new tab`} style={{ color: 'inherit', display: 'inline-flex' }}>
+        <NewTabIcon size={15} />
+      </a>
+    </span>
+  );
+}
 
 function Panel({ title, onClose, children, wide }: { title: string; onClose: () => void; children: ReactNode; wide?: boolean }) {
   return (
@@ -48,9 +68,7 @@ export function SourcesOverlay({ onClose }: { onClose: () => void }) {
           <li key={s.id}>
             <span className="sid">{s.id}</span>
             <div>
-              <a href={s.url} target="_blank" rel="noreferrer noopener">
-                {s.short} — {s.title}
-              </a>
+              <SourceLink url={s.url} label={`${s.short}: ${s.title}`} />
               <div className="smeta">
                 {s.date} · {TYPE_LABEL[s.type]} · <em>{s.caution}</em>
               </div>

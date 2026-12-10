@@ -5,6 +5,7 @@ import { useDeckState, type DeckStore } from '../deck/store';
 import { KEYNOTE_TOTAL_SEC, MAIN_DURATIONS_SEC, QA_TOTAL_SEC, fmt, slideBudgetState, slideUsage } from '../deck/timing';
 import { MEDIA, VIDEO_BUDGET, mediaFor, plannedVideoSec } from '../data/media';
 import { SOURCES } from '../data/sources';
+import { ViewerBar, ViewerContext } from '../components/Viewer';
 import { HelpOverlay, OverviewOverlay, PaceBadge, SourcesOverlay } from './Overlays';
 import { SlideView, WINDOWS, timingView, useDeckKeys, useNow } from './shared';
 
@@ -51,6 +52,7 @@ export function PresenterView({ store }: { store: DeckStore }) {
   const qaLeft = QA_TOTAL_SEC - t.qaSec;
 
   return (
+    <ViewerContext.Provider value={(viewer) => store.dispatch({ type: 'openViewer', viewer })}>
     <main className="presenter">
       {/* ---------------- top bar: clocks ---------------- */}
       <header className="pv-top">
@@ -250,6 +252,8 @@ export function PresenterView({ store }: { store: DeckStore }) {
           }}
         />
       )}
+      {s.viewer && <ViewerBar viewer={s.viewer} onClose={() => store.dispatch({ type: 'closeViewer' })} />}
     </main>
+    </ViewerContext.Provider>
   );
 }

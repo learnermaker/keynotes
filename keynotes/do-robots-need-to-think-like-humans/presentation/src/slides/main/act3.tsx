@@ -4,32 +4,12 @@ import { INK, INK3, InlineArrow } from '../../components/Draw';
 import { FixedArm, Humanoid, MobileManipulator, Specialised } from '../../components/Figures';
 import { ClipLink } from '../../components/MediaSlot';
 import { KeyLine, Reveal, SlideFrame } from '../../components/SlideKit';
+import { PHOTOS } from '../../data/photos';
 import { mediaFor } from '../../data/media';
 
 /* ------------------------------------------------------------------ */
 /* 10: A convincing video can still fail in reality                     */
 /* ------------------------------------------------------------------ */
-function PlausibleVideo() {
-  // The generated "video": dashed frames of a smooth, successful pick-and-place.
-  return (
-    <svg viewBox="0 0 760 300" style={{ width: '100%', height: 300 }} aria-hidden>
-      <line x1={20} y1={262} x2={740} y2={262} stroke={INK} strokeWidth={2} />
-      <rect x={560} y={170} width={170} height={12} fill="var(--fill)" stroke={INK} strokeWidth={1.5} />
-      {[0, 1, 2, 3, 4].map((i) => {
-        const t = i / 4;
-        const x = 130 + t * 510;
-        const y = 205 - Math.sin(t * Math.PI) * 120 - t * 52;
-        return (
-          <g key={i} opacity={0.35 + t * 0.65}>
-            <Cup x={x} y={y} scale={0.36} fill={0} ghost />
-            <Gripper x={x} y={y + 18} gap={70} scale={0.42} ghost />
-          </g>
-        );
-      })}
-    </svg>
-  );
-}
-
 const CHECKS = [
   { q: 'Does contact happen at the right point?', fail: 'spatial reasoning errors' },
   { q: 'Can the gripper actually reach that pose?', fail: 'inconsistent geometry' },
@@ -41,14 +21,17 @@ export function S10Reality() {
   const clip = mediaFor('10')[0];
   const stages = ['generated video', 'extracted actions', 'reconstructed simulation', 'task success?'];
   return (
-    <SlideFrame note="RoboWM-Bench tests in a real-to-sim reconstruction, not on a real robot. Findings apply to the models and tasks tested">
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 80 }}>
-        <div>
-          <p className="label" style={{ color: 'var(--fg)' }}>
-            What the generated video shows
-          </p>
-          <PlausibleVideo />
-        </div>
+    <SlideFrame note="RoboWM-Bench tests in a real-to-sim reconstruction, not on a real robot. Findings apply to the models and tasks tested" credits={[PHOTOS.robowmPlate]}>
+      <div style={{ display: 'grid', gridTemplateColumns: '780px 1fr', gap: 64 }}>
+        <figure style={{ margin: 0 }}>
+          <div style={{ display: 'flex', gap: 20 }}>
+            <img src={PHOTOS.robowmPlate.src} alt={PHOTOS.robowmPlate.alt} style={{ width: 380, display: 'block' }} />
+            <img src={PHOTOS.robowmBanana.src} alt={PHOTOS.robowmBanana.alt} style={{ width: 380, display: 'block' }} />
+          </div>
+          <figcaption className="small" style={{ marginTop: 10 }}>
+            In each task, the left strip is the video a world model generated. The right strip shows the same actions executed. The marks are the authors' per-step result.
+          </figcaption>
+        </figure>
         <Reveal at={1}>
           <p className="label" style={{ color: 'var(--fg)', marginBottom: 14 }}>
             What a real robot has to satisfy

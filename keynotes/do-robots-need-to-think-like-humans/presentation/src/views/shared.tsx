@@ -98,6 +98,12 @@ export function useDeckKeys(store: DeckStore, h: KeyHandlers) {
       const k = e.key;
       const hh = handlers.current;
 
+      // While the viewer window is open, the deck is paused: only Escape (close) works.
+      if (store.get().viewer) {
+        if (k === 'Escape') d({ type: 'closeViewer' });
+        return;
+      }
+
       // slide-number jump buffer
       if (/^[0-9]$/.test(k) || (k.toLowerCase() === 'a' && buffer.current === '')) {
         buffer.current += k.toLowerCase();

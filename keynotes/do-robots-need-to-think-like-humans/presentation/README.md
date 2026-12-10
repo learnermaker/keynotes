@@ -86,10 +86,10 @@ physical executability) and slide 11 (whether world models make robots measurabl
 
 No third-party video is stored in this repository (see [`../assets/README.md`](../assets/README.md)).
 
-Six photographs with verified open licences (public domain, CC BY, CC BY-SA) are used on slides 1, 2, 13 and 14. Web-sized copies live in `src/assets/photos/`, made with `npm run photos` from the originals in `../assets/collected/images/`. Each credit is shown in the slide footer and logged in [`../assets/CAPTIONS_AND_ATTRIBUTION.md`](../assets/CAPTIONS_AND_ATTRIBUTION.md). The registry is [`src/data/photos.ts`](src/data/photos.ts).
+Six photographs with verified open licences (public domain, CC BY, CC BY-SA) are used on slides 1, 2, 13 and 14, and two panels of the RoboWM-Bench results figure on slide 10 (CC BY-SA 4.0 as stated on the project page). Images are used only where they carry the slide's point. Web-sized copies live in `src/assets/photos/`, made with `npm run photos` from the originals in `../assets/collected/images/`. Each credit is shown in the slide footer and logged in [`../assets/CAPTIONS_AND_ATTRIBUTION.md`](../assets/CAPTIONS_AND_ATTRIBUTION.md). The registry is [`src/data/photos.ts`](src/data/photos.ts).
 
-- **Genie 4 (VID-01, slide 9)** loads only when clicked. It plays through YouTube's privacy-enhanced embed, which is the standard playback method.
-- **Cosmos 3 (VID-06), RoboWM-Bench (VID-07) and the optional Atlas clip (VID-03)** open on the official publisher pages.
+- **Clips and sources open in a viewer window over the slide** (90% of the screen, close button or Esc, and an icon to open the page in a new tab instead). Genie 4 (VID-01) plays through YouTube's privacy-enhanced embed; Cosmos 3 (VID-06), RoboWM-Bench (VID-07) and the optional Atlas clip (VID-03) load the publisher's own page. Some sites refuse to be embedded; then use the new-tab icon.
+- The open viewer is part of the synced deck state: press Play in the presenter window and the clip opens on the audience screen, while the presenter screen shows a small "On screen" bar (no second player, no double audio). Deck keys are paused while it is open.
 - Every video slot shows an **original illustration by default**, so a dead network never costs keynote time.
 - Planned playback is **45 s core + 10 s optional = 55 s**, within the 45–60 s budget. The presenter view tracks this.
 
@@ -128,7 +128,7 @@ All diagrams are **original React/SVG**. Six of them re-draw the repository diag
 The original SVGs are unchanged. The recurring cup (`src/components/Cup.tsx`) is the narrative anchor on slides 1, 3, 4, 7, 9, 10, 12, 14 and 17.
 
 Interactive moments, all optional, so the talk works without them:
-- **Slide 7:** click a branch to focus one possible future.
+- **Slide 7 (3D, Three.js via React Three Fiber):** the cup and four candidate actions; each action fans out into sampled predicted trajectories, so the width of a fan is the uncertainty. It rotates slowly; drag to turn it, click an action to focus it. Three.js loads only when slide 7 is first shown. Print, thumbnails and machines without WebGL get the 2D drawing.
 - **Slide 13:** switch finger stiffness between rigid, compliant and adjustable to show the trade-off.
 - **Slide 16:** *Simulate model stall*. The planner freezes while real-time control and the safety layer carry on.
 
