@@ -78,6 +78,23 @@ They are conceptual diagrams, not reproductions of a paper figure or a vendor ar
 | 12 | Four physical-intelligence challenges + one deployment example | Embodiment spectrum |
 | 13 | Return to cup; successful physical interaction | Clean original closing illustration |
 
+### Engineering extension slides — original visuals
+
+The four mechanical/electronics insertions should use original vector diagrams rather than copied paper figures:
+
+- `diagrams/mechanical-body-intelligence.svg` — actuator → transmission → compliance → contact; Slide 13.
+- `diagrams/embodiment-spectrum.svg` and `diagrams/multiple-futures.svg` — support the contact/embodiment story; Slide 14.
+- `diagrams/sensor-fusion-robot.svg` — sensor modalities feeding a time-aligned state estimate; Slide 15.
+- `diagrams/two-time-scale-control.svg` — high-level AI, real-time control, actuators and independent safety; Slide 16.
+
+Research image candidates for further inspection (do not copy without checking figure-level reuse terms):
+- Robotic-hand mechanical design review: https://www.mdpi.com/2218-6581/15/8/146
+- Tactile robotic hands review: https://link.springer.com/article/10.1007/s44245-026-00275-y
+- Sensor-fusion/VLA review: https://www.mdpi.com/1424-8220/26/11/3541
+- Event-camera fusion review: https://iopscience.iop.org/article/10.1088/2634-4386/ae7f47
+
+For the student addendum, prefer original project schematics and photographs of student-built prototypes (with consent) over generic stock robotics imagery.
+
 ## Attribution and permissions checklist
 
 Before final deck export:
