@@ -42,7 +42,7 @@ Use one ordinary cup as the recurring example. Begin with the apparently simple 
 | 12:30–16:30 | Reality check | Explain benchmark evidence and unresolved reliability |
 | 16:30–20:00 | Opportunity | Return to engineering choices and end with a challenge |
 
-Target: 12–14 slides, with 45–60 seconds of video in total.
+The core story is 13 slides. The engineering extension adds two mechanical and two electronics slides, creating a 17-slide main deck while preserving the 20-minute limit. The exact revised timings are in [ENGINEERING_AND_STUDENT_ADDENDUM.md](ENGINEERING_AND_STUDENT_ADDENDUM.md). Keep total video to 45–60 seconds. Optional undergraduate slides belong in the addendum and are not part of the timed keynote.
 
 ## Opening draft
 
@@ -51,6 +51,10 @@ Target: 12–14 slides, with 45–60 seconds of video in total.
 ## Closing draft
 
 “Perhaps the future of robotics is not about creating machines that look like us. Perhaps it is about creating machines that can understand the world we inhabit — machines that can anticipate before acting, learn from physical experience, and adapt when reality does not match their expectations. The next breakthrough may not come from someone building another humanoid robot. It may come from someone solving one of the fundamental problems that makes intelligent interaction with the physical world possible.”
+
+## Engineering bridge
+
+After the reality check and system-level challenge, briefly show how physical intelligence depends on mechanical design, sensing and embedded control. The four engineering slides are not a technology catalogue; they make the core argument tangible by showing that predictive intelligence must be co-designed with the body and its electronics. See [the engineering and student addendum](ENGINEERING_AND_STUDENT_ADDENDUM.md).
 
 ## Delivery guidance
 - Do not start with biography or definitions. Start with the provocation.
