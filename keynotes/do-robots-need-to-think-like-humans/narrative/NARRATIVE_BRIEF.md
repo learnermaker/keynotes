@@ -1,0 +1,58 @@
+# Narrative Brief
+
+## Working title
+**Do Robots Need to Think Like Humans to Work in Our World?**
+
+## Subtitle
+Beyond Humanoid Robotics: World Models, Physical Intelligence and the Future of Autonomous Systems
+
+## Audience experience
+Balanced: intellectually engaging, technically credible, visually memorable, and inspiring without becoming motivational or promotional.
+
+## Central thesis
+We do not need machines that imitate human beings. We need machines that can understand, predict, and act effectively in the physical world. Human-like embodiment is one possible design choice, not the definition of intelligence. World models are promising, but reliable closed-loop physical action remains a hard problem.
+
+## Narrative arc
+1. **Provocation:** Why are we fascinated by humanoid robots? Does human-like form imply intelligence?
+2. **Reframe:** Moving and recognising are not the same as understanding physical consequences.
+3. **New frontier:** World models allow systems to represent and predict possible futures under candidate actions.
+4. **Reality check:** Visual plausibility is not physical executability; uncertainty, contact dynamics, and safety matter.
+5. **Opportunity:** What fundamental problems should the next generation of engineers solve?
+
+## Recurring story
+Use one ordinary cup as the recurring example. Begin with the apparently simple task of picking it up, then progressively expose hidden variables: pose, material, fill level, weight, grasp, contact, friction, slippage, and recovery.
+
+## Signature moments
+- Opening question: “Does looking human make a robot intelligent?”
+- Cup thought experiment: “Recognising a cup is not the same as knowing how to pick it up.”
+- World-model explanation: “What if a machine could imagine the consequences of an action before taking it?”
+- Reality check: “An AI-generated video can convince your eyes. Can it convince the laws of physics?”
+- Closing challenge: the next breakthrough may come from solving a fundamental interaction problem, not building another humanoid.
+
+## Timing
+
+| Time | Section | Goal |
+|---|---|---|
+| 0:00–2:30 | The provocation | Open with humanoid form and pose the question |
+| 2:30–6:00 | The intelligence gap | Demonstrate the gap between recognition and physical reasoning |
+| 6:00–12:30 | World models | Explain prediction, candidate futures, and the Observe–Predict–Evaluate–Act loop |
+| 12:30–16:30 | Reality check | Explain benchmark evidence and unresolved reliability |
+| 16:30–20:00 | Opportunity | Return to engineering choices and end with a challenge |
+
+Target: 12–14 slides, with 45–60 seconds of video in total.
+
+## Opening draft
+
+“Imagine a robot that looks exactly like a human. It has two arms, two legs, cameras for eyes, and sophisticated AI. But put an unfamiliar object in front of it. Ask it to pick it up, understand how it behaves, and adapt when something unexpected happens. Does looking human make it intelligent? And more importantly, does a robot need to think like us to work in our world?”
+
+## Closing draft
+
+“Perhaps the future of robotics is not about creating machines that look like us. Perhaps it is about creating machines that can understand the world we inhabit — machines that can anticipate before acting, learn from physical experience, and adapt when reality does not match their expectations. The next breakthrough may not come from someone building another humanoid robot. It may come from someone solving one of the fundamental problems that makes intelligent interaction with the physical world possible.”
+
+## Delivery guidance
+- Do not start with biography or definitions. Start with the provocation.
+- Keep robotics engineering central; AI is the lens, not the replacement subject.
+- Use the cup as a recurring anchor, not a one-off anecdote.
+- Explain world models using a concrete action and multiple possible futures.
+- Explicitly distinguish visually plausible prediction from physical validity.
+- Finish with an engineering challenge for the audience.
