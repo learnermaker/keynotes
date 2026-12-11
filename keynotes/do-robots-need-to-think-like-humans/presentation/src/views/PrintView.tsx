@@ -18,9 +18,16 @@ export function PrintView() {
         <article key={s.id} className="print-page">
           <div className="print-slide">
             <div className="stage" style={{ transform: 'none', position: 'relative' }}>
-              <SlideView index={i} step={s.steps} isStatic />
+              <SlideView index={i} step={s.checkpoint ? s.steps - 1 : s.steps} isStatic />
             </div>
           </div>
+          {s.checkpoint && (
+            <div className="print-slide">
+              <div className="stage" style={{ transform: 'none', position: 'relative' }}>
+                <SlideView index={i} step={s.steps} isStatic />
+              </div>
+            </div>
+          )}
           {notes && (
             <div className="print-notes">
               <h2>

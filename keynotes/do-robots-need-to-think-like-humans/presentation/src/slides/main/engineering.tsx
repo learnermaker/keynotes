@@ -4,6 +4,7 @@ import { Cup, CUP_BODY } from '../../components/Cup';
 import { DASH, INK, INK2, INK3, InlineArrow, useArrow, useForceArrow, useHatch } from '../../components/Draw';
 import { Reveal, Show, SlideFrame, useSlide, useStep } from '../../components/SlideKit';
 import { PHOTOS } from '../../data/photos';
+import { Checkpoint, CupNote } from '../../components/Thread';
 
 /* ------------------------------------------------------------------ */
 /* 13: The body is part of the intelligence                             */
@@ -71,6 +72,7 @@ export function S13Body() {
   const { isStatic } = useSlide();
   return (
     <SlideFrame note="Compliance trades precision, load, control effort and durability against adaptability and impact tolerance" credits={[PHOTOS.shadowHand]}>
+      <CupNote>a soft hand forgives a grasp a few millimetres off.</CupNote>
       <p className="text" style={{ fontSize: 34, maxWidth: 1500 }}>
         The model can predict the right grasp and the robot can still fail. The body is not a neutral output device.
       </p>
@@ -280,6 +282,7 @@ export function S15Sensors() {
   const laneH = 84;
   return (
     <SlideFrame note="Choose sensors for the task. Not every robot needs every one">
+      <CupNote>vision finds the handle; touch feels it slip.</CupNote>
       <p className="text" style={{ fontSize: 34, maxWidth: 1500 }}>
         Vision tells a robot what it can see. Touch, force and its sense of its own body tell it what is happening during contact.
       </p>
@@ -408,6 +411,13 @@ export function S16TimeScales() {
   );
   return (
     <SlideFrame note="Conceptual layering. Exact partitioning and rates depend on the actuator, the dynamics and the safety case">
+      <CupNote>the model plans the lift; safety stops it if it slips.</CupNote>
+      <Checkpoint
+        act="Act 3"
+        answer={<>No. Perceiving, acting and checking live in <span className="mark">the body, the sensors and the control loops,</span> not only in a model that thinks.</>}
+        focus={['Perceive', 'Act', 'Check']}
+        note="Physical intelligence is the whole pattern, engineered as one system."
+      />
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 420px', gap: 56, flex: 1 }}>
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           {tier(1, stalled ? 'High-level model: stalled, no new plan' : 'High-level model', 'Understand, predict, plan, choose', 'Edge GPU or accelerator, depending on the system', 6, stalled)}

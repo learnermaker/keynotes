@@ -45,7 +45,7 @@ The main risks are no longer visual. They are **operational**: live web media, m
    - rehearse it on the actual laptop and projector;
    - consider stopping the rotation once the fans have drawn;
    - keep a key to switch to the 2D drawing (the drawing already exists for print).
-5. **The title photo is a 2013 research Atlas.** It is labelled 2013, but the audience may take it as the current state of humanoids. That would undercut the frontier tone of slides 8 and 9. It works as "a human-shaped body", but the speaker should say what it is, or replace it with a current, licensed humanoid photo.
+5. **Fixed (11 Dec):** slides 1 and 2 now use a May 2024 Tesla Optimus photo (public domain). *Original finding:* **The title photo is a 2013 research Atlas.** It is labelled 2013, but the audience may take it as the current state of humanoids. That would undercut the frontier tone of slides 8 and 9. It works as "a human-shaped body", but the speaker should say what it is, or replace it with a current, licensed humanoid photo.
 6. **Faint text will not read from the back.** On the projector, the light grey footers (citations and photo credits) and small captions will be unreadable from the back rows. That is acceptable for credits, as long as nothing the audience needs is set that small. One sentence on slide 10 is (the caption explaining the strips). Say it aloud.
 7. **There is no real cup and no speaker artefact yet.** The cup is always drawn. One photo of a real cup in a real gripper, ideally from the speaker's own lab, would tie the metaphor to real work. It would also make the deck look less produced. This needs the speaker.
 8. **The closing has no name yet.** The final slide is held during questions, but `SPEAKER` is empty.
@@ -69,4 +69,14 @@ That balance suits an IEEE keynote. More 3D or animation would work against the 
 - [ ] Set and verify in/out points; test on the venue network (problem 2).
 - [ ] Rehearse to time; cut slides 13, 15 and 16 to one statement plus diagram (problem 3).
 - [ ] Test slide 7 on the venue laptop and projector; decide whether it rotates (problem 4).
-- [ ] Decide on the title photo (problem 5); add the speaker's name (problem 8); a real cup photo if possible (problem 7).
+- [x] Decide on the title photo (problem 5).
+- [ ] Add the speaker's name (problem 8); a real cup photo if possible (problem 7).
+
+## Flow (added 11 Dec)
+
+The speaker felt the talk lacked flow. Three through-lines now hold it together:
+- **The question:** an end-of-act card answers the title question on slides 5, 11 and 16.
+- **The human thinking pattern:** perceive, predict, act, check. Each act card shows which part of the pattern that act covered.
+- **The cup:** it now appears on every engineering slide.
+
+Details and the slide 2 decision are in `USER_FEEDBACK.md`.

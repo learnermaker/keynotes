@@ -58,3 +58,20 @@ A record of the speaker's direction on this deck, newest last, with what was don
 
 **Title slide**
 - "Latest humanoid, as well as cup": use a recent, openly licensed humanoid photo together with the cup, replacing the 2013 Atlas.
+
+### Done on 2026-12-11 (after the answers)
+
+- **Human thinking pattern:** Perceive → Predict → Act → Check, then repeat. It appears on each end-of-act card. The stages that act covered are shown in ink; the others are grey.
+- **Act checkpoints:** a full-slide card as the last build of slides 5, 11 and 16 ("Act N: so, do robots need to think like humans?" plus that act's answer). Print view prints the slide, then the card on its own page.
+  - Act 1: not like humans, but a robot needs the pattern humans use, namely predicting the consequence before acting.
+  - Act 2: world models are one promising way to predict; whether they make robots better is not yet shown.
+  - Act 3: perceiving, acting and checking live in the body, the sensors and the control loops, not only in a model that thinks.
+- **The cup in every engineering slide:** a short "The cup: …" note beside the title on slides 13, 15 and 16. Slide 14 already shows the cup.
+- **Slide 2, explored and changed rather than moved:**
+  - *Why not moved:* slide 1's opening build asks "Does looking human make a robot intelligent?", and slide 2 answers it.
+  - Placed after slide 5, it would split act 1's answer from the world-model slides it leads into.
+  - Placed before slide 12, it would repeat slide 12's "the best body depends on the job".
+  - *Changed:* slide 2 now ends with a bridge, "So what must any robot get right? Take one cup.", which leads into slide 3.
+  - It can still be moved if you prefer.
+- **Title slide:** a Tesla Optimus photo (May 2024, public domain) beside the drawn cup. The same photo replaces Atlas as "Humanoid" on slide 2.
+- **Unchanged as decided:** slide 8, the density of slides 13, 15 and 16, the slide 7 rotation, and streaming for the clips.

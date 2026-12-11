@@ -20,6 +20,8 @@ mkdirSync(OUT, { recursive: true });
 /** name → [source file, max width, optional crop {left, top, width, height} as fractions] */
 const PHOTOS = {
   'atlas.jpg': ['robotics/atlas-humanoid-darpa-2013.jpg', 900],
+  // Robot only, stand included: trims most of the brick wall.
+  'optimus.jpg': ['robotics/optimus-humanoid-stockholm.jpg', 900, { left: 0.2, top: 0.0, width: 0.6, height: 0.94 }],
   'spot.jpg': ['robotics/spot-quadruped-web-summit-2025.jpg', 1100, { left: 0.18, top: 0.12, width: 0.64, height: 0.8 }],
   'fanuc-welding.jpg': ['industrial/fanuc-welding-robots-line.jpg', 1100],
   'fanuc-pharmacy.jpg': ['industrial/fanuc-lr-mate-pharmacy-luke-afb.jpg', 1100],

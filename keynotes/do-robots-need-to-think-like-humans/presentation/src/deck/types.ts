@@ -32,6 +32,8 @@ export interface SlideDef {
   notes: SpeakerNotes;
   /** Source register IDs cited on the slide. */
   sources?: string[];
+  /** The last build is the end-of-act checkpoint card (print shows the slide before it, then the card). */
+  checkpoint?: boolean;
   /** Clicker cues: arriving at this build step (with "next") opens this clip (media id) in the viewer. */
   cues?: Record<number, string>;
 }

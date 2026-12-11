@@ -88,7 +88,8 @@ const MAIN: MainDef[] = [
   {
     title: 'Thinking means anticipating consequences',
     section: 'gap',
-    steps: 3,
+    steps: 4,
+    checkpoint: true,
     Component: S05Thinking,
     notes: {
       script: [
@@ -194,7 +195,8 @@ const MAIN: MainDef[] = [
   {
     title: 'Do world models actually make better robots?',
     section: 'reality',
-    steps: 4,
+    steps: 5,
+    checkpoint: true,
     Component: S11Evidence,
     sources: ['R13'],
     notes: {
@@ -285,7 +287,8 @@ const MAIN: MainDef[] = [
     title: 'Two time scales, one physical system',
     section: 'engineering',
     discipline: 'Embedded systems',
-    steps: 4,
+    steps: 5,
+    checkpoint: true,
     Component: S16TimeScales,
     sources: ['R17', 'R14', 'R18'],
     notes: {

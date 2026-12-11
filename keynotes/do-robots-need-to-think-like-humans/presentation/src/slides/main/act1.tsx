@@ -5,6 +5,7 @@ import { KeyLine, Reveal, Show, SlideFrame, useStep } from '../../components/Sli
 import { PHOTOS } from '../../data/photos';
 import { ClipLink } from '../../components/MediaSlot';
 import { mediaFor } from '../../data/media';
+import { Checkpoint, STAGES } from '../../components/Thread';
 
 /* ------------------------------------------------------------------ */
 /* 01: Do robots need to think like humans?                            */
@@ -12,9 +13,9 @@ import { mediaFor } from '../../data/media';
 export function S01Title() {
   const step = useStep();
   return (
-    <SlideFrame bare credits={[PHOTOS.atlas]}>
+    <SlideFrame bare credits={[PHOTOS.optimus]}>
       {/* A real humanoid, and the ordinary object it has to deal with. */}
-      <img src={PHOTOS.atlas.src} alt={PHOTOS.atlas.alt} style={{ position: 'absolute', right: 230, top: -40, height: 900, mixBlendMode: 'multiply' }} />
+      <img src={PHOTOS.optimus.src} alt={PHOTOS.optimus.alt} style={{ position: 'absolute', right: 300, top: -40, height: 900, mixBlendMode: 'multiply' }} />
       <svg viewBox="0 0 1920 1080" style={{ position: 'absolute', left: -128, top: -92, width: 1920, height: 1080, pointerEvents: 'none' }} aria-hidden>
         <line x1={1080} y1={928} x2={1860} y2={928} stroke={INK} strokeWidth={2} />
         <Cup x={1720} y={858} scale={0.42} fill={0.5} />
@@ -49,13 +50,13 @@ export function S01Title() {
 /* ------------------------------------------------------------------ */
 export function S02Body() {
   const strip = [
-    { p: PHOTOS.atlas, cap: 'Humanoid', use: 'spaces built for people', w: 250, blend: true },
+    { p: PHOTOS.optimus, cap: 'Humanoid', use: 'spaces built for people', w: 250, blend: true },
     { p: PHOTOS.spot, cap: 'Legged', use: 'rough or changing ground', w: 400 },
     { p: PHOTOS.fanucWelding, cap: 'Fixed arms', use: 'the same weld, thousands of times', w: 470 },
     { p: PHOTOS.fanucPharmacy, cap: 'Enclosed cell', use: 'one specialised task', w: 470 },
   ];
   return (
-    <SlideFrame credits={[PHOTOS.spot, PHOTOS.fanucWelding, PHOTOS.fanucPharmacy, PHOTOS.atlas]}>
+    <SlideFrame credits={[PHOTOS.spot, PHOTOS.fanucWelding, PHOTOS.fanucPharmacy, PHOTOS.optimus]}>
       <div style={{ display: 'flex', gap: 28, alignItems: 'flex-end' }}>
         {strip.map(({ p, cap, use, w, blend }) => (
           <figure key={cap} style={{ margin: 0, width: w }}>
@@ -88,6 +89,9 @@ export function S02Body() {
         </div>
         <Reveal at={3} style={{ borderLeft: '1.5px solid var(--rule)', paddingLeft: 36, alignSelf: 'end' }}>
           <p className="label">Embodiment, cognition and task competence are three separate variables.</p>
+          <p className="statement" style={{ fontSize: 32, marginTop: 16 }}>
+            So what must any robot get right? Take one cup.
+          </p>
           <div style={{ marginTop: 18 }}>{mediaFor('2')[0] && <ClipLink clip={mediaFor('2')[0]} />}</div>
         </Reveal>
       </div>
@@ -288,6 +292,12 @@ export function S05Thinking() {
           </Reveal>
         ))}
       </div>
+      <Checkpoint
+        act="Act 1"
+        answer={<>Not like humans. But a robot needs the pattern humans use: <span className="mark">predict the consequence before acting.</span></>}
+        focus={STAGES}
+        note="You do this all day without noticing. The rest of the talk asks how a robot can."
+      />
     </SlideFrame>
   );
 }

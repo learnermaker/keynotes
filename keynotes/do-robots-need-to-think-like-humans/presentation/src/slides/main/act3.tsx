@@ -6,6 +6,7 @@ import { ClipLink } from '../../components/MediaSlot';
 import { KeyLine, Reveal, SlideFrame } from '../../components/SlideKit';
 import { PHOTOS } from '../../data/photos';
 import { mediaFor } from '../../data/media';
+import { Checkpoint } from '../../components/Thread';
 
 /* ------------------------------------------------------------------ */
 /* 10: A convincing video can still fail in reality                     */
@@ -128,6 +129,12 @@ export function S11Evidence() {
           The question is not whether world models are impressive; it is whether they make robots <span className="mark">measurably better.</span>
         </KeyLine>
       </Reveal>
+      <Checkpoint
+        act="Act 2"
+        answer={<>World models are one promising way to <span className="mark">predict.</span> Whether they make robots measurably better is not yet shown.</>}
+        focus={['Predict']}
+        note="Predicting is necessary. On its own, it is not enough."
+      />
     </SlideFrame>
   );
 }

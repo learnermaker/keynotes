@@ -5,6 +5,7 @@
  * CC BY and CC BY-SA credits must stay visible on the slide.
  */
 import atlas from '../assets/photos/atlas.jpg';
+import optimus from '../assets/photos/optimus.jpg';
 import spot from '../assets/photos/spot.jpg';
 import fanucWelding from '../assets/photos/fanuc-welding.jpg';
 import fanucPharmacy from '../assets/photos/fanuc-pharmacy.jpg';
@@ -44,5 +45,10 @@ export const PHOTOS = {
     src: robowmBanana,
     alt: 'RoboWM-Bench, pick banana: the generated video shows the arm lifting the banana, but in the executed simulation the grasp fails after the first step.',
     credit: 'RoboWM-Bench figures: Jiang et al., CC BY-SA 4.0 (licence stated on the project page), cropped',
+  },
+  optimus: {
+    src: optimus,
+    alt: 'A Tesla Optimus humanoid robot standing on a display stand, arms at its sides.',
+    credit: 'Tesla Optimus, May 2024: photo Ulkl, public domain, cropped',
   },
 } satisfies Record<string, Photo>;
