@@ -37,6 +37,9 @@ export function ViewerWindow({ viewer, onClose }: { viewer: Viewer; onClose: () 
             </svg>
           </button>
         </div>
+        {viewer.kind === 'video' ? (
+          <video key={viewer.src} src={viewer.src} autoPlay muted playsInline controls loop={viewer.loop} style={{ flex: 1, width: '100%', minHeight: 0, background: '#000' }} />
+        ) : (
         <iframe
           key={viewer.src}
           src={viewer.src}
@@ -45,7 +48,10 @@ export function ViewerWindow({ viewer, onClose }: { viewer: Viewer; onClose: () 
           allowFullScreen
           referrerPolicy="strict-origin-when-cross-origin"
         />
-        <p className="viewer-note">If the page stays blank, the site does not allow embedding: use the new-tab button.</p>
+        )}
+        <p className="viewer-note">
+          {viewer.kind === 'video' ? 'Muted; use the player controls for sound. Next or Esc closes.' : 'If the page stays blank, the site does not allow embedding: use the new-tab button. Next or Esc closes.'}
+        </p>
       </div>
     </div>
   );

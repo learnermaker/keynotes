@@ -32,4 +32,6 @@ export interface SlideDef {
   notes: SpeakerNotes;
   /** Source register IDs cited on the slide. */
   sources?: string[];
+  /** Clicker cues: arriving at this build step (with "next") opens this clip (media id) in the viewer. */
+  cues?: Record<number, string>;
 }

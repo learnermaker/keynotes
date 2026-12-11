@@ -1,14 +1,20 @@
 import type { ReactNode } from 'react';
 import type { MediaClip } from '../data/media';
+import type { Viewer } from '../deck/store';
 import { useSlide } from './SlideKit';
 import { NewTabIcon, useOpenViewer } from './Viewer';
 
 /** What the viewer window should load for a clip: the privacy-enhanced embed for YouTube, else the official page. */
-export function clipViewer(clip: MediaClip) {
+export function clipViewer(clip: MediaClip): Viewer {
+  const title = `${clip.publisher}: ${clip.title}`;
+  if (clip.videoSrc) {
+    const t = clip.startSec || clip.endSec ? `#t=${clip.startSec ?? 0}${clip.endSec ? `,${clip.endSec}` : ''}` : '';
+    return { title, src: clip.videoSrc + t, url: clip.url, kind: 'video', loop: clip.loop };
+  }
   const src = clip.youtubeId
-    ? `https://www.youtube-nocookie.com/embed/${clip.youtubeId}?autoplay=1&rel=0` + (clip.startSec ? `&start=${clip.startSec}` : '') + (clip.endSec ? `&end=${clip.endSec}` : '')
+    ? `https://www.youtube-nocookie.com/embed/${clip.youtubeId}?autoplay=1&mute=1&rel=0` + (clip.startSec ? `&start=${clip.startSec}` : '') + (clip.endSec ? `&end=${clip.endSec}` : '')
     : clip.url;
-  return { title: `${clip.publisher}: ${clip.title}`, src, url: clip.url };
+  return { title, src, url: clip.url };
 }
 
 /** Play button plus a small new-tab icon. Hidden in print and thumbnails. */

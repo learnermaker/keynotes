@@ -18,6 +18,10 @@ export interface MediaClip {
   url: string;
   /** YouTube video id when the publisher's embed can be used. */
   youtubeId?: string;
+  /** The publisher's own hosted video file, played directly (no page chrome, no scrolling). */
+  videoSrc?: string;
+  /** Short demo loops: repeat until the speaker moves on. */
+  loop?: boolean;
   startSec?: number;
   endSec?: number;
   /** Planned on-screen playback, counted against the 45–60 s budget. */
@@ -55,9 +59,12 @@ export const MEDIA: MediaClip[] = [
   {
     id: 'VID-06',
     slideId: '9',
-    title: 'Cosmos 3 demonstrations',
+    title: 'Cosmos 3, simulating the future world',
     publisher: 'NVIDIA Research',
     url: 'https://research.nvidia.com/labs/cosmos-lab/cosmos3/',
+    // "Simulate the future world": future video rolled out from observations and controls.
+    videoSrc: 'https://research.nvidia.com/labs/cosmos-lab/cosmos3/assets/forward-dynamics/egocentric-002.mp4?v=20260531-720p',
+    loop: true,
     plannedSec: 12,
     inOutVerified: false,
     caution: 'Vendor demonstration, not independent evaluation.',
@@ -65,9 +72,10 @@ export const MEDIA: MediaClip[] = [
   {
     id: 'VID-07',
     slideId: '10',
-    title: 'RoboWM-Bench video presentation / qualitative results',
+    title: 'RoboWM-Bench video presentation',
     publisher: 'Jiang et al.',
     url: 'https://robowm-bench.github.io/RoboWM-Bench/',
+    videoSrc: 'https://robowm-bench.github.io/RoboWM-Bench/static/videos/5b2cd841f6cce71fa787523f08e2f56c.mp4',
     plannedSec: 15,
     inOutVerified: false,
     caution: 'Research project media; confirm licence before any local copy.',

@@ -304,7 +304,7 @@ export function S09Frontier() {
           </div>
         ))}
       </div>
-      <Reveal at={1} style={{ marginTop: 32 }}>
+      <Reveal at={3} style={{ marginTop: 32 }}>
         <p className="statement" style={{ fontSize: 42 }}>
           A convincing world. Is it physically faithful enough to train a robot?
         </p>

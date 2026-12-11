@@ -155,7 +155,9 @@ const MAIN: MainDef[] = [
   {
     title: 'The frontier: Cosmos 3 and Genie 4',
     section: 'world-models',
-    steps: 1,
+    steps: 3,
+    // Clicker: next opens Cosmos 3, next closes it, next opens Genie 4, next closes it, next reveals the question.
+    cues: { 1: 'VID-06', 2: 'VID-01' },
     Component: S09Frontier,
     sources: ['R07', 'R08'],
     notes: {
@@ -283,7 +285,7 @@ const MAIN: MainDef[] = [
     title: 'Two time scales, one physical system',
     section: 'engineering',
     discipline: 'Embedded systems',
-    steps: 3,
+    steps: 4,
     Component: S16TimeScales,
     sources: ['R17', 'R14', 'R18'],
     notes: {

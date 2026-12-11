@@ -18,7 +18,7 @@ npm run dev          # http://localhost:5173
 | Command | Result |
 |---|---|
 | `npm run build` | `dist/` — static site (serve with `npm run preview`) |
-| `npm run build:single` | `dist-single/index.html` — **one self-contained file** (JS, CSS and fonts inlined, ~0.75 MB). Copy it to the venue laptop and USB stick as the offline fallback. |
+| `npm run build:single` | `dist-single/index.html` — **one self-contained file** (JS, CSS and fonts inlined; Three.js makes it ~2.6 MB). Copy it to the venue laptop and USB stick as the offline fallback. |
 | `npm test` | Timing and navigation unit tests (checks the 17 durations sum to 20:00) |
 | `npm run typecheck` | TypeScript check |
 
@@ -39,6 +39,7 @@ npm run dev          # http://localhost:5173
 | T | Rehearsal timing overlay on the audience screen |
 | O | Overview of all slides |
 | R | Sources (reference register) |
+| V | Open / close the current slide's clip in the viewer |
 | B or . | Black screen |
 | ? | Keyboard help |
 
@@ -88,7 +89,8 @@ No third-party video is stored in this repository (see [`../assets/README.md`](.
 
 Six photographs with verified open licences (public domain, CC BY, CC BY-SA) are used on slides 1, 2, 13 and 14, and two panels of the RoboWM-Bench results figure on slide 10 (CC BY-SA 4.0 as stated on the project page). Images are used only where they carry the slide's point. Web-sized copies live in `src/assets/photos/`, made with `npm run photos` from the originals in `../assets/collected/images/`. Each credit is shown in the slide footer and logged in [`../assets/CAPTIONS_AND_ATTRIBUTION.md`](../assets/CAPTIONS_AND_ATTRIBUTION.md). The registry is [`src/data/photos.ts`](src/data/photos.ts).
 
-- **Clips and sources open in a viewer window over the slide** (90% of the screen, close button or Esc, and an icon to open the page in a new tab instead). Genie 4 (VID-01) plays through YouTube's privacy-enhanced embed; Cosmos 3 (VID-06), RoboWM-Bench (VID-07) and the optional Atlas clip (VID-03) load the publisher's own page. Some sites refuse to be embedded; then use the new-tab icon.
+- **Clips and sources open in a viewer window over the slide** (90% of the screen, close button or Esc, and an icon to open the page in a new tab instead). Cosmos 3 (VID-06) and RoboWM-Bench (VID-07) play the publishers' own video files directly, so there is no page to scroll; Genie 4 (VID-01) plays through YouTube's privacy-enhanced embed; the optional Atlas clip (VID-03) loads the publisher's page. Videos start muted so the browser never blocks autoplay; unmute in the player if you want sound.
+- **The whole talk runs from a clicker.** On slide 9, *next* opens the Cosmos 3 clip, *next* closes it, *next* opens Genie 4, *next* closes it, *next* reveals the closing question. On slide 16, the last build stalls the model. Any other slide's clip opens with **V**. While a clip is open, *next* or *previous* only closes it.
 - The open viewer is part of the synced deck state: press Play in the presenter window and the clip opens on the audience screen, while the presenter screen shows a small "On screen" bar (no second player, no double audio). Deck keys are paused while it is open.
 - Every video slot shows an **original illustration by default**, so a dead network never costs keynote time.
 - Planned playback is **45 s core + 10 s optional = 55 s**, within the 45–60 s budget. The presenter view tracks this.

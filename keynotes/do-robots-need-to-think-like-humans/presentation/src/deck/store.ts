@@ -24,6 +24,9 @@ export interface Viewer {
   src: string;
   /** Page opened by "open in new tab". */
   url: string;
+  /** 'video': src is a video file played in a <video> element (muted autoplay, so it never gets blocked). */
+  kind?: 'page' | 'video';
+  loop?: boolean;
 }
 
 export interface DeckState {
@@ -46,6 +49,8 @@ export interface DeckMeta {
   /** Build steps per slide, main slides first then appendix. */
   steps: number[];
   mainCount: number;
+  /** Clicker cues, keyed "index:step": reaching that build with "next" opens the viewer. */
+  cues?: Record<string, Viewer>;
 }
 
 export type Action =
@@ -120,10 +125,15 @@ const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n
 export function reduce(prev: DeckState, action: Action, meta: DeckMeta, now: number): DeckState {
   const last = meta.steps.length - 1;
   let s = settle(prev, now);
+  // With the viewer open, next/previous (the clicker) first close it, without moving.
+  if (s.viewer && (action.type === 'next' || action.type === 'prev' || action.type === 'nextSlide' || action.type === 'prevSlide')) {
+    return resume({ ...s, viewer: null }, meta, now);
+  }
   switch (action.type) {
     case 'next':
       if (s.step < meta.steps[s.index]) s.step += 1;
       else if (s.index < last) s = { ...s, index: s.index + 1, step: 0 };
+      s.viewer = meta.cues?.[`${s.index}:${s.step}`] ?? null;
       break;
     case 'prev':
       if (s.step > 0) s.step -= 1;

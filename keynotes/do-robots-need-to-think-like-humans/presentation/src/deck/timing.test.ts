@@ -65,6 +65,17 @@ describe('deck reducer', () => {
     expect(s.viewer).toBeNull();
   });
 
+  it('lets the clicker open a cued clip, close it, then carry on', () => {
+    const v = { title: 'Clip', src: 'x.mp4', url: 'https://example.org', kind: 'video' as const };
+    const m: DeckMeta = { ...meta, cues: { '0:1': v } };
+    let s = reduce(initialState(m), { type: 'next' }, m, 0);
+    expect([s.index, s.step, s.viewer]).toEqual([0, 1, v]);
+    s = reduce(s, { type: 'next' }, m, 1); // closes, does not move
+    expect([s.index, s.step, s.viewer]).toEqual([0, 1, null]);
+    s = reduce(s, { type: 'next' }, m, 2);
+    expect([s.index, s.step, s.viewer]).toEqual([1, 0, null]);
+  });
+
   it('pauses and resets', () => {
     let s = initialState(meta);
     s = reduce(s, { type: 'toggleClock' }, meta, 0);

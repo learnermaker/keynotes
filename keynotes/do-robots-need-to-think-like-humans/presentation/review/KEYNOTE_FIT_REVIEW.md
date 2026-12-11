@@ -21,9 +21,9 @@ The main risks are no longer visual. They are **operational**: live web media, m
 
 ## Problems, most important first
 
-1. **The clicker cannot press Play.** Every video, the slide 7 focus, the slide 13 stiffness toggle and the slide 16 stall need a mouse. A presenter remote only sends next and previous (PageDown/PageUp, arrows). Behind a lectern, the speaker will either reach for the laptop or skip the media.
+1. **Fixed (11 Dec):** slide 9 clips and the slide 16 stall are now build steps, V opens any slide's clip, and next/previous close an open clip. *Original finding:* **The clicker cannot press Play.** Every video, the slide 7 focus, the slide 13 stiffness toggle and the slide 16 stall need a mouse. A presenter remote only sends next and previous (PageDown/PageUp, arrows). Behind a lectern, the speaker will either reach for the laptop or skip the media.
    *Fix:* make each slide's media and demos a build step, or add keys (for example `V` to open the current slide's clip). Then a clicker drives the whole talk.
-2. **Live web pages are fragile at a venue.** The viewer works, but:
+2. **Partly fixed (11 Dec):** Cosmos 3 and RoboWM-Bench now play the publishers' video files directly (no page, no scrolling, muted autoplay). Testing on the venue network is still to do. *Original finding:* **Live web pages are fragile at a venue.** The viewer works, but:
    - the venue network may be slow or captive;
    - YouTube can show a "sign in to confirm you're not a bot" page (seen during testing);
    - cookie banners can appear;
@@ -64,8 +64,9 @@ That balance suits an IEEE keynote. More 3D or animation would work against the 
 
 ## Before the event
 
-- [ ] Make media and demos work from the clicker (problem 1).
-- [ ] Point Cosmos 3 and RoboWM-Bench at their clips; set and verify in/out points; test on the venue network (problem 2).
+- [x] Make media and demos work from the clicker (problem 1).
+- [x] Point Cosmos 3 and RoboWM-Bench at their clips.
+- [ ] Set and verify in/out points; test on the venue network (problem 2).
 - [ ] Rehearse to time; cut slides 13, 15 and 16 to one statement plus diagram (problem 3).
 - [ ] Test slide 7 on the venue laptop and projector; decide whether it rotates (problem 4).
 - [ ] Decide on the title photo (problem 5); add the speaker's name (problem 8); a real cup photo if possible (problem 7).

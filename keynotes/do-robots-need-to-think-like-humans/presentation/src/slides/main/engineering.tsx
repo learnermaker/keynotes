@@ -376,7 +376,9 @@ function Dial({ period, stalled }: { period: number; stalled?: boolean }) {
 export function S16TimeScales() {
   const step = useStep();
   const { isStatic } = useSlide();
-  const [stalled, setStalled] = useState(false);
+  const [toggled, setStalled] = useState(false);
+  // Build 4 (clicker) stalls the model; the button does the same by mouse at build 3.
+  const stalled = toggled || step >= 4;
   const tier = (at: number, title: string, verbs: string, hw: string, period: number, isStalled = false) => (
     <Reveal at={at}>
       <div
@@ -424,7 +426,7 @@ export function S16TimeScales() {
               Safety has to survive the model failing.
             </p>
           </Reveal>
-          {step >= 3 && !isStatic && (
+          {step === 3 && !isStatic && (
             <button className="slide-btn" onClick={() => setStalled((s) => !s)} aria-pressed={stalled} style={{ alignSelf: 'flex-start' }}>
               {stalled ? 'Restore the model' : 'Stall the model'}
             </button>

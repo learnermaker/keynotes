@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { SlideContext } from '../components/SlideKit';
+import { clipViewer } from '../components/MediaSlot';
+import { mediaFor } from '../data/media';
 import { APPENDIX_COUNT, MAIN_COUNT, SLIDES, isMain } from '../deck/slides';
 import type { DeckStore } from '../deck/store';
 import { clockMs, currentSlideMs, type DeckState } from '../deck/store';
@@ -98,9 +100,18 @@ export function useDeckKeys(store: DeckStore, h: KeyHandlers) {
       const k = e.key;
       const hh = handlers.current;
 
-      // While the viewer window is open, the deck is paused: only Escape (close) works.
+      // While the viewer is open: Escape or V close it; next/previous (clicker) close it via the reducer.
       if (store.get().viewer) {
-        if (k === 'Escape') d({ type: 'closeViewer' });
+        if (k === 'Escape' || k.toLowerCase() === 'v') {
+          d({ type: 'closeViewer' });
+          return;
+        }
+        if (!['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter', 'ArrowLeft', 'ArrowUp', 'PageUp'].includes(k)) return;
+      }
+      // V opens the current slide's first clip.
+      if (k.toLowerCase() === 'v') {
+        const clip = mediaFor(SLIDES[store.get().index].id)[0];
+        if (clip) d({ type: 'openViewer', viewer: clipViewer(clip) });
         return;
       }
 
@@ -204,6 +215,7 @@ export const KEYMAP: [string, string][] = [
   ['T', 'Rehearsal timing overlay'],
   ['O', 'Slide overview'],
   ['R', 'Sources (reference register)'],
+  ['V', "Open or close this slide's clip"],
   ['B or .', 'Black screen'],
   ['F', 'Full screen'],
   ['? or H', 'This help'],
