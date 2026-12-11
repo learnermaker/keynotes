@@ -33,7 +33,8 @@ const BRANCHES: Branch[] = [
 const LABEL_OFFSET = new THREE.Vector3(0, 1.5, 0);
 const SAMPLES = 16;
 const SEG = 28;
-const START = new THREE.Vector3(0, 0.55, 0);
+// Paths leave from just above the rim (cup is scaled 1.6), so they never cut through its walls.
+const START = new THREE.Vector3(0, 1.25, 0);
 
 /** Small seeded RNG so the picture is the same at every rehearsal. */
 function rng(seed: number) {
@@ -53,12 +54,30 @@ function CupMesh({ ghost, color }: { ghost?: boolean; color: string }) {
     <group>
       <mesh>
         <latheGeometry args={[CUP_PROFILE, 40]} />
-        <meshBasicMaterial color={PAPER} side={THREE.DoubleSide} transparent={ghost} opacity={ghost ? 0 : 1} depthWrite={!ghost} />
+        <meshBasicMaterial color={PAPER} transparent={ghost} opacity={ghost ? 0 : 1} depthWrite={!ghost} />
+      </mesh>
+      {/* Inside wall a shade darker than the outside, so the opening reads as depth. */}
+      <mesh>
+        <latheGeometry args={[CUP_PROFILE, 40]} />
+        <meshBasicMaterial color="#dcd5c6" side={THREE.BackSide} />
       </mesh>
       <mesh scale={[1.06, 1.03, 1.06]} position={[0, -0.01, 0]}>
         <latheGeometry args={[CUP_PROFILE, 40]} />
         <meshBasicMaterial color={color} side={THREE.BackSide} transparent opacity={op} depthWrite={!ghost} />
       </mesh>
+      {!ghost && (
+        <>
+          {/* Liquid surface and a drawn rim, so the open top reads as a cup from above. */}
+          <mesh position={[0, 0.46, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+            <circleGeometry args={[0.297, 40]} />
+            <meshBasicMaterial color="#e6d6bf" side={THREE.DoubleSide} />
+          </mesh>
+          <mesh position={[0, 0.64, 0]} rotation={[Math.PI / 2, 0, 0]}>
+            <torusGeometry args={[0.315, 0.02, 8, 48]} />
+            <meshBasicMaterial color={color} />
+          </mesh>
+        </>
+      )}
       <mesh position={[0.32, 0.33, 0]} rotation={[0, 0, -Math.PI / 2]}>
         <torusGeometry args={[0.15, ghost ? 0.012 : 0.03, 8, 24, Math.PI]} />
         <meshBasicMaterial color={color} transparent opacity={ghost ? 0.4 : 1} />

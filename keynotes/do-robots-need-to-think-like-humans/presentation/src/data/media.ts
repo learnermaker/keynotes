@@ -59,11 +59,12 @@ export const MEDIA: MediaClip[] = [
   {
     id: 'VID-06',
     slideId: '9',
-    title: 'Cosmos 3, simulating the future world',
+    title: 'Cosmos 3, generated video: robot arm places an apple on a plate',
     publisher: 'NVIDIA Research',
     url: 'https://research.nvidia.com/labs/cosmos-lab/cosmos3/',
-    // "Simulate the future world": future video rolled out from observations and controls.
-    videoSrc: 'https://research.nvidia.com/labs/cosmos-lab/cosmos3/assets/forward-dynamics/egocentric-002.mp4?v=20260531-720p',
+    // Generated video ("Generate worlds with sight and sound"): "The robot arm picks up the apple and places it on the plate."
+    // Same kind of task as RoboWM-Bench "put on plate" on slide 10, so the two slides answer each other.
+    videoSrc: 'https://research.nvidia.com/labs/cosmos-lab/cosmos3/assets/audio-visual-gen/af23426be38b7ceabe390a36fad2e5b7.mp4',
     loop: true,
     plannedSec: 12,
     inOutVerified: false,
