@@ -75,3 +75,14 @@ A record of the speaker's direction on this deck, newest last, with what was don
   - It can still be moved if you prefer.
 - **Title slide:** a Tesla Optimus photo (May 2024, public domain) beside the drawn cup. The same photo replaces Atlas as "Humanoid" on slide 2.
 - **Unchanged as decided:** slide 8, the density of slides 13, 15 and 16, the slide 7 rotation, and streaming for the clips.
+
+## 2026-12-12: Reframe around thinking, not looks
+
+The speaker asked whether, since the talk is about *thinking* like humans, slide 1's image, slide 2's header or other slides should change. Options only; no changes to the deck.
+
+**Answers**
+- **Opening, slide 1:** "Does looking human…" is not significant, because everyone knows the answer; reframe it. *Chosen:* the empty-cup surprise on slide 1, then Moravec's paradox as slide 2's point.
+- **Slide 2's role:** "What we do without thinking" (recommended). The body-types strip moves to slide 12.
+- **Title image:** the speaker will generate it with Gemini or ChatGPT. *Done:* prompt in `TITLE_IMAGE_PROMPT.md`.
+- **Slide 2 header:** "Looks OK… anyway rethink"; superseded by the new slide 2 role above.
+- **Ending:** "please think carefully… and ensure everything connects". *Done:* connected storyline and recommended ending in `REFRAME_PROPOSAL.md`, awaiting the speaker's choice.
