@@ -6,7 +6,8 @@ import { viteSingleFile } from 'vite-plugin-singlefile';
 // `npm run build:single` → dist-single/index.html: one self-contained file
 // (JS, CSS and fonts inlined) that can be opened offline on the venue laptop.
 export default defineConfig(({ mode }) => ({
-  base: './',
+  // GitHub Pages serves from /keynotes/, Vercel from /
+  base: process.env.GITHUB_ACTIONS ? '/keynotes/' : './',
   plugins: mode === 'single' ? [react(), viteSingleFile()] : [react()],
   build: {
     outDir: mode === 'single' ? 'dist-single' : 'dist',
