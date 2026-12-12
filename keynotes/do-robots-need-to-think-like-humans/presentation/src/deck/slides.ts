@@ -7,12 +7,12 @@
 import type { SlideDef } from './types';
 import { MAIN_DURATIONS_SEC } from './timing';
 import { S01Title, S02Easy, S03Cup, S04World, S05Thinking } from '../slides/main/act1';
-import { S06WorldModel, S07Futures, S08Terms, S09Frontier } from '../slides/main/act2';
+import { S06WorldModel, S07Futures, S08Terms } from '../slides/main/act2';
+import { S09Frontier } from '../slides/main/frontier';
 import { S10Reality, S11Evidence, S12Systems } from '../slides/main/act3';
 import { S13Body, S14Contact, S15Sensors, S16TimeScales } from '../slides/main/engineering';
 import { S17Close } from '../slides/main/closing';
 import { A1Team, A2Mechanical, A3Electronics, A4AI, A5Research } from '../slides/appendix/appendix';
-import { S09FrontierV2 } from '../slides/appendix/S09FrontierV2';
 
 type MainDef = Omit<SlideDef, 'durationSec' | 'label' | 'id'>;
 
@@ -158,9 +158,9 @@ const MAIN: MainDef[] = [
   {
     title: 'The frontier: Cosmos 3 and Genie 4',
     section: 'world-models',
-    steps: 3,
-    // Clicker: next opens Cosmos 3, next closes it, next opens Genie 4, next closes it, next reveals the question.
-    cues: { 1: 'VID-06', 2: 'VID-01' },
+    steps: 2,
+    // Clicker: next opens Genie 4, next closes it, next reveals the question.
+    cues: { 1: 'VID-01' },
     Component: S09Frontier,
     sources: ['R07', 'R08'],
     notes: {
@@ -168,7 +168,8 @@ const MAIN: MainDef[] = [
         '“Two recent examples show how quickly this space is moving.”',
         '“NVIDIA presents Cosmos 3 as a Physical AI foundation model combining vision reasoning, world generation and action prediction.”',
         '“Google DeepMind presents Genie 4 as a real-time interactive world simulation model that can be steered while the scene evolves.”',
-        'Clip budget here: ~18 s Genie 4 + ~12 s Cosmos 3. Then click for the key question.',
+        'Cosmos 3 is shown as stills from NVIDIA’s generated video: a robot arm placing an apple on a plate. Slide 10 shows that kind of task failing when executed.',
+        'Click: Genie 4 plays (~18 s). Click to close, then click for the key question.',
       ],
       audience: '“If a model can generate a convincing world, does that mean the world is physically faithful enough to train a robot?”',
       evidence: ['NVIDIA Cosmos 3 announcement, 31 May 2026 (R07) — vendor claims.', 'Google DeepMind Genie 4 announcement, 27 Oct 2026 (R08) — lab claims.', 'Verify demo clips and access status shortly before the event.'],
@@ -367,20 +368,7 @@ const APPENDIX: Omit<SlideDef, 'label' | 'id'>[] = [
     Component: A5Research,
     notes: { script: ['A visually impressive demo alone is not a research result. Baseline, one changed factor, held-out conditions, repeated trials, reported failures.'] },
   },
-  {
-    title: 'The frontier: Cosmos 3 and Genie 4 (v2)',
-    section: 'appendix',
-    steps: 2,
-    cues: { 1: 'VID-01' },
-    Component: S09FrontierV2,
-    sources: ['R07', 'R08'],
-    notes: {
-      script: [
-        'Revamped slide 9 for review. Real Cosmos 3 stills; Genie 4 via YouTube embed.',
-        'Clicker: next opens Genie, next closes it, next reveals the question.',
-      ],
-    },
-  },
+
 ];
 
 if (MAIN.length !== MAIN_DURATIONS_SEC.length) throw new Error('Main slide count and durations differ');

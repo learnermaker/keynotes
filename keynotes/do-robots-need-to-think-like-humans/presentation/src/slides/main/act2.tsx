@@ -1,10 +1,8 @@
 /* Act 2: world models (slides 6–9). */
 import { lazy, Suspense, useState } from 'react';
-import { Cup, Gripper } from '../../components/Cup';
+import { Cup } from '../../components/Cup';
 import { Cross, DASH, INK, INK2, INK3, Tick, useArrow } from '../../components/Draw';
-import { MediaSlot } from '../../components/MediaSlot';
 import { Reveal, Show, SlideFrame, useSlide, useStep } from '../../components/SlideKit';
-import { mediaFor } from '../../data/media';
 
 /* ------------------------------------------------------------------ */
 /* 06: What is a world model?                                           */
@@ -242,73 +240,3 @@ export function S08Terms() {
 
 /* ------------------------------------------------------------------ */
 /* 09: The frontier: Cosmos 3 and Genie 4                               */
-/* ------------------------------------------------------------------ */
-function FilmstripFallback({ variant }: { variant: 'genie' | 'cosmos' }) {
-  return (
-    <svg viewBox="0 0 800 400" style={{ width: '100%', height: '100%' }} aria-hidden>
-      {[0, 1, 2, 3].map((i) => (
-        <g key={i} transform={`translate(${30 + i * 190} 60)`}>
-          <rect width={170} height={220} fill="none" stroke={INK3} strokeWidth={1.5} />
-          <line x1={10} y1={180} x2={160} y2={180} stroke={INK2} strokeWidth={1.5} />
-          {variant === 'genie' ? (
-            <Cup x={50 + i * 24} y={148} scale={0.3} fill={0} ghost tilt={i * 6} />
-          ) : (
-            <>
-              <Cup x={85} y={148} scale={0.3} fill={0} ghost />
-              <Gripper x={85} y={190 - i * 8} gap={60} scale={0.35} ghost />
-            </>
-          )}
-          <text x={85} y={250} textAnchor="middle" fontSize={18} fill={INK3}>
-            t{i}
-          </text>
-        </g>
-      ))}
-      <text x={400} y={370} textAnchor="middle" fontSize={20} fill={INK2}>
-        Drawn stand-in, used if the official clip is unavailable
-      </text>
-    </svg>
-  );
-}
-
-export function S09Frontier() {
-  const [genie, cosmos] = [mediaFor('9').find((m) => m.id === 'VID-01')!, mediaFor('9').find((m) => m.id === 'VID-06')!];
-  const panels = [
-    {
-      name: 'Cosmos 3',
-      by: 'NVIDIA announcement, 31 May 2026',
-      says: 'Described as a world foundation model for physical AI that combines visual reasoning, world generation and action prediction.',
-      clip: cosmos,
-      fb: <FilmstripFallback variant="cosmos" />,
-    },
-    {
-      name: 'Genie 4',
-      by: 'Google DeepMind announcement, 27 Oct 2026',
-      says: 'Described as real-time interactive world simulation: a scene you can steer while it evolves.',
-      clip: genie,
-      fb: <FilmstripFallback variant="genie" />,
-    },
-  ];
-  return (
-    <SlideFrame note="Claims as stated by each organisation, not independent evaluations">
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 64 }}>
-        {panels.map((p) => (
-          <div key={p.name} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-            <p className="statement" style={{ fontSize: 48 }}>
-              {p.name}
-            </p>
-            <p className="small">{p.by}</p>
-            <p className="text" style={{ fontSize: 27, minHeight: 76 }}>
-              {p.says}
-            </p>
-            <MediaSlot clip={p.clip} fallback={p.fb} height={350} />
-          </div>
-        ))}
-      </div>
-      <Reveal at={3} style={{ marginTop: 32 }}>
-        <p className="statement" style={{ fontSize: 42 }}>
-          A convincing world. Is it physically faithful enough to train a robot?
-        </p>
-      </Reveal>
-    </SlideFrame>
-  );
-}

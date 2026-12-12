@@ -104,3 +104,11 @@ The speaker asked whether, since the talk is about *thinking* like humans, slide
 
 - The speaker supplied the generated image in PNG and WebP. *Kept:* the PNG, which is lossless and serves as the master, at `assets/collected/images/illustrations/empty-cup-gemini.png`. The WebP was deleted.
 - On slide 1, the image fills the whole slide, replacing the drawn stand-in. The 94% crop keeps 16:9 and removes the generator's corner mark; the credit discloses AI generation.
+
+## 2026-12-12: Slide 9, licence, speaker
+
+- **Slide 9:** the revamped version (Cosmos 3 stills; only Genie 4 plays) replaces the old slide. The Cosmos clip entry is removed and the video budget's lower bound is now 30 s.
+- **Cosmos stills licence:** the speaker is fine with it, since the stills are credited.
+- **Speaker:** Jim J Seelan, linkedin.com/in/jimseelan. Shown under the final line on slide 17.
+- **Real cup photo:** the speaker will share one when available.
+- **Colour theme:** the speaker feels it looks very "Claude"-like. Options were raised as a question.

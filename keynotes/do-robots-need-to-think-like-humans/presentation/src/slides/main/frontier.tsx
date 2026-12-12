@@ -1,13 +1,7 @@
 /**
- * S09FrontierV2: Revamped slide 9 — The frontier: Cosmos 3 and Genie 4
- * 
- * Changes from original:
- * - Real stills from Cosmos 3 video (3 frames) instead of drawn filmstrip
- * - Comparable panel structure: what it generates, what you control, the claim
- * - Cosmos 3 is stills only (no playable clip); Genie 4 plays via YouTube embed
- * - Caption under Cosmos: "Generated: robot arm places an apple on a plate."
- * - Clicker sequence: next opens Genie, next closes it, next reveals the question
- * - steps: 2, cues: { 1: 'VID-01' }
+ * 09: The frontier: Cosmos 3 and Genie 4.
+ * Cosmos 3 as real stills (no playable clip); Genie 4 plays in the viewer.
+ * Clicker: next opens Genie, next closes it, next reveals the question (steps: 2, cues: { 1: 'VID-01' }).
  */
 import { Cup, Gripper } from '../../components/Cup';
 import { DASH, INK, INK2, INK3 } from '../../components/Draw';
@@ -97,7 +91,7 @@ function PanelRow({ label, value }: PanelRowProps) {
   );
 }
 
-export function S09FrontierV2() {
+export function S09Frontier() {
   const { isStatic } = useSlide();
   const genieClip = mediaFor('9').find((m) => m.id === 'VID-01')!;
 

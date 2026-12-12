@@ -4,7 +4,7 @@ import { INK, Tick } from '../../components/Draw';
 import { Reveal, SlideFrame, useStep } from '../../components/SlideKit';
 
 /** Shown under the final line. Fill in before the talk; left empty, nothing is shown. */
-export const SPEAKER = { name: '', contact: '' };
+export const SPEAKER = { name: 'Jim J Seelan', contact: 'linkedin.com/in/jimseelan' };
 
 /** The cup returns: perceive and predict, act, check, cycling (three animated phases, four stage labels). */
 function CupLoop() {

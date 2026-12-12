@@ -56,20 +56,7 @@ export const MEDIA: MediaClip[] = [
     inOutVerified: false,
     caution: 'Official channel, 27 Oct 2026. Standard embed only; no download or edit.',
   },
-  {
-    id: 'VID-06',
-    slideId: '9',
-    title: 'Cosmos 3, generated video: robot arm places an apple on a plate',
-    publisher: 'NVIDIA Research',
-    url: 'https://research.nvidia.com/labs/cosmos-lab/cosmos3/',
-    // Generated video ("Generate worlds with sight and sound"): "The robot arm picks up the apple and places it on the plate."
-    // Same kind of task as RoboWM-Bench "put on plate" on slide 10, so the two slides answer each other.
-    videoSrc: 'https://research.nvidia.com/labs/cosmos-lab/cosmos3/assets/audio-visual-gen/af23426be38b7ceabe390a36fad2e5b7.mp4',
-    loop: true,
-    plannedSec: 12,
-    inOutVerified: false,
-    caution: 'Vendor demonstration, not independent evaluation.',
-  },
+
   {
     id: 'VID-07',
     slideId: '10',
@@ -83,7 +70,8 @@ export const MEDIA: MediaClip[] = [
   },
 ];
 
-export const VIDEO_BUDGET = { minSec: 45, maxSec: 60 } as const;
+// Cosmos 3 is now stills on slide 9, so the core clips are Genie 4 (18 s) and RoboWM-Bench (15 s).
+export const VIDEO_BUDGET = { minSec: 30, maxSec: 60 } as const;
 
 export function plannedVideoSec(includeOptional: boolean): number {
   return MEDIA.filter((m) => includeOptional || !m.optional).reduce((a, m) => a + m.plannedSec, 0);
