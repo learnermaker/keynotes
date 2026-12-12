@@ -12,6 +12,7 @@ import { S10Reality, S11Evidence, S12Systems } from '../slides/main/act3';
 import { S13Body, S14Contact, S15Sensors, S16TimeScales } from '../slides/main/engineering';
 import { S17Close } from '../slides/main/closing';
 import { A1Team, A2Mechanical, A3Electronics, A4AI, A5Research } from '../slides/appendix/appendix';
+import { S09FrontierV2 } from '../slides/appendix/S09FrontierV2';
 
 type MainDef = Omit<SlideDef, 'durationSec' | 'label' | 'id'>;
 
@@ -361,6 +362,20 @@ const APPENDIX: Omit<SlideDef, 'label' | 'id'>[] = [
     steps: 0,
     Component: A5Research,
     notes: { script: ['A visually impressive demo alone is not a research result. Baseline, one changed factor, held-out conditions, repeated trials, reported failures.'] },
+  },
+  {
+    title: 'The frontier: Cosmos 3 and Genie 4 (v2)',
+    section: 'appendix',
+    steps: 2,
+    cues: { 1: 'VID-01' },
+    Component: S09FrontierV2,
+    sources: ['R07', 'R08'],
+    notes: {
+      script: [
+        'Revamped slide 9 for review. Real Cosmos 3 stills; Genie 4 via YouTube embed.',
+        'Clicker: next opens Genie, next closes it, next reveals the question.',
+      ],
+    },
   },
 ];
 

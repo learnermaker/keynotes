@@ -13,6 +13,9 @@ import shadowHand from '../assets/photos/shadow-hand.jpg';
 import conformalGripper from '../assets/photos/conformal-gripper.jpg';
 import robowmPlate from '../assets/photos/robowm-plate.jpg';
 import robowmBanana from '../assets/photos/robowm-banana.jpg';
+import cosmos3Frame1 from '../assets/photos/cosmos3-frame1.jpg';
+import cosmos3Frame2 from '../assets/photos/cosmos3-frame2.jpg';
+import cosmos3Frame3 from '../assets/photos/cosmos3-frame3.jpg';
 
 export interface Photo {
   src: string;
@@ -45,6 +48,21 @@ export const PHOTOS = {
     src: robowmBanana,
     alt: 'RoboWM-Bench, pick banana: the generated video shows the arm lifting the banana, but in the executed simulation the grasp fails after the first step.',
     credit: 'RoboWM-Bench figures: Jiang et al., CC BY-SA 4.0 (licence stated on the project page), cropped',
+  },
+  cosmos3Frame1: {
+    src: cosmos3Frame1,
+    alt: 'Cosmos 3 generated video frame 1: robot arm approaching an apple on a surface.',
+    credit: 'NVIDIA Cosmos 3 project page, NVIDIA Open Model License',
+  },
+  cosmos3Frame2: {
+    src: cosmos3Frame2,
+    alt: 'Cosmos 3 generated video frame 2: robot arm grasping the apple.',
+    credit: 'NVIDIA Cosmos 3 project page, NVIDIA Open Model License',
+  },
+  cosmos3Frame3: {
+    src: cosmos3Frame3,
+    alt: 'Cosmos 3 generated video frame 3: robot arm placing the apple on a plate.',
+    credit: 'NVIDIA Cosmos 3 project page, NVIDIA Open Model License',
   },
   optimus: {
     src: optimus,
