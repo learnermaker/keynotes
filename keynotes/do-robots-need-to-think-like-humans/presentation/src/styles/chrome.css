@@ -537,7 +537,7 @@ kbd {
   height: 90vh;
   display: flex;
   flex-direction: column;
-  background: #f3f0e8;
+  background: #fbfbfa;
   color: #1b1d20;
   border: 1px solid #1b1d20;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
@@ -575,7 +575,7 @@ kbd {
 }
 .viewer-btn:hover {
   background: #1b1d20;
-  color: #f3f0e8;
+  color: #fbfbfa;
 }
 .viewer iframe {
   flex: 1;

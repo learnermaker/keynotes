@@ -112,3 +112,9 @@ The speaker asked whether, since the talk is about *thinking* like humans, slide
 - **Speaker:** Jim J Seelan, linkedin.com/in/jimseelan. Shown under the final line on slide 17.
 - **Real cup photo:** the speaker will share one when available.
 - **Colour theme:** the speaker feels it looks very "Claude"-like. Options were raised as a question.
+
+## 2026-12-12: Retheme
+
+- *Speaker:* the cream and terracotta theme looked very "Claude"-like.
+- *Chosen:* white paper (#fbfbfa), graphite ink, IEEE blue (#00629B) as the single accent; IBM Plex Sans headlines (Source Serif 4 removed).
+- The title illustration is recoloured at build time by `npm run photos`; the Gemini master PNG is unchanged. The 3D slide and the clip viewer use the new palette too. The presenter screen stays dark.

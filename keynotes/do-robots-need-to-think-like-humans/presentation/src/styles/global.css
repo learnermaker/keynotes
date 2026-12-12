@@ -9,26 +9,27 @@
  *   --fg-3     tertiary: construction lines, captions
  *   --rule     hairlines
  *   --fill     light fill for solid bodies
- *   --accent   signal red-orange: ONLY the cup and the three signature lines
+ *   --accent   IEEE blue: ONLY the cup and the three signature lines
  *
  * Drawing conventions (instead of colour codes)
  *   solid line  = physical reality / what happened
  *   dashed line = predicted, imagined, not yet real (as hidden lines are dashed in a drawing)
  *   hatching    = unknown / not observable
  *
- * Type: Source Serif 4 for headlines and statements, Source Sans 3 for everything else.
+ * Type: IBM Plex Sans for headlines and statements, Source Sans 3 for everything else.
+ * Palette: white paper and IEEE blue (Dec 2026). The earlier cream and terracotta with serif headlines read as Claude's own look.
  */
 :root {
-  --bg: #f3f0e8;
-  --fg: #1b1d20;
-  --fg-2: #4d5258;
-  --fg-3: #8b8f93;
-  --rule: #cdc8bd;
-  --fill: #e6e2d8;
-  --accent: #c8401a;
-  --accent-soft: rgba(200, 64, 26, 0.14);
+  --bg: #fbfbfa;
+  --fg: #15191e;
+  --fg-2: #4a5058;
+  --fg-3: #8a9097;
+  --rule: #d5d8dc;
+  --fill: #e8ebee;
+  --accent: #00629b;
+  --accent-soft: rgba(0, 98, 155, 0.12);
 
-  --f-serif: 'Source Serif 4', Georgia, serif;
+  --f-head: 'IBM Plex Sans', system-ui, sans-serif;
   --f-sans: 'Source Sans 3', system-ui, sans-serif;
   --f-mono: 'IBM Plex Mono', ui-monospace, monospace;
 
@@ -137,7 +138,7 @@ button {
 }
 
 .slide-title {
-  font-family: var(--f-serif);
+  font-family: var(--f-head);
   font-weight: 600;
   font-size: 64px;
   line-height: 1.08;
@@ -189,7 +190,7 @@ button {
 /* Text                                                                 */
 /* ------------------------------------------------------------------ */
 .statement {
-  font-family: var(--f-serif);
+  font-family: var(--f-head);
   font-weight: 600;
   letter-spacing: -0.012em;
   line-height: 1.12;
@@ -230,7 +231,7 @@ button {
 
 /* The three signature lines: given their own space, size and the accent. */
 .keyline {
-  font-family: var(--f-serif);
+  font-family: var(--f-head);
   font-weight: 600;
   letter-spacing: -0.015em;
   line-height: 1.1;
@@ -268,8 +269,8 @@ button {
 svg text {
   font-family: var(--f-sans);
 }
-svg .serif {
-  font-family: var(--f-serif);
+svg .head {
+  font-family: var(--f-head);
 }
 
 /* Buttons that appear on slides (media, interactive demos) */

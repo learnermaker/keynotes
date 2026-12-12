@@ -8,10 +8,10 @@ import { OrbitControls } from '@react-three/drei';
 import { useEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import * as THREE from 'three';
 
-const INK = '#1b1d20';
-const GREY = '#8b8f93';
-const ACCENT = '#c8401a';
-const PAPER = '#f3f0e8';
+const INK = '#15191e';
+const GREY = '#8a9097';
+const ACCENT = '#00629b';
+const PAPER = '#fbfbfa';
 
 type Verdict = 'ok' | 'no' | 'unsure';
 interface Branch {
@@ -59,7 +59,7 @@ function CupMesh({ ghost, color }: { ghost?: boolean; color: string }) {
       {/* Inside wall a shade darker than the outside, so the opening reads as depth. */}
       <mesh>
         <latheGeometry args={[CUP_PROFILE, 40]} />
-        <meshBasicMaterial color="#dcd5c6" side={THREE.BackSide} />
+        <meshBasicMaterial color="#e3e6ea" side={THREE.BackSide} />
       </mesh>
       <mesh scale={[1.06, 1.03, 1.06]} position={[0, -0.01, 0]}>
         <latheGeometry args={[CUP_PROFILE, 40]} />
@@ -70,7 +70,7 @@ function CupMesh({ ghost, color }: { ghost?: boolean; color: string }) {
           {/* Liquid surface and a drawn rim, so the open top reads as a cup from above. */}
           <mesh position={[0, 0.46, 0]} rotation={[-Math.PI / 2, 0, 0]}>
             <circleGeometry args={[0.297, 40]} />
-            <meshBasicMaterial color="#e6d6bf" side={THREE.DoubleSide} />
+            <meshBasicMaterial color="#d3dde6" side={THREE.DoubleSide} />
           </mesh>
           <mesh position={[0, 0.64, 0]} rotation={[Math.PI / 2, 0, 0]}>
             <torusGeometry args={[0.315, 0.02, 8, 48]} />
@@ -201,13 +201,13 @@ function Table() {
   }, []);
   return (
     <lineSegments geometry={grid}>
-      <lineBasicMaterial color="#d9d4c9" />
+      <lineBasicMaterial color="#dfe2e6" />
     </lineSegments>
   );
 }
 
 function Mark({ v }: { v: Verdict }) {
-  if (v === 'unsure') return <span style={{ fontFamily: 'var(--f-serif)', fontWeight: 600, fontSize: 30 }}>?</span>;
+  if (v === 'unsure') return <span style={{ fontFamily: 'var(--f-head)', fontWeight: 600, fontSize: 30 }}>?</span>;
   return (
     <svg width={24} height={24} viewBox="-14 -14 28 28" aria-hidden>
       {v === 'ok' ? (
@@ -255,7 +255,7 @@ export default function Futures3D({ step, height }: { step: number; height: numb
             alignItems: 'center',
             gap: 12,
             padding: '2px 10px',
-            background: 'rgba(243,240,232,0.9)',
+            background: 'rgba(251,251,250,0.9)',
             color: INK,
             fontFamily: 'var(--f-sans)',
             visibility: step >= 1 ? 'visible' : 'hidden',
@@ -263,10 +263,10 @@ export default function Futures3D({ step, height }: { step: number; height: numb
             transition: 'opacity 240ms',
           }}
         >
-          <span style={{ fontFamily: 'var(--f-serif)', fontWeight: 600, fontSize: 34 }}>{b.act}</span>
+          <span style={{ fontFamily: 'var(--f-head)', fontWeight: 600, fontSize: 34 }}>{b.act}</span>
           {step >= 2 && (
             <>
-              <span style={{ fontSize: 24, color: '#4d5258' }}>{b.out}</span>
+              <span style={{ fontSize: 24, color: '#4a5058' }}>{b.out}</span>
               <Mark v={b.v} />
             </>
           )}

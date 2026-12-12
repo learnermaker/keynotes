@@ -34,7 +34,7 @@ function Cosmos3Frames() {
               position: 'absolute',
               bottom: 4,
               right: 6,
-              background: 'rgba(243, 240, 232, 0.85)',
+              background: 'rgba(251, 251, 250, 0.85)',
               padding: '2px 6px',
               fontSize: 14,
               color: INK2,

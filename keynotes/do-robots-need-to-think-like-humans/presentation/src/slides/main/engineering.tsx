@@ -58,7 +58,7 @@ function StiffnessDemo({ mode }: { mode: Stiff }) {
       {mode === 'adjustable' && (
         <g>
           <path d="M-190 -50 V50 M-198 -40 L-190 -54 L-182 -40 M-198 40 L-190 54 L-182 40" stroke={INK} strokeWidth={2} fill="none" />
-          <text x={-170} y={8} className="serif" fontStyle="italic" fontSize={26} fill={INK}>
+          <text x={-170} y={8} className="head" fontStyle="italic" fontSize={26} fill={INK}>
             k
           </text>
         </g>

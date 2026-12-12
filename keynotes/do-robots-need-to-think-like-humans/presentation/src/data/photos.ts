@@ -68,7 +68,7 @@ export const PHOTOS = {
   titleEmptyCup: {
     src: titleEmptyCup,
     alt: 'Line drawing: a hand lifts an empty orange mug higher than expected; a dashed outline below shows where the hand expected a full, heavy mug to be.',
-    credit: 'Illustration generated with Gemini for this talk, December 2026',
+    credit: 'Illustration generated with Gemini for this talk, December 2026, recoloured',
   },
   optimus: {
     src: optimus,

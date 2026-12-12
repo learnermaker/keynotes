@@ -42,7 +42,7 @@ export function S06WorldModel() {
             {i > 0 && <path d={`M${nodeX(i - 1) + W + 6} ${y + H / 2} H${nodeX(i) - 8}`} stroke={INK} strokeWidth={2} markerEnd={arrow} />}
             {/* solid boxes touch the real world; dashed boxes are internal predictions */}
             <rect x={nodeX(i)} y={y} width={W} height={H} fill={n.world ? 'var(--fill)' : 'none'} stroke={INK} strokeWidth={n.world ? 2.5 : 2} strokeDasharray={n.world ? undefined : DASH} />
-            <text x={nodeX(i) + W / 2} y={y + 60} textAnchor="middle" className="serif" fontSize={40} fontWeight={600} fill={INK}>
+            <text x={nodeX(i) + W / 2} y={y + 60} textAnchor="middle" className="head" fontSize={40} fontWeight={600} fill={INK}>
               {n.k}
             </text>
             <text x={nodeX(i) + W / 2} y={y + 98} textAnchor="middle" fontSize={24} fill={INK2}>
@@ -52,7 +52,7 @@ export function S06WorldModel() {
         ))}
         <Show at={6}>
           <path d={loopPath} fill="none" stroke={INK} strokeWidth={2} markerEnd={arrow} />
-          <text x={850} y={y + H + 150} textAnchor="middle" className="serif" fontSize={36} fontWeight={600} fill={INK}>
+          <text x={850} y={y + H + 150} textAnchor="middle" className="head" fontSize={36} fontWeight={600} fill={INK}>
             Then observe again.
           </text>
           <text x={850} y={y + H + 192} textAnchor="middle" fontSize={27} fill={INK2}>
@@ -121,7 +121,7 @@ function S07Drawing() {
       <svg viewBox="0 0 1700 600" style={{ width: '100%', height: 580 }} role="img" aria-label="An observed cup branches into four candidate actions, push, lift, tilt and release, each with a predicted outcome drawn dashed. Wider spreads show more uncertainty.">
         <Cup x={170} y={300} scale={0.95} fill={0.55} />
         <line x1={60} y1={384} x2={290} y2={384} stroke={INK} strokeWidth={2} />
-        <text x={170} y={440} textAnchor="middle" className="serif" fontSize={32} fontWeight={600} fill={INK}>
+        <text x={170} y={440} textAnchor="middle" className="head" fontSize={32} fontWeight={600} fill={INK}>
           What if I…
         </text>
         {BRANCHES.map((b, i) => {
@@ -144,7 +144,7 @@ function S07Drawing() {
             >
               <Show at={1}>
                 <path d={`M320 300 C420 300 420 ${y + 45} 520 ${y + 45}`} fill="none" stroke={INK} strokeWidth={1.75} />
-                <text x={540} y={y + 58} className="serif" fontSize={40} fontWeight={600} fill={INK}>
+                <text x={540} y={y + 58} className="head" fontSize={40} fontWeight={600} fill={INK}>
                   {b.act}
                 </text>
               </Show>
@@ -159,7 +159,7 @@ function S07Drawing() {
                 {b.v === 'ok' && <Tick x={1600} y={y + 46} s={1.2} />}
                 {b.v === 'no' && <Cross x={1600} y={y + 46} s={1.1} />}
                 {b.v === 'unsure' && (
-                  <text x={1600} y={y + 60} textAnchor="middle" className="serif" fontSize={44} fontWeight={600} fill={INK}>
+                  <text x={1600} y={y + 60} textAnchor="middle" className="head" fontSize={44} fontWeight={600} fill={INK}>
                     ?
                   </text>
                 )}
@@ -197,22 +197,22 @@ export function S08Terms() {
         <svg viewBox="0 0 820 600" style={{ width: '100%', height: 600 }} role="img" aria-label="Two overlapping circles, VLA and world model; world-action models sit in the overlap.">
           <g style={circ(step >= 1)}>
             <circle cx={290} cy={300} r={240} fill="none" stroke={INK} strokeWidth={2.5} />
-            <text x={170} y={312} textAnchor="middle" className="serif" fontSize={52} fontWeight={600} fill={INK}>
+            <text x={170} y={312} textAnchor="middle" className="head" fontSize={52} fontWeight={600} fill={INK}>
               VLA
             </text>
           </g>
           <g style={circ(step >= 2)}>
             <circle cx={530} cy={300} r={240} fill="none" stroke={INK} strokeWidth={2.5} strokeDasharray={DASH} />
-            <text x={655} y={290} textAnchor="middle" className="serif" fontSize={44} fontWeight={600} fill={INK}>
+            <text x={655} y={290} textAnchor="middle" className="head" fontSize={44} fontWeight={600} fill={INK}>
               World
             </text>
-            <text x={655} y={336} textAnchor="middle" className="serif" fontSize={44} fontWeight={600} fill={INK}>
+            <text x={655} y={336} textAnchor="middle" className="head" fontSize={44} fontWeight={600} fill={INK}>
               model
             </text>
           </g>
           <Show at={3}>
             <path d="M410 108 A240 240 0 0 1 410 492 A240 240 0 0 1 410 108 Z" fill="var(--fill)" />
-            <text x={410} y={314} textAnchor="middle" className="serif" fontSize={48} fontWeight={600} fill={INK}>
+            <text x={410} y={314} textAnchor="middle" className="head" fontSize={48} fontWeight={600} fill={INK}>
               WAM
             </text>
           </Show>

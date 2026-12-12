@@ -174,7 +174,7 @@ export function S04World() {
             </text>
           </Show>
           <Show at={2}>
-            <text x={735} y={232} className="serif" fontSize={46} fontWeight={600} fill={INK}>
+            <text x={735} y={232} className="head" fontSize={46} fontWeight={600} fill={INK}>
               m = ?
             </text>
             <text x={735} y={264} fontSize={22} fill={INK2}>
@@ -183,7 +183,7 @@ export function S04World() {
           </Show>
           <Show at={3}>
             <Gripper x={step >= 4 ? 630 : 560} y={432} gap={150} scale={0.82} />
-            <text x={250} y={404} className="serif" fontSize={30} fill={INK}>
+            <text x={250} y={404} className="head" fontSize={30} fill={INK}>
               μ = ?
             </text>
           </Show>
