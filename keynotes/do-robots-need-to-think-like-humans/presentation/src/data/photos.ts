@@ -6,6 +6,7 @@
  */
 import atlas from '../assets/photos/atlas.jpg';
 import optimus from '../assets/photos/optimus.jpg';
+import titleEmptyCup from '../assets/photos/title-empty-cup.jpg';
 import spot from '../assets/photos/spot.jpg';
 import fanucWelding from '../assets/photos/fanuc-welding.jpg';
 import fanucPharmacy from '../assets/photos/fanuc-pharmacy.jpg';
@@ -63,6 +64,11 @@ export const PHOTOS = {
     src: cosmos3Frame3,
     alt: 'Cosmos 3 generated video frame 3: robot arm placing the apple on a plate.',
     credit: 'NVIDIA Cosmos 3 project page, NVIDIA Open Model License',
+  },
+  titleEmptyCup: {
+    src: titleEmptyCup,
+    alt: 'Line drawing: a hand lifts an empty orange mug higher than expected; a dashed outline below shows where the hand expected a full, heavy mug to be.',
+    credit: 'Illustration generated with Gemini for this talk, December 2026',
   },
   optimus: {
     src: optimus,

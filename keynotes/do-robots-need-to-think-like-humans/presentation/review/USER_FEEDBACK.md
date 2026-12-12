@@ -99,3 +99,8 @@ The speaker asked whether, since the talk is about *thinking* like humans, slide
   - Final line: "Robots don't need to think like us. They need what our thinking does: predict, act, and recover when the world disagrees."
 - **Speaker notes** rewritten for slides 1, 2, 12, 16 and 17.
 - **Timing:** slide 17 gains one build. The durations are unchanged; rehearse it, and borrow time from slide 4 or 8 if needed.
+
+## 2026-12-12: Title illustration
+
+- The speaker supplied the generated image in PNG and WebP. *Kept:* the PNG, which is lossless and serves as the master, at `assets/collected/images/illustrations/empty-cup-gemini.png`. The WebP was deleted.
+- On slide 1, the image fills the whole slide, replacing the drawn stand-in. The 94% crop keeps 16:9 and removes the generator's corner mark; the credit discloses AI generation.

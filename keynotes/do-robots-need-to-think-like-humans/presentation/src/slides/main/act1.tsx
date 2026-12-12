@@ -3,36 +3,17 @@ import { Cup, Gripper } from '../../components/Cup';
 import { Cross, DASH, INK, INK2, INK3, Leader, Tick, useArrow, useHatch } from '../../components/Draw';
 import { KeyLine, Reveal, Show, SlideFrame, useStep } from '../../components/SlideKit';
 import { Checkpoint, STAGES } from '../../components/Thread';
+import { PHOTOS } from '../../data/photos';
 
 /* ------------------------------------------------------------------ */
 /* 01: Do robots need to think like humans?                            */
 /* ------------------------------------------------------------------ */
-/** The empty-cup surprise: you expected a full cup (dashed, low), it was empty, your hand shot up (solid).
- *  ponytail: drawn stand-in; swap for the speaker's generated illustration (review/TITLE_IMAGE_PROMPT.md) when it exists. */
-function EmptyCupArt() {
-  const [arrow, arrowDef] = useArrow(INK2);
-  return (
-    <svg viewBox="0 0 1920 1080" style={{ position: 'absolute', left: -128, top: -92, width: 1920, height: 1080, pointerEvents: 'none' }} aria-hidden>
-      <defs>{arrowDef}</defs>
-      <line x1={1100} y1={900} x2={1840} y2={900} stroke={INK} strokeWidth={2} />
-      <Cup x={1460} y={818} scale={1.15} fill={0.8} ghost />
-      <Cup x={1460} y={520} scale={1.15} fill={0} tilt={-6} />
-      <path d="M1640 760 C 1700 690, 1700 600, 1650 540" fill="none" stroke={INK2} strokeWidth={2} strokeDasharray={DASH} markerEnd={arrow} />
-      <text x={1250} y={890} fontSize={26} fill="var(--fg-2)" textAnchor="end">
-        expected: full, heavy
-      </text>
-      <text x={1250} y={560} fontSize={26} fill="var(--fg)" textAnchor="end">
-        actual: empty
-      </text>
-    </svg>
-  );
-}
-
 export function S01Title() {
   const step = useStep();
   return (
-    <SlideFrame bare>
-      <EmptyCupArt />
+    <SlideFrame bare credits={[PHOTOS.titleEmptyCup]}>
+      {/* The empty-cup surprise: expected full (dashed, low), actually empty (solid, higher). Left 45% is blank for the title. */}
+      <img src={PHOTOS.titleEmptyCup.src} alt={PHOTOS.titleEmptyCup.alt} style={{ position: 'absolute', left: -128, top: -92, width: 1920, height: 1080 }} />
       <div style={{ position: 'absolute', left: 0, top: 70, width: 900 }}>
         <div style={{ position: 'absolute', top: 120, opacity: step >= 1 ? 0 : 1, transition: 'opacity 300ms' }} aria-hidden={step >= 1}>
           <p className="statement" style={{ fontSize: 80 }}>

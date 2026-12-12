@@ -19,6 +19,8 @@ mkdirSync(OUT, { recursive: true });
 
 /** name → [source file, max width, optional crop {left, top, width, height} as fractions] */
 const PHOTOS = {
+  // Speaker's generated title illustration; the 94% crop keeps 16:9 and drops the generator's corner mark.
+  'title-empty-cup.jpg': ['illustrations/empty-cup-gemini.png', 1920, { left: 0, top: 0, width: 0.94, height: 0.94 }],
   'atlas.jpg': ['robotics/atlas-humanoid-darpa-2013.jpg', 900],
   // Robot only, stand included: trims most of the brick wall.
   'optimus.jpg': ['robotics/optimus-humanoid-stockholm.jpg', 900, { left: 0.2, top: 0.0, width: 0.6, height: 0.94 }],
