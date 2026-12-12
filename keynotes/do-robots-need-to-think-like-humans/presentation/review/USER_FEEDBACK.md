@@ -118,3 +118,9 @@ The speaker asked whether, since the talk is about *thinking* like humans, slide
 - *Speaker:* the cream and terracotta theme looked very "Claude"-like.
 - *Chosen:* white paper (#fbfbfa), graphite ink, IEEE blue (#00629B) as the single accent; IBM Plex Sans headlines (Source Serif 4 removed).
 - The title illustration is recoloured at build time by `npm run photos`; the Gemini master PNG is unchanged. The 3D slide and the clip viewer use the new palette too. The presenter screen stays dark.
+
+## 2026-12-12: Divider and photo-realistic opener
+
+- **Divider:** an "Addendum" slide (A0) now separates the keynote from the student slides A1–A5, which keep their labels.
+- **Slide 1:** build 0 shows the speaker's photo-realistic Gemini image (office, hand lifting an empty mug) full-bleed, with the question over the calm top band. Build 1 crossfades to the blue line drawing and the title, moving from the real moment to the pattern. The credit discloses that the photo-realistic image is AI-generated.
+- **Prompts:** V2 prompts (blue mug, visible overshoot, empty interior, clear top band) are added to `review/TITLE_IMAGE_PROMPT.md`. They are optional; the current images work.

@@ -1,5 +1,5 @@
 /**
- * The deck: 17 timed main slides + 5 untimed student appendix slides.
+ * The deck: 17 timed main slides, then an addendum divider (A0) and 5 untimed student slides (A1–A5).
  * Speaker notes are condensed from narrative/SLIDE_STORYBOARD.md (slides 1–12, 17)
  * and narrative/ENGINEERING_AND_STUDENT_ADDENDUM.md (slides 13–16, A1–A5).
  * Those documents remain the source of truth.
@@ -12,7 +12,7 @@ import { S09Frontier } from '../slides/main/frontier';
 import { S10Reality, S11Evidence, S12Systems } from '../slides/main/act3';
 import { S13Body, S14Contact, S15Sensors, S16TimeScales } from '../slides/main/engineering';
 import { S17Close } from '../slides/main/closing';
-import { A1Team, A2Mechanical, A3Electronics, A4AI, A5Research } from '../slides/appendix/appendix';
+import { A0Divider, A1Team, A2Mechanical, A3Electronics, A4AI, A5Research } from '../slides/appendix/appendix';
 
 type MainDef = Omit<SlideDef, 'durationSec' | 'label' | 'id'>;
 
@@ -328,6 +328,15 @@ const MAIN: MainDef[] = [
 
 const APPENDIX: Omit<SlideDef, 'label' | 'id'>[] = [
   {
+    title: 'Addendum',
+    section: 'appendix',
+    steps: 0,
+    Component: A0Divider,
+    notes: {
+      script: ['Divider: the 20-minute keynote ends on slide 17. Show this only if there is time or questions lead here; it signals that what follows is extra material for students.'],
+    },
+  },
+  {
     title: 'Physical AI is an engineering team sport',
     section: 'appendix',
     steps: 0,
@@ -375,7 +384,8 @@ if (MAIN.length !== MAIN_DURATIONS_SEC.length) throw new Error('Main slide count
 
 export const SLIDES: SlideDef[] = [
   ...MAIN.map((s, i) => ({ ...s, id: String(i + 1), label: String(i + 1).padStart(2, '0'), durationSec: MAIN_DURATIONS_SEC[i] })),
-  ...APPENDIX.map((s, i) => ({ ...s, id: `a${i + 1}`, label: `A${i + 1}` })),
+  // A0 is the addendum divider, so the student slides keep their A1–A5 labels.
+  ...APPENDIX.map((s, i) => ({ ...s, id: `a${i}`, label: `A${i}` })),
 ];
 
 export const MAIN_COUNT = MAIN.length;

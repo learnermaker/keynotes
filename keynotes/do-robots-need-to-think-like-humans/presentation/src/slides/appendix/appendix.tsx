@@ -5,6 +5,27 @@ import { SlideFrame } from '../../components/SlideKit';
 const rowStyle = { borderTop: '1.5px solid var(--rule)', padding: '16px 0' } as const;
 
 /* ------------------------------------------------------------------ */
+/* A0: Divider between the keynote and the student addendum             */
+/* ------------------------------------------------------------------ */
+export function A0Divider() {
+  return (
+    <SlideFrame bare>
+      <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', height: '100%', borderLeft: '6px solid var(--accent)', paddingLeft: 64 }}>
+        <p className="label" style={{ fontSize: 28, margin: 0 }}>
+          End of the keynote
+        </p>
+        <p className="statement" style={{ fontSize: 128, margin: '16px 0 0', lineHeight: 1 }}>
+          Addendum
+        </p>
+        <p style={{ fontSize: 40, lineHeight: 1.35, color: 'var(--fg-2)', margin: '40px 0 0', maxWidth: 1300 }}>
+          For students: projects you can build, and how to make them research.
+        </p>
+      </div>
+    </SlideFrame>
+  );
+}
+
+/* ------------------------------------------------------------------ */
 /* A1: Physical AI is an engineering team sport                         */
 /* ------------------------------------------------------------------ */
 const DISCIPLINES = [

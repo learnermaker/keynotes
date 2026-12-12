@@ -11,15 +11,18 @@ import { PHOTOS } from '../../data/photos';
 export function S01Title() {
   const step = useStep();
   return (
-    <SlideFrame bare credits={[PHOTOS.titleEmptyCup]}>
+    <SlideFrame bare credits={[PHOTOS.titleEmptyCupPhoto, PHOTOS.titleEmptyCup]}>
       {/* The empty-cup surprise: expected full (dashed, low), actually empty (solid, higher). Left 45% is blank for the title. */}
       <img src={PHOTOS.titleEmptyCup.src} alt={PHOTOS.titleEmptyCup.alt} style={{ position: 'absolute', left: -128, top: -92, width: 1920, height: 1080 }} />
+      {/* Build 0: the real-world moment, full bleed; the question sits over the calm ceiling band. Build 1 crossfades to the drawing. */}
+      <div style={{ position: 'absolute', left: -128, top: -92, width: 1920, height: 1080, opacity: step >= 1 ? 0 : 1, transition: 'opacity 500ms' }} aria-hidden={step >= 1}>
+        <img src={PHOTOS.titleEmptyCupPhoto.src} alt={PHOTOS.titleEmptyCupPhoto.alt} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, var(--bg) 0%, var(--bg) 14%, rgba(251,251,250,0) 36%)' }} />
+        <p className="statement" style={{ position: 'absolute', left: 128, top: 70, width: 1500, fontSize: 72, margin: 0 }}>
+          Ever lifted a cup you thought was full, and your arm shot up?
+        </p>
+      </div>
       <div style={{ position: 'absolute', left: 0, top: 70, width: 900 }}>
-        <div style={{ position: 'absolute', top: 120, opacity: step >= 1 ? 0 : 1, transition: 'opacity 300ms' }} aria-hidden={step >= 1}>
-          <p className="statement" style={{ fontSize: 80 }}>
-            Ever lifted a cup you thought was full, and your arm shot up?
-          </p>
-        </div>
         <Reveal at={1}>
           <h1 className="statement" style={{ fontSize: 96, lineHeight: 1.02 }}>
             Do robots need to think like humans to work in our world?

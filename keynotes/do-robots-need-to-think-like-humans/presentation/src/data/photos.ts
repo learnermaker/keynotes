@@ -7,6 +7,7 @@
 import atlas from '../assets/photos/atlas.jpg';
 import optimus from '../assets/photos/optimus.jpg';
 import titleEmptyCup from '../assets/photos/title-empty-cup.jpg';
+import titleEmptyCupPhoto from '../assets/photos/title-empty-cup-photo.jpg';
 import spot from '../assets/photos/spot.jpg';
 import fanucWelding from '../assets/photos/fanuc-welding.jpg';
 import fanucPharmacy from '../assets/photos/fanuc-pharmacy.jpg';
@@ -69,6 +70,11 @@ export const PHOTOS = {
     src: titleEmptyCup,
     alt: 'Line drawing: a hand lifts an empty orange mug higher than expected; a dashed outline below shows where the hand expected a full, heavy mug to be.',
     credit: 'Illustration generated with Gemini for this talk, December 2026, recoloured',
+  },
+  titleEmptyCupPhoto: {
+    src: titleEmptyCupPhoto,
+    alt: 'Photo-realistic image: a hand lifts an empty mug above its coaster at an office desk.',
+    credit: 'Photo-realistic image generated with Gemini for this talk, December 2026',
   },
   optimus: {
     src: optimus,
