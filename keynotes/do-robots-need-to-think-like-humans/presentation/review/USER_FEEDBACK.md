@@ -124,3 +124,12 @@ The speaker asked whether, since the talk is about *thinking* like humans, slide
 - **Divider:** an "Addendum" slide (A0) now separates the keynote from the student slides A1–A5, which keep their labels.
 - **Slide 1:** build 0 shows the speaker's photo-realistic Gemini image (office, hand lifting an empty mug) full-bleed, with the question over the calm top band. Build 1 crossfades to the blue line drawing and the title, moving from the real moment to the pattern. The credit discloses that the photo-realistic image is AI-generated.
 - **Prompts:** V2 prompts (blue mug, visible overshoot, empty interior, clear top band) are added to `review/TITLE_IMAGE_PROMPT.md`. They are optional; the current images work.
+
+## 2026-12-12: How certain the answer should be
+
+- *Speaker:* the talk said "robots don't" and "No" with too much confidence. Can we be that sure?
+- *Chosen:* open on *how* robots think, firm on *what* they must do. No bare "maybe".
+  - Slide 17: "Whether or not robots think like us, they will need what our thinking does: predict, act, and recover when the world disagrees."
+  - Act 1 card: "Not necessarily like humans. But a robot does need the pattern…"
+  - Act 3 card: "Not only in a model that thinks. Perceiving, acting and checking also live in the body, the sensors and the control loops."
+  - Slide 17 notes: say aloud that we don't know yet, and that some researchers think human-like world models are the missing piece.

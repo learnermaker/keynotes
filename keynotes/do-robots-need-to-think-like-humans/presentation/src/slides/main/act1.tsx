@@ -279,7 +279,7 @@ export function S05Thinking() {
       </div>
       <Checkpoint
         act="Act 1"
-        answer={<>Not like humans. But a robot needs the pattern humans use: <span className="mark">predict the consequence before acting.</span></>}
+        answer={<>Not necessarily like humans. But a robot does need the pattern humans use: <span className="mark">predict the consequence before acting.</span></>}
         focus={STAGES}
         note="Your empty-cup moment, as a pattern. The rest of the talk asks how a robot can do it."
       />

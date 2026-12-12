@@ -314,7 +314,7 @@ const MAIN: MainDef[] = [
     Component: S17Close,
     notes: {
       script: [
-        '“So, do robots need to think like humans? Not like us. But they need what our thinking does.”',
+        '“So, do robots need to think like humans? Honestly, we don’t know yet. Some researchers think human-like world models are the missing piece. What we do know: whatever they think like, they will need what our thinking does.”',
         '“If you are building the next generation of robots, do not ask only whether it can see, move or follow an instruction. Ask four questions.” Click each: perceive, predict, act, recover. They are the four stages from the act cards.',
         'Click (callback). “Remember the empty cup. Your prediction was wrong, and you recovered before you noticed. That is the intelligence robots need.”',
         'Click for the final line. Pause. Thank the audience, then start the Q&A timer.',

@@ -414,7 +414,7 @@ export function S16TimeScales() {
       <CupNote>the empty-cup jerk is this fast loop: it corrects before the planner knows.</CupNote>
       <Checkpoint
         act="Act 3"
-        answer={<>No. Perceiving, acting and checking live in <span className="mark">the body, the sensors and the control loops,</span> not only in a model that thinks.</>}
+        answer={<>Not only in a model that thinks. Perceiving, acting and checking also live in <span className="mark">the body, the sensors and the control loops.</span></>}
         focus={['Perceive', 'Act', 'Check']}
         note="Physical intelligence is the whole pattern, engineered as one system."
       />

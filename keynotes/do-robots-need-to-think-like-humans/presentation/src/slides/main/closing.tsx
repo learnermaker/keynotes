@@ -69,7 +69,7 @@ export function S17Close() {
             <Cup scale={0.9} fill={0.55} />
           </svg>
           <p className="keyline" style={{ fontSize: 72, maxWidth: 1600 }}>
-            Robots don’t need to think like us. They need what our thinking does: <span className="mark">predict, act, and recover when the world disagrees.</span>
+            Whether or not robots think like us, they will need what our thinking does: <span className="mark">predict, act, and recover when the world disagrees.</span>
           </p>
           {SPEAKER.name && (
             <p style={{ fontSize: 30, margin: '56px 0 0' }}>
