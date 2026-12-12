@@ -1,7 +1,6 @@
 /* Act 3: reality check (slides 10–12). */
 import { Cup, Gripper } from '../../components/Cup';
 import { INK, INK3, InlineArrow } from '../../components/Draw';
-import { FixedArm, Humanoid, MobileManipulator, Specialised } from '../../components/Figures';
 import { ClipLink } from '../../components/MediaSlot';
 import { KeyLine, Reveal, SlideFrame } from '../../components/SlideKit';
 import { PHOTOS } from '../../data/photos';
@@ -149,9 +148,17 @@ const LAYERS = [
   { k: 'Recovery', d: 'Notice when reality diverges, then adapt or stop safely.' },
 ];
 
+/** Moved here from slide 2: real bodies for real jobs. */
+const BODIES = [
+  { p: PHOTOS.optimus, cap: 'Humanoid', use: 'spaces built for people', blend: true },
+  { p: PHOTOS.spot, cap: 'Legged', use: 'rough ground' },
+  { p: PHOTOS.fanucWelding, cap: 'Fixed arms', use: 'the same weld, many times' },
+  { p: PHOTOS.fanucPharmacy, cap: 'Enclosed cell', use: 'one specialised task' },
+];
+
 export function S12Systems() {
   return (
-    <SlideFrame>
+    <SlideFrame credits={BODIES.map((b) => b.p)}>
       <div style={{ display: 'grid', gridTemplateColumns: '380px 1fr', gap: 80, alignItems: 'center' }}>
         <svg viewBox="-190 -220 380 400" style={{ width: '100%', height: 400 }} role="img" aria-label="A gripper holding a cup: the thing every layer has to get right.">
           <Cup x={0} y={20} scale={0.9} fill={0.5} />
@@ -174,14 +181,18 @@ export function S12Systems() {
         </div>
       </div>
       <Reveal at={5} style={{ marginTop: 34 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 48, borderTop: '1.5px solid var(--rule)', paddingTop: 24 }}>
-          <svg viewBox="0 0 900 130" style={{ width: 640, height: 92 }} aria-hidden>
-            <Humanoid x={110} y={125} scale={0.27} />
-            <MobileManipulator x={330} y={125} scale={0.42} />
-            <FixedArm x={560} y={125} scale={0.38} />
-            <Specialised x={780} y={125} scale={0.42} />
-          </svg>
-          <p className="statement" style={{ fontSize: 42 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 40, borderTop: '1.5px solid var(--rule)', paddingTop: 20 }}>
+          {BODIES.map(({ p, cap, use, blend }) => (
+            <figure key={cap} style={{ margin: 0, width: blend ? 90 : 190 }}>
+              <img src={p.src} alt={p.alt} style={{ display: 'block', width: '100%', height: 130, objectFit: blend ? 'contain' : 'cover', mixBlendMode: blend ? 'multiply' : undefined }} />
+              <figcaption style={{ fontSize: 24, lineHeight: 1.2, marginTop: 6 }}>
+                <b style={{ fontWeight: 600 }}>{cap}</b>
+                <br />
+                <span className="fg-2">{use}</span>
+              </figcaption>
+            </figure>
+          ))}
+          <p className="statement" style={{ fontSize: 42, marginLeft: 16 }}>
             The best body depends on the job.
           </p>
         </div>

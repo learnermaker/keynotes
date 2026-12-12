@@ -34,7 +34,7 @@ export interface MediaClip {
 export const MEDIA: MediaClip[] = [
   {
     id: 'VID-03',
-    slideId: '2',
+    slideId: '12',
     title: 'Atlas Goes Hands On',
     publisher: 'Boston Dynamics',
     url: 'https://bostondynamics.com/videos/',

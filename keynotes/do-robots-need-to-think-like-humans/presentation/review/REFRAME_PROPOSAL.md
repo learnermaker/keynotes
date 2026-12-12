@@ -1,6 +1,6 @@
 # Proposal: reframe the talk around thinking, not looks
 
-Status: **proposal only, not applied.** Written 12 Dec 2026 from the speaker's answers (see `USER_FEEDBACK.md`).
+Status: **applied on 12 Dec 2026 with the recommended ending** (the slide 1 image is a drawn stand-in until the generated illustration arrives). Written 12 Dec 2026 from the speaker's answers (see `USER_FEEDBACK.md`).
 
 ## The idea that connects everything
 

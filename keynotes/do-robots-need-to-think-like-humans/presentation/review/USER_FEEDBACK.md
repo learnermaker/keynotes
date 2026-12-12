@@ -86,3 +86,16 @@ The speaker asked whether, since the talk is about *thinking* like humans, slide
 - **Title image:** the speaker will generate it with Gemini or ChatGPT. *Done:* prompt in `TITLE_IMAGE_PROMPT.md`.
 - **Slide 2 header:** "Looks OK… anyway rethink"; superseded by the new slide 2 role above.
 - **Ending:** "please think carefully… and ensure everything connects". *Done:* connected storyline and recommended ending in `REFRAME_PROPOSAL.md`, awaiting the speaker's choice.
+
+**Applied (12 Dec), with the recommended ending chosen**
+- **Slide 1:** the opening build asks "Ever lifted a cup you thought was full, and your arm shot up?". It uses a drawn stand-in showing a dashed expected cup, low and full, and the real, empty cup higher up, until the generated illustration arrives.
+- **Slide 2:** "The hard part is what we do without noticing" (Moravec's paradox). It ends with the existing bridge, "Take one cup".
+- **Slide 12:** the last build now uses the body-types photo strip, with Optimus, moved from slide 2. The optional Atlas clip moved with it (press V).
+- **Slide 16:** the cup note now says the empty-cup jerk is the fast loop.
+- **Act 1 card:** "Your empty-cup moment, as a pattern."
+- **Slide 17:** retitled "What robots need from human thinking".
+  - Four questions, one per stage, with the loop drawing labelled with all four.
+  - A callback build: "Remember the empty cup…".
+  - Final line: "Robots don't need to think like us. They need what our thinking does: predict, act, and recover when the world disagrees."
+- **Speaker notes** rewritten for slides 1, 2, 12, 16 and 17.
+- **Timing:** slide 17 gains one build. The durations are unchanged; rehearse it, and borrow time from slide 4 or 8 if needed.

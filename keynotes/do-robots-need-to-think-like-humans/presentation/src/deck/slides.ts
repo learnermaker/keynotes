@@ -6,7 +6,7 @@
  */
 import type { SlideDef } from './types';
 import { MAIN_DURATIONS_SEC } from './timing';
-import { S01Title, S02Body, S03Cup, S04World, S05Thinking } from '../slides/main/act1';
+import { S01Title, S02Easy, S03Cup, S04World, S05Thinking } from '../slides/main/act1';
 import { S06WorldModel, S07Futures, S08Terms, S09Frontier } from '../slides/main/act2';
 import { S10Reality, S11Evidence, S12Systems } from '../slides/main/act3';
 import { S13Body, S14Contact, S15Sensors, S16TimeScales } from '../slides/main/engineering';
@@ -24,32 +24,33 @@ const MAIN: MainDef[] = [
     Component: S01Title,
     notes: {
       script: [
-        'Open with no introduction or biography.',
-        '“Imagine a robot that looks exactly like a human. Two arms, two legs, cameras for eyes, sophisticated AI. Now put an unfamiliar object in front of it. Ask it to pick it up, understand how it behaves, and adapt when something unexpected happens.”',
-        '“Does looking human make it intelligent? And does a robot need to think like us to work in our world?”',
-        'Pause — then click to reveal the title.',
+        'Open with no introduction or biography. Read the question on screen, then pause.',
+        '“Ever lifted a cup you thought was full, and your arm shot up? Your brain had already predicted the weight. The prediction was wrong, and you corrected it before you even noticed.”',
+        '“That is most of what human thinking does in the physical world: predict, act, check, correct. Constantly, silently.”',
+        'Click to reveal the title. “So: does a robot need to think like us to work in our world?”',
       ],
-      audience: 'Let the question sit for two seconds. No show of hands yet.',
-      transition: '“To answer that, we need to separate the body of a robot from the intelligence of a robot.”',
-      evidence: ['Conceptual original illustration — not documentary evidence.'],
-      avoid: ['Do not imply humanoid robots are unintelligent or that human form has no practical value.'],
+      audience: 'Ask for a show of hands: “Who has had this happen?” Most hands go up; that is the point.',
+      transition: '“Here is the strange part. The things we never notice doing are the hardest things to build.”',
+      evidence: ['Everyday experience of anticipatory grip and lift forces; the illustration is conceptual.'],
+      avoid: ['Do not claim the brain runs an explicit physics simulation. Say “predicts”, not “simulates”.'],
     },
   },
   {
-    title: 'A human-shaped body is a design choice',
+    title: 'The hard part is what we do without noticing',
     section: 'provocation',
     steps: 3,
-    Component: S02Body,
+    Component: S02Easy,
     notes: {
       script: [
-        '“We are fascinated by humanoids because our world is built around human dimensions: doors, stairs, tools, shelves, workstations. A human-like body may be useful in those spaces.”',
-        '“But a body is an engineering choice. A robot arm may be better at welding. A wheeled manipulator may be better at moving through a factory. A specialised machine may be safer, cheaper and more reliable.”',
-        'Make it explicit: embodiment, cognition and task competence are separate variables.',
+        '“AI systems now pass written exams and write working code. Chess fell decades ago. These feel hard to us.”',
+        'Click. “But lifting a cup you have never seen, pouring without spilling, clearing a cluttered table: a child does these, and robots still struggle.”',
+        'Click. “Roboticists have a name for this: Moravec’s paradox. The skills we never notice are the hardest to build, because they run on prediction we never feel.”',
+        'Click. “So what must any robot get right? Let’s take one cup.”',
       ],
-      audience: '“If the task is welding the same seam ten thousand times, would you choose a humanoid?”',
-      transition: '“The more interesting question is not what shape the robot has. It is what the robot must know before it acts.”',
-      evidence: ['Original diagram (embodiment-spectrum). Optional 8–10 s Atlas clip (VID-03) — cut first if over the video budget.'],
-      avoid: ['Not a humanoid-versus-non-humanoid debate. The point is fit-for-purpose design.'],
+      audience: 'Optional: “Which of these would you trust a robot with in your kitchen today?”',
+      transition: '“Take one cup.” Straight into slide 3.',
+      evidence: ['Moravec, Mind Children (1988): the observation, stated as an observation, not a law.'],
+      avoid: ['Do not claim robots cannot do any of these; say they remain hard to do reliably in unstructured settings.', 'Do not name exam scores or models; keep it general.'],
     },
   },
   {
@@ -222,7 +223,8 @@ const MAIN: MainDef[] = [
       script: [
         '“Physical intelligence is not one model. It is a systems problem.” One sentence per layer:',
         'State and perception — the robot never sees the whole state. Prediction and uncertainty — predictions can be wrong; uncertainty must be handled. Contact and embodiment — force, friction, compliance, tactile sensing and morphology. Safety, feedback and recovery — notice divergence, adapt or stop, and recover.',
-        '“The best body depends on the job. A humanoid may navigate human-designed spaces; a specialised arm may be the better solution for a fixed, repetitive operation.”',
+        'Last build (photo strip): “The best body depends on the job. Our world is built for people, so a humanoid may suit doors, stairs and shelves. A fixed arm may be better at the same weld ten thousand times; a specialised cell may be safer and cheaper.” Embodiment, cognition and task competence are separate variables.',
+        'Optional 8–10 s Atlas clip (VID-03, press V); cut first if over the video budget.',
         'Optional, brief, verbal only: Figure 02 at BMW Spartanburg (2025) — a bounded sheet-metal loading task, company-reported metrics. BMW’s 2026 AEON Leipzig pilot is a separate programme. Value is evaluated task by task.',
       ],
       transition: '“So what has to be engineered in the body and its electronics for prediction to become useful action?”',
@@ -297,6 +299,7 @@ const MAIN: MainDef[] = [
         '“A world model may help choose what to do next. But a motor controller cannot wait for a cloud round trip or a slow generative model before responding to a sudden load, collision or slip. Real robots need layered computation.”',
         'High-level compute: understanding, prediction, planning. Real-time control: current/torque, position/velocity, force feedback. Independent safety: e-stop, limits, watchdogs, interlocks and safe states that do not depend on a generative model.',
         'Optional: press “Simulate model stall” — the planner stops, the real-time loop and the safety layer carry on.',
+        'Cup note: “Remember the empty cup? Your arm shot up and you corrected it in a fraction of a second. That correction is this fast loop. Your planning brain caught up later.”',
       ],
       transition: '“Physical intelligence emerges only when prediction, mechanics, sensing and control work as one system.”',
       evidence: ['Ko 2026 (R17) — latency, multi-rate fusion; Ahmed et al. 2026 (R14) — model-based/hybrid control more consistent on real hardware in the reviewed corpus.'],
@@ -304,16 +307,17 @@ const MAIN: MainDef[] = [
     },
   },
   {
-    title: 'The next breakthrough may not look like a humanoid',
+    title: 'What robots need from human thinking',
     section: 'opportunity',
-    steps: 5,
+    steps: 6,
     Component: S17Close,
     notes: {
       script: [
-        '“Perhaps the future of robotics is not about creating machines that look like us. It is about creating machines that can build useful models of the world, anticipate before acting, learn from physical experience, and adapt when reality does not match their expectations.”',
-        '“If you are building the next generation of robots, do not ask only: can it see? Can it move? Can it follow an instruction? Ask:” — click each question.',
-        '“The next breakthrough may not come from someone building another humanoid robot. It may come from someone solving one of the fundamental problems that makes intelligent interaction with the physical world possible.”',
-        'Reveal the final line. Pause. Thank the audience — start the Q&A timer.',
+        '“So, do robots need to think like humans? Not like us. But they need what our thinking does.”',
+        '“If you are building the next generation of robots, do not ask only whether it can see, move or follow an instruction. Ask four questions.” Click each: perceive, predict, act, recover. They are the four stages from the act cards.',
+        'Click (callback). “Remember the empty cup. Your prediction was wrong, and you recovered before you noticed. That is the intelligence robots need.”',
+        'Click for the final line. Pause. Thank the audience, then start the Q&A timer.',
+        'Timing: this version has one more build than before; rehearse to keep the slide within its time (borrow from slide 4 or 8 if needed).',
       ],
       transition: 'Q&A handoff: “I would be particularly interested in your questions about where predictive models can genuinely improve robot performance — and where conventional robotics remains the better answer.”',
       avoid: ['No last-minute list of products, companies or papers. End on the engineering challenge.', 'Keep this slide intact — never cut it for time.'],

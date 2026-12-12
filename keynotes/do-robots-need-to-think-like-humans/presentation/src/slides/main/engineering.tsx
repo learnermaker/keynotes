@@ -411,7 +411,7 @@ export function S16TimeScales() {
   );
   return (
     <SlideFrame note="Conceptual layering. Exact partitioning and rates depend on the actuator, the dynamics and the safety case">
-      <CupNote>the model plans the lift; safety stops it if it slips.</CupNote>
+      <CupNote>the empty-cup jerk is this fast loop: it corrects before the planner knows.</CupNote>
       <Checkpoint
         act="Act 3"
         answer={<>No. Perceiving, acting and checking live in <span className="mark">the body, the sensors and the control loops,</span> not only in a model that thinks.</>}

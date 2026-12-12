@@ -2,29 +2,41 @@
 import { Cup, Gripper } from '../../components/Cup';
 import { Cross, DASH, INK, INK2, INK3, Leader, Tick, useArrow, useHatch } from '../../components/Draw';
 import { KeyLine, Reveal, Show, SlideFrame, useStep } from '../../components/SlideKit';
-import { PHOTOS } from '../../data/photos';
-import { ClipLink } from '../../components/MediaSlot';
-import { mediaFor } from '../../data/media';
 import { Checkpoint, STAGES } from '../../components/Thread';
 
 /* ------------------------------------------------------------------ */
 /* 01: Do robots need to think like humans?                            */
 /* ------------------------------------------------------------------ */
+/** The empty-cup surprise: you expected a full cup (dashed, low), it was empty, your hand shot up (solid).
+ *  ponytail: drawn stand-in; swap for the speaker's generated illustration (review/TITLE_IMAGE_PROMPT.md) when it exists. */
+function EmptyCupArt() {
+  const [arrow, arrowDef] = useArrow(INK2);
+  return (
+    <svg viewBox="0 0 1920 1080" style={{ position: 'absolute', left: -128, top: -92, width: 1920, height: 1080, pointerEvents: 'none' }} aria-hidden>
+      <defs>{arrowDef}</defs>
+      <line x1={1100} y1={900} x2={1840} y2={900} stroke={INK} strokeWidth={2} />
+      <Cup x={1460} y={818} scale={1.15} fill={0.8} ghost />
+      <Cup x={1460} y={520} scale={1.15} fill={0} tilt={-6} />
+      <path d="M1640 760 C 1700 690, 1700 600, 1650 540" fill="none" stroke={INK2} strokeWidth={2} strokeDasharray={DASH} markerEnd={arrow} />
+      <text x={1250} y={890} fontSize={26} fill="var(--fg-2)" textAnchor="end">
+        expected: full, heavy
+      </text>
+      <text x={1250} y={560} fontSize={26} fill="var(--fg)" textAnchor="end">
+        actual: empty
+      </text>
+    </svg>
+  );
+}
+
 export function S01Title() {
   const step = useStep();
   return (
-    <SlideFrame bare credits={[PHOTOS.optimus]}>
-      {/* A real humanoid, and the ordinary object it has to deal with. */}
-      <img src={PHOTOS.optimus.src} alt={PHOTOS.optimus.alt} style={{ position: 'absolute', right: 300, top: -40, height: 900, mixBlendMode: 'multiply' }} />
-      <svg viewBox="0 0 1920 1080" style={{ position: 'absolute', left: -128, top: -92, width: 1920, height: 1080, pointerEvents: 'none' }} aria-hidden>
-        <line x1={1080} y1={928} x2={1860} y2={928} stroke={INK} strokeWidth={2} />
-        <Cup x={1720} y={858} scale={0.42} fill={0.5} />
-      </svg>
-
+    <SlideFrame bare>
+      <EmptyCupArt />
       <div style={{ position: 'absolute', left: 0, top: 70, width: 900 }}>
         <div style={{ position: 'absolute', top: 120, opacity: step >= 1 ? 0 : 1, transition: 'opacity 300ms' }} aria-hidden={step >= 1}>
-          <p className="statement" style={{ fontSize: 88 }}>
-            Does looking human make a robot intelligent?
+          <p className="statement" style={{ fontSize: 80 }}>
+            Ever lifted a cup you thought was full, and your arm shot up?
           </p>
         </div>
         <Reveal at={1}>
@@ -46,53 +58,42 @@ export function S01Title() {
 }
 
 /* ------------------------------------------------------------------ */
-/* 02: A human-shaped body is a design choice                          */
+/* 02: The hard part is what we do without noticing                    */
 /* ------------------------------------------------------------------ */
-export function S02Body() {
-  const strip = [
-    { p: PHOTOS.optimus, cap: 'Humanoid', use: 'spaces built for people', w: 250, blend: true },
-    { p: PHOTOS.spot, cap: 'Legged', use: 'rough or changing ground', w: 400 },
-    { p: PHOTOS.fanucWelding, cap: 'Fixed arms', use: 'the same weld, thousands of times', w: 470 },
-    { p: PHOTOS.fanucPharmacy, cap: 'Enclosed cell', use: 'one specialised task', w: 470 },
-  ];
+export function S02Easy() {
+  const col = (head: string, items: string[], muted?: boolean) => (
+    <div style={{ borderTop: '1.5px solid var(--rule)', paddingTop: 20 }}>
+      <p className="label" style={{ margin: 0 }}>
+        {head}
+      </p>
+      {items.map((t) => (
+        <p key={t} className="statement" style={{ fontSize: 42, fontWeight: 400, margin: '14px 0 0', color: muted ? 'var(--fg-3)' : 'var(--fg)' }}>
+          {t}
+        </p>
+      ))}
+    </div>
+  );
   return (
-    <SlideFrame credits={[PHOTOS.spot, PHOTOS.fanucWelding, PHOTOS.fanucPharmacy, PHOTOS.optimus]}>
-      <div style={{ display: 'flex', gap: 28, alignItems: 'flex-end' }}>
-        {strip.map(({ p, cap, use, w, blend }) => (
-          <figure key={cap} style={{ margin: 0, width: w }}>
-            <img src={p.src} alt={p.alt} style={{ display: 'block', width: '100%', height: 340, objectFit: blend ? 'contain' : 'cover', mixBlendMode: blend ? 'multiply' : undefined }} />
-            <figcaption style={{ marginTop: 12, fontSize: 25, lineHeight: 1.3 }}>
-              <b style={{ fontWeight: 600 }}>{cap}</b>
-              <span className="fg-2">, {use}</span>
-            </figcaption>
-          </figure>
-        ))}
+    <SlideFrame note="After Hans Moravec, Mind Children (1988): what is easy for people is often hard for machines, and the reverse">
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 96 }}>
+        {col('Hard for us, increasingly easy for AI', ['Pass a written exam', 'Write working code', 'Beat a chess champion'], true)}
+        <Reveal at={1}>{col('Easy for us, still hard for robots', ['Lift a cup you have never seen', 'Pour without spilling', 'Clear a cluttered table'])}</Reveal>
       </div>
-
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 520px', gap: 80, marginTop: 56 }}>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
-          <Reveal at={1}>
-            <p className="statement" style={{ fontSize: 52 }}>
-              Form is not intelligence.
-            </p>
-          </Reveal>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 560px', gap: 96, marginTop: 64, alignItems: 'end' }}>
+        <div>
           <Reveal at={2}>
-            <p className="statement" style={{ fontSize: 40, fontWeight: 400 }}>
-              A human-like body is not human-like understanding.
+            <p className="statement" style={{ fontSize: 52 }}>
+              The skills we never notice are the hardest to build.
             </p>
-          </Reveal>
-          <Reveal at={3}>
-            <p className="statement" style={{ fontSize: 40, fontWeight: 400 }}>
-              Capability depends on the task and the environment.
+            <p className="text" style={{ marginTop: 12 }}>
+              They run on prediction you never feel: you expect the weight before you lift.
             </p>
           </Reveal>
         </div>
-        <Reveal at={3} style={{ borderLeft: '1.5px solid var(--rule)', paddingLeft: 36, alignSelf: 'end' }}>
-          <p className="label">Embodiment, cognition and task competence are three separate variables.</p>
-          <p className="statement" style={{ fontSize: 32, marginTop: 16 }}>
+        <Reveal at={3} style={{ borderLeft: '1.5px solid var(--rule)', paddingLeft: 36 }}>
+          <p className="statement" style={{ fontSize: 40 }}>
             So what must any robot get right? Take one cup.
           </p>
-          <div style={{ marginTop: 18 }}>{mediaFor('2')[0] && <ClipLink clip={mediaFor('2')[0]} />}</div>
         </Reveal>
       </div>
     </SlideFrame>
@@ -296,7 +297,7 @@ export function S05Thinking() {
         act="Act 1"
         answer={<>Not like humans. But a robot needs the pattern humans use: <span className="mark">predict the consequence before acting.</span></>}
         focus={STAGES}
-        note="You do this all day without noticing. The rest of the talk asks how a robot can."
+        note="Your empty-cup moment, as a pattern. The rest of the talk asks how a robot can do it."
       />
     </SlideFrame>
   );
