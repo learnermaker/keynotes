@@ -1,15 +1,35 @@
 # Keynotes
 
-A workspace for researching, preparing, delivering, and preserving keynote presentations.
+Interactive keynote presentations built with React, Vite, and Three.js.
+
+[![Deploy to GitHub Pages](https://github.com/learnermaker/keynotes/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/learnermaker/keynotes/actions/workflows/deploy-pages.yml)
+
+## Live demos
+
+| Keynote | GitHub Pages | Vercel |
+|---|---|---|
+| Do Robots Need to Think Like Humans? | [learnermaker.github.io/keynotes](https://learnermaker.github.io/keynotes/) | [keynotes-pi.vercel.app](https://keynotes-pi.vercel.app) |
 
 ## Keynote projects
 
-| Folder | Topic | Status |
-|---|---|---|
-| [do-robots-need-to-think-like-humans](keynotes/do-robots-need-to-think-like-humans/) | Do Robots Need to Think Like Humans to Work in Our World? | Interactive React keynote built (17 slides, 20:00 + 5-slide student appendix) |
+| Folder | Topic | Duration | Status |
+|---|---|---|---|
+| [do-robots-need-to-think-like-humans](keynotes/do-robots-need-to-think-like-humans/) | Do Robots Need to Think Like Humans to Work in Our World? | 20:00 + appendix | ✅ Ready for IEEE RAS Kerala (Dec 2026) |
+
+## Features
+
+- **Presenter view** with speaker notes, timing, and slide overview
+- **Keyboard navigation** compatible with standard presentation clickers
+- **Deep linking** to slides via URL hash
+- **Offline mode** via single-file build (`npm run build:single`)
+- **Print/PDF export** via `?view=print`
+- **3D visualizations** with Three.js (lazy loaded)
+- **Mobile support** with touch/swipe navigation
 
 ## Project conventions
 
-Each keynote project keeps research, narrative, media assets, and presentation materials together. Prefer concise, descriptive filenames and Markdown for source notes. Keep a clear distinction between verified facts, interpretation, proposals, and unverified claims.
+Each keynote project keeps research, narrative, media assets, and presentation materials together. See each project's README for details.
 
-See each project's README for its scope and structure.
+## Author
+
+**Jim Seelan** — [@jimseelan](https://github.com/learnermaker)
