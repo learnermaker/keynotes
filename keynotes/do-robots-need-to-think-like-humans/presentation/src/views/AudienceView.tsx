@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { Stage } from '../components/Stage';
 import { ViewerContext, ViewerWindow } from '../components/Viewer';
 import { SLIDES, indexOfId } from '../deck/slides';
@@ -16,6 +16,7 @@ export function AudienceView({ store }: { store: DeckStore }) {
   const [hint, setHint] = useState(true);
   const now = useNow(hud ? 250 : 5000);
   const slide = SLIDES[s.index];
+  const touchStartX = useRef<number | null>(null);
 
   const toggle = (o: Overlay) => setOverlay((cur) => (cur === o ? 'none' : o));
   useDeckKeys(store, {
@@ -29,6 +30,59 @@ export function AudienceView({ store }: { store: DeckStore }) {
       return true;
     },
   });
+
+  // Touch/swipe navigation for mobile
+  useEffect(() => {
+    const handleTouchStart = (e: TouchEvent) => {
+      touchStartX.current = e.touches[0].clientX;
+    };
+
+    const handleTouchEnd = (e: TouchEvent) => {
+      if (touchStartX.current === null) return;
+      if (s.viewer || overlay !== 'none') return;
+      
+      // Check if touch target is interactive
+      const target = e.target as HTMLElement;
+      if (target.closest('button, a, input, textarea, select, [role="button"], canvas, video, .slide-btn, .viewer, .overlay')) {
+        touchStartX.current = null;
+        return;
+      }
+
+      const endX = e.changedTouches[0].clientX;
+      const diff = endX - touchStartX.current;
+      const threshold = 50; // minimum swipe distance
+      
+      if (Math.abs(diff) > threshold) {
+        // Swipe detected
+        if (diff < 0) {
+          // Swipe left → next
+          store.dispatch({ type: 'next' });
+        } else {
+          // Swipe right → previous
+          store.dispatch({ type: 'prev' });
+        }
+      } else {
+        // Tap detected - use position
+        const tapX = endX;
+        const screenMid = window.innerWidth / 2;
+        if (tapX > screenMid) {
+          store.dispatch({ type: 'next' });
+        } else {
+          store.dispatch({ type: 'prev' });
+        }
+      }
+      
+      touchStartX.current = null;
+    };
+
+    document.addEventListener('touchstart', handleTouchStart, { passive: true });
+    document.addEventListener('touchend', handleTouchEnd);
+    
+    return () => {
+      document.removeEventListener('touchstart', handleTouchStart);
+      document.removeEventListener('touchend', handleTouchEnd);
+    };
+  }, [store, s.viewer, overlay]);
 
   // Keep the URL hash in step with the slide (shareable deep links: #/7, #/a2).
   useEffect(() => {
@@ -82,7 +136,7 @@ export function AudienceView({ store }: { store: DeckStore }) {
       {hud && <RehearsalHud t={timingView(s, store, now)} />}
       {hint && overlay === 'none' && (
         <div className="hint" role="note">
-          → next · S presenter view · T timing · ? keys
+          swipe ← → or tap sides to navigate
         </div>
       )}
 
