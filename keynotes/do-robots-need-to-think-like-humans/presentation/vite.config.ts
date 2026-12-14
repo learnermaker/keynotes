@@ -12,15 +12,7 @@ export default defineConfig(({ mode }) => ({
   build: {
     outDir: mode === 'single' ? 'dist-single' : 'dist',
     assetsInlineLimit: mode === 'single' ? 100_000_000 : 4096,
-    // Three.js chunk is large but already lazy-loaded; suppress warning
+    // Three.js chunk is large (~940KB) but already lazy-loaded; suppress warning
     chunkSizeWarningLimit: 1000,
-    rollupOptions: {
-      output: {
-        // Keep Three.js in its own chunk for better caching
-        manualChunks: {
-          three: ['three', '@react-three/fiber', '@react-three/drei'],
-        },
-      },
-    },
   },
 }));

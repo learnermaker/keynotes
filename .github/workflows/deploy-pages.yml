@@ -24,7 +24,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
           cache-dependency-path: keynotes/do-robots-need-to-think-like-humans/presentation/package-lock.json
 
