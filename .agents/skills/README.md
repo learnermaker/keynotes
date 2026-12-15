@@ -1,67 +1,55 @@
-# Keynote skills
+# Skills
 
-This folder holds reusable, agent-neutral instructions for making evidence-led, interactive keynotes. They work with Claude, ChatGPT, Gemini, Kiro or any other agent that can read Markdown. They were built from the first keynote in this repo, which was made with ChatGPT (upstream) and then Claude and Kiro (the deck).
+This folder holds reusable skills in the open **Agent Skills** format (`SKILL.md` with `name` and `description` frontmatter). Claude Code, ChatGPT and Codex, and Gemini CLI (now Antigravity CLI) all read this format. The folder is `.agents/skills/` because that is where Codex and Gemini look for skills in a repository.
 
-## The pipeline
-
-```
-WORKING_AGREEMENT.md  ← how the speaker works; every skill defers to it
-        │
-        ▼
-1. evidence-led-keynote-architect   assignment → topic → thesis → research →
-   (content package, "frozen")      narrative → storyboard → asset register →
-                                    technical extensions → timing + Q&A → freeze
-        │  handoff: build-brief.md + asset-brief.md
-        ▼
-2. keynote-builder                  React deck (copy the reference app) →
-   (deck, reviewed and shipped)     AI-look review → media → fit review →
-                                    flow grill → reframe → images → theme →
-                                    claims pass → deploy + venue checklist
-```
-
-| File | What it's for |
+| Skill | What it does |
 |---|---|
-| [WORKING_AGREEMENT.md](WORKING_AGREEMENT.md) | The speaker's standing preferences: grill-me rounds, feedback log, integrity, visuals, one branch, verification. **Read it first, in every agent.** |
-| [evidence-led-keynote-architect/SKILL.md](evidence-led-keynote-architect/SKILL.md) | Stage 1: from the speaking invitation to a frozen content package. |
-| [keynote-builder/SKILL.md](keynote-builder/SKILL.md) | Stage 2: build, review, refine and ship the interactive deck. |
-| [keynote-builder/references/build-brief.md](keynote-builder/references/build-brief.md) | A fill-in prompt that hands the content package to a coding agent. |
-| [keynote-builder/references/asset-brief.md](keynote-builder/references/asset-brief.md) | A fill-in prompt for a separate media-collection agent. |
-| [keynote-builder/references/design-and-review.md](keynote-builder/references/design-and-review.md) | The AI-look audit, the fit review, flow devices, and grill and log formats. |
-| [keynote-builder/references/image-prompts.md](keynote-builder/references/image-prompts.md) | Prompts for generated title or opener images, and how to process them. |
+| [developing-keynotes](developing-keynotes/SKILL.md) | Takes an evidence-led technical keynote from the invitation to a deployed interactive deck. It has two stages (content package, then deck), the speaker's working agreement, handoff templates for other agents, review checklists and image prompts. It was learned from the first keynote in this repo. |
 
-The worked example is [keynotes/do-robots-need-to-think-like-humans](../keynotes/do-robots-need-to-think-like-humans/). Its `presentation/review/USER_FEEDBACK.md` shows every decision the speaker made, and why.
+Inside the skill:
 
-## Using the skills in each agent
-
-**Claude Code (CLI, desktop or web).** Skills are discovered in `.claude/skills/` or `~/.claude/skills/`. Link this folder once (PowerShell, from the repo root):
-
-```powershell
-New-Item -ItemType Junction -Path "$HOME\.claude\skills\keynote-builder" -Target "$PWD\skills\keynote-builder"
+```
+developing-keynotes/
+├── SKILL.md                      entry point: working agreement, stage router, checklists
+├── references/
+│   ├── stage-1-content-package.md   invitation → frozen content package (from the ChatGPT draft)
+│   ├── stage-2-deck.md              build → review → refine → ship (from the Claude work)
+│   ├── build-brief.md               handoff prompt for a coding agent
+│   ├── asset-brief.md               prompt for a media-collection agent
+│   ├── design-and-review.md         AI-look audit, fit review, flow devices, log format
+│   └── image-prompts.md             generated title and opener images, and processing
+└── evals/EVALS.md                scenarios to rerun after edits (not loaded at runtime)
 ```
 
+The worked example is [keynotes/do-robots-need-to-think-like-humans](../../keynotes/do-robots-need-to-think-like-humans/). Its `presentation/review/USER_FEEDBACK.md` records every decision.
+
+## Setting it up in each agent
+
+Agents check these locations as of December 2026. Recheck their docs if a skill stops loading.
+
+| Agent | How it finds the skill | What to do |
+|---|---|---|
+| **Codex (CLI or IDE) and the ChatGPT desktop app** | `.agents/skills/` in the repo (and in parent folders up to the repo root), or `~/.agents/skills/` | Nothing, when working in this repo. Mention it with `$` or `/skills` in Codex, or `@` in ChatGPT; it also triggers on its own. |
+| **Gemini CLI / Antigravity CLI** | Workspace `.agents/skills/` (alias of `.gemini/skills/`) or `~/.agents/skills/` | Nothing in this repo. Check with `/skills list`. To use it in other repos, run `gemini skills link .agents/skills/developing-keynotes`. |
+| **Claude Code** | `.claude/skills/` (project) or `~/.claude/skills/` (personal); symlinks are followed | Run the one-off link below to make it available in every project. |
+| **claude.ai or Claude desktop (chat)** | Uploaded skills | Zip the `developing-keynotes` folder and upload it under Settings → Capabilities → Skills. Its frontmatter uses only upload-safe fields. |
+| **ChatGPT on the web** | Skills come through plugins | Otherwise, add `SKILL.md` and `references/*` as Project files and set the instructions to: "Follow SKILL.md." |
+| **Kiro, Cursor and others** | Steering or rules files | Point the rules file (for example `.kiro/steering/keynotes.md` or `AGENTS.md`) at `.agents/skills/developing-keynotes/SKILL.md`. |
+
+To make the skill available to Claude Code in every project, run this once in PowerShell from the repo root:
+
 ```powershell
-New-Item -ItemType Junction -Path "$HOME\.claude\skills\evidence-led-keynote-architect" -Target "$PWD\skills\evidence-led-keynote-architect"
+New-Item -ItemType Junction -Path "$HOME\.claude\skills\developing-keynotes" -Target "$PWD\.agents\skills\developing-keynotes"
 ```
 
-Or start with: "Read skills/WORKING_AGREEMENT.md and follow skills/<skill>/SKILL.md."
+## Maintaining it
 
-**ChatGPT.** In a Project (or a custom GPT), upload `WORKING_AGREEMENT.md` and the skill you need as project files. Set the project instructions to:
-
-> Follow WORKING_AGREEMENT.md in every reply, then the uploaded SKILL.md for the current stage.
-
-For stage 2, also upload the `references/` files.
-
-**Gemini.** Create a Gem and paste `WORKING_AGREEMENT.md` and the stage's `SKILL.md` into its instructions, or attach them as files in the chat. In Gemini Code Assist or the Gemini CLI, add this to `GEMINI.md` at the repo root:
-
-> Read skills/WORKING_AGREEMENT.md, then the relevant skills/*/SKILL.md.
-
-**Kiro, Cursor, Copilot and other coding agents.** Point their steering or rules file (for example `.kiro/steering/`, `.cursor/rules`, `AGENTS.md`) at `skills/WORKING_AGREEMENT.md` and `skills/keynote-builder/SKILL.md`. For a scoped job, give them a filled-in prompt from `references/` instead.
-
-**Any plain chat.** Paste `WORKING_AGREEMENT.md`, then the skill. The YAML header at the top of each skill is harmless for agents that don't use it.
-
-## Keeping it robust
-
-- **One home per rule.** The speaker's preferences live only in `WORKING_AGREEMENT.md`; the skills link to it instead of repeating it. Change a preference there, once.
-- **Tools named with a fallback.** A skill may name an agent's tool (for example Claude's `AskUserQuestion`), but always next to a plain-text alternative.
-- **Learn per keynote.** After each talk, move lessons that will repeat from that talk's `USER_FEEDBACK.md` into the right skill (gotchas, devices that worked). Add new standing preferences to the working agreement.
-- **Templates, not copies.** The briefs use `‹placeholders›`. Fill them in per talk; don't edit the templates for one talk.
+- **Keep the skill self-contained.** Everything it needs lives inside `developing-keynotes/`. An upload or install copies only that folder, so never link to files outside it.
+- **One home per rule.** The speaker's preferences live only in the working agreement in `SKILL.md`; the references point to it.
+- **Spec limits.**
+  - `name` must match the folder name: lowercase letters and hyphens, at most 64 characters.
+  - `description` is at most 1,024 characters, in the third person, and says both what the skill does and when to use it.
+  - Use only the standard fields: `name`, `description`, `license`, `compatibility`, `metadata`, `allowed-tools`. Some uploaders reject any others.
+  - Keep `SKILL.md` under 500 lines, link every reference directly from it, and give reference files over 100 lines a table of contents.
+- **Validate after edits.** Run `skills-ref validate .agents/skills/developing-keynotes` (from github.com/agentskills/agentskills), then rerun `evals/EVALS.md`.
+- **Learn from each talk.** After a talk, move lessons that will come up again from its `USER_FEEDBACK.md` into the skill: new preferences go in the working agreement, and gotchas go in the stage references. Record the review in [REVIEW.md](REVIEW.md).

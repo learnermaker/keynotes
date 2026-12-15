@@ -1,42 +1,39 @@
----
-name: keynote-builder
-description: Build, review and refine an interactive React keynote in the learnermaker/keynotes repo, from research and narrative docs to a rehearsed, deployed, clicker-driven deck. Use when starting a new keynote, collecting its media, building or restyling its slides, reviewing it (AI-generated look, fit to the talk, flow), "grilling" the speaker on decisions, writing image or agent prompts for it, or preparing it for the venue.
----
+# Stage 2: the deck (build, review, refine, ship)
 
-# Keynote builder
+This stage starts from a frozen content package (see [stage-1-content-package.md](stage-1-content-package.md)) and ends with a reviewed, clicker-driven, deployed deck. The working agreement in [../SKILL.md](../SKILL.md) applies throughout. The reference keynote is `keynotes/do-robots-need-to-think-like-humans/` (IEEE RAS Kerala, 20 minutes, December 2026). **Reuse it; don't rebuild:** copy its `presentation/` app and replace the content.
 
-This skill captures how the first keynote in this repo was made: *Do Robots Need to Think Like Humans to Work in Our World?* (IEEE RAS Kerala, 20 minutes, December 2026). It covers the steps, the speaker's rules, how the speaker steers the work, and the technical blueprint. Every lesson here was learned once, the hard way.
+## Contents
 
-The reference keynote is `keynotes/do-robots-need-to-think-like-humans/`. **Reuse it; don't rebuild.** Copy its `presentation/` app and replace the content.
+1. Deck-specific working rules
+2. Repo layout
+3. Phases 1–11 (kick-off → ship)
+4. Technical blueprint
+5. Gotchas
+6. Done means
 
-References in this folder:
+## 1. Deck-specific working rules
 
-- [references/build-brief.md](references/build-brief.md): the opening brief for the build agent, as a template.
-- [references/asset-brief.md](references/asset-brief.md): the brief for a parallel media-collection agent.
-- [references/design-and-review.md](references/design-and-review.md): the anti-AI-look checklist, the fit and flow review, and the feedback-log format.
-- [references/image-prompts.md](references/image-prompts.md): prompts for generated title and opener images, and how to process them.
-
----
-
-## 1. How the speaker works (read first)
-
-**Read [`../WORKING_AGREEMENT.md`](../WORKING_AGREEMENT.md) before anything else.** It holds the speaker's standing rules for every agent:
-- grill-me question rounds;
-- the feedback log;
-- integrity, including *open on how, firm on what*;
-- visuals: no AI look, credited real media, disclosed generated images;
-- one branch, `main`, and committing only your own changes;
-- verifying before reporting.
-
-What follows adds only what is specific to building the deck.
-
-- **Upstream comes first.** Research, narrative, storyboard and asset register come from [`evidence-led-keynote-architect`](../evidence-led-keynote-architect/SKILL.md). If they are missing or not frozen, do that skill first.
 - **Prompts for other tools.** When the speaker wants another tool to do a piece (Kiro for a slide revamp, Gemini or ChatGPT for an image), write a complete prompt into `presentation/review/`, then do your own part. Examples: `KIRO_PROMPT_SLIDE9.md`, `TITLE_IMAGE_PROMPT.md`.
 - **Concurrent agents.** If another agent's half-done code breaks `tsc`, stage only your own hunks and verify your snapshot in a separate checkout. In Claude Code, add the commit trailer the harness asks for.
 - **Verification in the deck:**
   1. Run `tsc -b`, `vitest`, `npm run build` and `npm run build:single`.
   2. Open the changed slides at 1920×1080 in the audience view (step every build) and in `?view=print` (no overflow; titles stay on one line).
   3. Reset the viewport afterwards.
+
+  Overflow check: run this in the page console of `?view=print` at 1920×1080. Fix every slide it lists, then run it again until it prints nothing:
+  ```js
+  [...document.querySelectorAll('.print-slide .slide')].forEach((sl, i) => {
+    const r = sl.getBoundingClientRect(), k = r.width / 1920;
+    const over = [...sl.querySelectorAll('.slide-body *')].filter((e) => {
+      const b = e.getBoundingClientRect();
+      return b.width && ((b.bottom - r.top) / k > 1000 || (b.right - r.left) / k > 1800);
+    });
+    const t = sl.querySelector('.slide-title');
+    const lines = t ? Math.round(t.getBoundingClientRect().height / k / 69) : 0;
+    if (over.length || lines > 1) console.log(i, sl.getAttribute('aria-label'), { overflow: over.length, titleLines: lines });
+  });
+  ```
+  On slides that fill the frame on purpose (for example a full-bleed image), an overflow hit can be expected.
 - **Tools differ by agent.** Claude uses `AskUserQuestion` for grill rounds and its built-in browser for checks. Other agents use the text format in the working agreement and whatever browser or Playwright access they have. Where neither exists, ask the speaker to check.
 
 ---
@@ -64,8 +61,8 @@ The research and narrative docs are the source of truth. Don't silently replace 
 
 ### Phase 1: kick-off (two sessions in parallel)
 
-1. **Build agent.** Fill in [build-brief.md](references/build-brief.md) and run it in the main session. Read every research, narrative, reference and asset doc and every diagram before writing code.
-2. **Asset agent.** Run [asset-brief.md](references/asset-brief.md) in a second session. Its write scope is `assets/collected/` only. It must not use yt-dlp or bypass downloads. It records status labels per asset. The build agent can ask it for specific downloads.
+1. **Build agent.** Fill in [build-brief.md](build-brief.md) and run it in the main session. Read every research, narrative, reference and asset doc and every diagram before writing code.
+2. **Asset agent.** Run [asset-brief.md](asset-brief.md) in a second session. Its write scope is `assets/collected/` only. It must not use yt-dlp or bypass downloads. It records status labels per asset. The build agent can ask it for specific downloads.
 
 ### Phase 2: build the app
 
@@ -91,7 +88,7 @@ Commit, push, then go straight to phase 3.
 
 ### Phase 3: review for the AI-generated look
 
-Rigorously audit the deck against [design-and-review.md](references/design-and-review.md). Write the findings as a ranked table with evidence counts in `review/AI_AESTHETIC_REVIEW.md`. Then apply the fixes, **most critical first**. The speaker's default answer is "proceed with your recommendations".
+Rigorously audit the deck against [design-and-review.md](design-and-review.md). Write the findings as a ranked table with evidence counts in `review/AI_AESTHETIC_REVIEW.md`. Then apply the fixes, **most critical first**. The speaker's default answer is "proceed with your recommendations".
 
 ### Phase 4: media and polish
 
@@ -132,7 +129,7 @@ Make sure "everything connects". Present the options; apply only the chosen one.
 
 ### Phase 8: title and opener images
 
-The speaker generates images with Gemini or ChatGPT from prompts you write ([image-prompts.md](references/image-prompts.md)). When the files arrive:
+The speaker generates images with Gemini or ChatGPT from prompts you write ([image-prompts.md](image-prompts.md)). When the files arrive:
 
 1. Keep the lossless master (PNG) in `assets/collected/images/illustrations/` and delete the duplicate.
 2. Crop off the generator's corner mark. A 94% crop from the top-left keeps 16:9.
@@ -213,6 +210,14 @@ To start a new keynote:
 - **Removing a font** means changing the `@fontsource` imports in `main.tsx`, the CSS variables, and any `className` used inside SVG text.
 
 ## 6. Done means
+
+For the whole keynote, these exist and are current:
+
+- the deck, deployed, plus `dist-single/index.html` on the venue laptop and a USB stick;
+- `production/QA_PREPARATION.md`: likely and hard questions, each with a short answer, the evidence and the caveat;
+- `production/DELIVERY_CHECKLIST.md`: rehearsal times, clip in and out points, the venue network, laptop and projector tests, and the fallback clip order.
+
+For each change:
 
 The phase's grill answers are applied and logged, and all of these hold:
 

@@ -1,27 +1,13 @@
----
-name: evidence-led-keynote-architect
-description: >
-  End-to-end workflow for developing distinctive, research-backed, visually
-  compelling technical keynotes. Guides topic discovery, critical evaluation,
-  research, narrative architecture, slide storyboarding, visual asset research,
-  technical extensions, timing, Q&A preparation, and delegation to coding and
-  asset-acquisition agents. Use when preparing a keynote, conference talk,
-  technical presentation, or similar high-impact speaking engagement.
----
+# Stage 1: content package (evidence-led keynote architect)
 
-# Evidence-Led Keynote Architect
+This stage runs from the speaking invitation to a frozen content package. It was drafted with ChatGPT, which did this work for the first keynote, and then reconciled with the speaker's later instructions in two places: §2.8 (how questions are asked) and §17 (folder layout). The working agreement in [../SKILL.md](../SKILL.md) takes precedence over this file. Stage 2 continues in [stage-2-deck.md](stage-2-deck.md).
 
-> **Where this skill sits.** This is stage 1 of the pipeline in
-> [`skills/README.md`](../README.md). It produces the frozen content package
-> (phases 0–10). Stage 2, [`keynote-builder`](../keynote-builder/SKILL.md),
-> builds, reviews, refines and ships the deck (phases 11–13 in depth).
-> Before starting, read [`WORKING_AGREEMENT.md`](../WORKING_AGREEMENT.md).
-> Where it differs from this file, the working agreement wins.
->
-> *Origin:* drafted with ChatGPT, which ran the upstream work for the first
-> keynote. It was reconciled with the speaker's later instructions in
-> December 2026, in two places: §2.8 (question style) and §17 (folder
-> structure).
+## Contents
+
+- 1 Purpose · 2 Operating principles
+- Phases: 0 Assignment (§3) · 1 Topic discovery (§4) · 2 Select and freeze (§5) · 3 Intellectual foundation (§6) · 4 Research (§7) · 5 Narrative (§8) · 6 Storyboard (§9) · 7 Visual assets (§10) · 8 Technical extensions and appendix (§11) · 9 Timing and Q&A (§12) · 10 Review and freeze (§13)
+- Handoff and production: 11 Presentation engineering (§14) · 12 Asset acquisition (§15) · 13 Final production review (§16)
+- §17 Project structure
 
 ## 1. Purpose
 
@@ -184,7 +170,7 @@ The speaker later asked for **grill-me rounds**:
 - Give each question 2–4 options, with your recommendation first and marked.
 - Leave room for the speaker's optional comments.
 
-The format is in [`WORKING_AGREEMENT.md`](../WORKING_AGREEMENT.md). Don't pad a
+The format is in the working agreement in [../SKILL.md](../SKILL.md). Don't pad a
 round with questions that don't matter. Ask nothing when nothing needs deciding.
 
 When the user explicitly asks for a complete recommendation or asks you
@@ -633,7 +619,7 @@ Prefer:
 
 Avoid:
 - Generic AI-generated presentation aesthetics. The full checklist is in
-  `keynote-builder/references/design-and-review.md`.
+  [design-and-review.md](design-and-review.md).
 - Excessive cards and containers.
 - Dense paragraphs.
 - Unnecessary icons.
@@ -1002,9 +988,9 @@ A frozen keynote content package:
 Only after the content package is sufficiently mature should the
 presentation be handed to a coding agent.
 
-**Continue with [`keynote-builder`](../keynote-builder/SKILL.md).** Its
-`references/build-brief.md` is the ready-made handoff prompt for a React
-deck, and its reference app can be copied.
+**Continue with [stage-2-deck.md](stage-2-deck.md).** The ready-made
+handoff prompt for a React deck is [build-brief.md](build-brief.md), and the
+reference app can be copied.
 
 The user may choose:
 - React.
@@ -1108,7 +1094,7 @@ A tested, runnable presentation and a concise QA report.
 # 15. Phase 12 — Delegate Asset Acquisition Separately
 
 Asset acquisition should be a separate, narrowly scoped workstream. The
-ready-made prompt is `keynote-builder/references/asset-brief.md`.
+ready-made prompt is [asset-brief.md](asset-brief.md).
 
 The asset agent should not redesign slides or modify presentation code.
 

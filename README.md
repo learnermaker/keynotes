@@ -20,7 +20,7 @@ Interactive keynote presentations built with React, Vite, and Three.js.
 
 ## Making a new keynote
 
-Use the agent-neutral skills in [skills/](skills/README.md). Read the working agreement first, then run the architect skill for research and narrative, and the builder skill for the deck.
+Use the `developing-keynotes` skill in [.agents/skills/](.agents/skills/README.md). It follows the open Agent Skills format, so Codex, ChatGPT desktop and Gemini/Antigravity load it automatically in this repo. Claude Code needs a one-time link (see that README). The skill covers research and narrative first, then the deck.
 
 ## Features
 

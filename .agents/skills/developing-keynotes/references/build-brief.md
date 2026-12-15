@@ -1,5 +1,7 @@
 # Build brief template (main session)
 
+**Contents:** 1 Role · 2 Project context · 3 Inspect first · 4 Narrative · 5 Slides and timing · 6 Appendix · 7 Product requirements · 8 Working rules · 9 Completion.
+
 This is the opening prompt for the build agent, generalised from the brief that started the first keynote. It also includes the requests the speaker added later, so a new keynote gets them from day one. Fill in the `‹…›` fields and paste it as the first message.
 
 ---
@@ -24,7 +26,7 @@ Do not delegate shared architectural decisions, or work that edits the same file
 - the architecture;
 - integration and final QA.
 
-Follow `skills/keynote-builder/SKILL.md` in this repo, including the speaker's working rules in its section 1.
+Follow the `developing-keynotes` skill in this repo (`.agents/skills/developing-keynotes/SKILL.md`), including its working agreement and `references/stage-2-deck.md`.
 
 ## 2. Project context
 

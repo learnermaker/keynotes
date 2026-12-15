@@ -1,5 +1,7 @@
 # Asset agent brief template (parallel session)
 
+**Contents:** 1 Scope · 2 Objective · 3 How to acquire · 4 Quality checks · 5 Folder layout · 6 Manifest · 7 Video review · 8 Final checks · 9 Restrictions · 10 Report.
+
 Run this in a **separate session** while the build agent works. It is generalised from the asset brief used for the first keynote. Replace each `‹slug›`.
 
 ---

@@ -54,7 +54,7 @@ End with a "Before the event" checklist:
 - **Bridge lines.** The end of one slide asks the question the next slide answers.
 - **Callback ending.** The last build returns to the opening moment, then gives the final line.
 
-## D. Grill-round format (see ../../WORKING_AGREEMENT.md §2 for the agent-neutral version)
+## D. Grill-round format (the agent-neutral version is in the working agreement in ../SKILL.md)
 
 - In Claude, use `AskUserQuestion`. Ask 1–4 questions per round, at most two rounds per topic.
 - Give each question a short `header` (12 characters at most) and 2–4 options. Put your recommendation first, labelled "(Recommended)". Each option's description gives its trade-off in one line.
