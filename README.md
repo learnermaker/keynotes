@@ -16,6 +16,12 @@ Interactive keynote presentations built with React, Vite, and Three.js.
 |---|---|---|---|
 | [do-robots-need-to-think-like-humans](keynotes/do-robots-need-to-think-like-humans/) | Do Robots Need to Think Like Humans to Work in Our World? | 20:00 + appendix | ✅ Ready for IEEE RAS Kerala (Dec 2026) |
 
+
+
+## Making a new keynote
+
+Use the agent-neutral skills in [skills/](skills/README.md). Read the working agreement first, then run the architect skill for research and narrative, and the builder skill for the deck.
+
 ## Features
 
 - **Presenter view** with speaker notes, timing, and slide overview
