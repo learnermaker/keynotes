@@ -160,7 +160,12 @@ Grep the slides and notes for absolute answers ("No.", "don't need", "will"). Ch
 
 ### Phase 11: ship
 
-- **Deploy.** GitHub Pages runs `.github/workflows/deploy-pages.yml`, triggered by paths under the keynote's `presentation/`. Add a workflow path, or a matrix, for each new keynote. Vercel uses `presentation/vercel.json`. Vite `base` is `/keynotes/` on GitHub Actions and `./` otherwise.
+- **Deploy.**
+  - GitHub Pages runs `.github/workflows/deploy-pages.yml` on pushes under the keynote's `presentation/`: Node 22, `npm ci`, `npm test`, `npm run build`, then the Pages upload and deploy. A failing test blocks the deploy.
+  - Vercel uses `presentation/vercel.json`: install and build only, with no tests.
+  - Vite `base` is `/keynotes/` when `GITHUB_ACTIONS` is set and `./` otherwise.
+  - **A second keynote is not just another workflow path.** Each Pages deploy replaces the whole site, and `base` is hard-coded. Give each talk a per-slug base (`/keynotes/<slug>/`) and have one job build every talk and assemble them into a single Pages artifact.
+- **Before presenting.** The clock, slide position and black screen persist in localStorage across days. Reset them in the presenter view.
 - **Custom domain.** One subdomain for all talks, for example `talks.<domain>/<slug>`. Set Vite `base` to match. Remember that anyone with the link can open `?view=presenter`.
 - **Before the event** (keep this list in the fit review):
   - set clip in and out points;
@@ -181,7 +186,8 @@ The stack is Vite, React and TypeScript (`tsc -b`), with Vitest for tests, `vite
 | Slide kit | `components/SlideKit.tsx` | `SlideFrame` (title, `note` footer, `credits`, `bare`), `Reveal at`, `Show at`, `useStep`. Plain short fades only. |
 | Deck definition | `deck/slides.ts`, `deck/types.ts` | `SlideDef`: title (a claim, sentence case), section, steps, Component, sources, notes {script, audience, evidence, avoid}, `cues`, `checkpoint`. Main ids are `1..n`, appendix ids `a0..`. |
 | Timing | `deck/timing.ts`, `timing.test.ts` | `MAIN_DURATIONS_SEC` must sum to the slot; the test enforces it. The appendix is outside the clock. |
-| State sync | `deck/store.ts` | localStorage plus BroadcastChannel keep the audience, presenter and print windows in step. |
+| State sync | `deck/store.ts` | localStorage plus BroadcastChannel keep the audience and presenter windows in step. The print view has no store. |
+| Touch and overlays | `views/AudienceView.tsx`, `views/Overlays.tsx` | Swipe or tap the sides to navigate. Vertical scroll, pinch and taps on buttons, links, canvas, video, viewer and overlays don't navigate. With the overview, help or sources panel open, navigation keys (clicker included) don't move the deck. Never wrap a slide thumbnail in a button or link, because slides contain their own: the overview puts an inert thumbnail under an overlay button (`.ov-hit`). |
 | Views | `views/` | Audience, `?view=presenter`, `?view=print`, overlays (help, sources, overview). |
 | Viewer | `components/Viewer.tsx`, `data/media.ts` | `kind: 'page' \| 'video'`. Cues are `"index:step"`. `VIDEO_BUDGET` is shown in the presenter view. |
 | Photos | `scripts/prepare-photos.mjs`, `data/photos.ts` | Each entry is `[source, width, crop?, 'theme'?]`, run with `npm run photos`. The credit shows in the slide footer. |
@@ -193,14 +199,20 @@ To start a new keynote:
 1. Copy `presentation/` to the new keynote folder. Leave out `node_modules`, `dist*` and `src/assets/photos`.
 2. Empty `src/slides/*`, `src/data/*` and `deck/slides.ts`, and write new durations.
 3. Keep the kit, the views, the store, the viewer and the scripts.
-4. Update `package.json` `name`, `index.html` `<title>`, the workflow paths and the root `README.md` table.
+4. Update everything that names the first talk:
+   - `package.json` `name`, and `index.html` `<title>` and description;
+   - `STORAGE_KEY` and `CHANNEL` in `deck/store.ts`, or two decks on one origin share state;
+   - the speaker's footer and LinkedIn link in `components/SlideKit.tsx`;
+   - in `views/Overlays.tsx`: the sources snapshot date, the "Keynote · 20:00" group label and the "/ 20:00" in the rehearsal display;
+   - the title in `views/PrintView.tsx`;
+   - the deploy workflow (see Phase 11) and the root `README.md` table.
 
 ---
 
 ## 5. Gotchas met the first time
 
 - **Windows line endings.** Files may be CRLF. In node edit scripts, normalise with `.replace(/\r\n/g, '\n')` before matching.
-- **Dev server.** Only one Vite dev server can run (it holds a lock). Reuse the running one on `localhost:5173` (in Claude: `preview_start {url}`).
+- **Dev server.** Only one Vite dev server can run (it holds a lock). Reuse the running one (in Claude: `preview_start {url}`). Check its port first: the local `.claude/launch.json` may set one other than 5173.
 - **Absolute positioning.** `.slide-body` is the containing block, so corner notes are positioned relative to it, not the slide.
 - **Checkpoint cards** cover the slide body. Print needs an extra page for them (`checkpoint: true`).
 - **Durations are locked by tests.** Adding builds or cards doesn't change them; take the time from elsewhere in rehearsal.
