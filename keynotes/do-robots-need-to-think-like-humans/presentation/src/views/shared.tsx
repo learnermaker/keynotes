@@ -83,6 +83,8 @@ export interface KeyHandlers {
 const isInteractive = (el: EventTarget | null) =>
   el instanceof HTMLElement && (el.closest('button, a, input, textarea, select, [role="button"], [contenteditable="true"]') !== null);
 
+const NAV_KEYS = ['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter', 'ArrowLeft', 'ArrowUp', 'PageUp'];
+
 /**
  * Presentation keys. Works with standard presentation clickers (PageUp/PageDown, arrows, B / period).
  * Type a slide number (or "a2") then Enter to jump.
@@ -106,8 +108,10 @@ export function useDeckKeys(store: DeckStore, h: KeyHandlers) {
           d({ type: 'closeViewer' });
           return;
         }
-        if (!['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter', 'ArrowLeft', 'ArrowUp', 'PageUp'].includes(k)) return;
+        if (!NAV_KEYS.includes(k)) return;
       }
+      // Under an open overlay the deck stays put; the keys scroll or press the panel instead.
+      else if (document.querySelector('.overlay') && [...NAV_KEYS, 'Backspace', 'Home', 'End'].includes(k)) return;
       // V opens the current slide's first clip.
       if (k.toLowerCase() === 'v') {
         const clip = mediaFor(SLIDES[store.get().index].id)[0];
