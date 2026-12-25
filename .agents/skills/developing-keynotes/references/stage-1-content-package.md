@@ -210,8 +210,9 @@ Distinguish between:
 - What the audience would find valuable.
 - What the speaker can credibly contribute.
 
-If important information is missing, ask only for the most consequential
-missing detail.
+If important information is missing, ask about it in one grill round of at
+most four questions (see the working agreement in ../SKILL.md), covering only
+the details that change the result. Assume the rest and state the assumptions.
 
 ### Phase 0 output
 

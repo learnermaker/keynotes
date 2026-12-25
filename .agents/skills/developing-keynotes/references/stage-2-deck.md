@@ -95,6 +95,7 @@ Rigorously audit the deck against [design-and-review.md](design-and-review.md). 
 - Replace drawn stand-ins with real, licensed photos where they carry meaning.
 - Prepare photos through `scripts/prepare-photos.mjs` (crop, resize, optional palette recolour), register them in `src/data/photos.ts` with `credit`, and add rows to `CAPTIONS_AND_ATTRIBUTION.md`.
 - Point clips at the publisher's own video file where possible: no page to scroll, muted autoplay. YouTube goes through the privacy-enhanced embed.
+- "Offline" means the single-file build: a streamed clip can't be in it. Offline, every clip slot falls back to its still or drawn stand-in, and the slide must still make its point. A truly offline clip needs written permission and a local file.
 
 ### Phase 5: fit review
 

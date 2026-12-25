@@ -22,6 +22,7 @@ Pick the stage like this:
 - **Stage 1** when the repo has no `keynotes/<slug>/narrative/SLIDE_STORYBOARD.md` yet, or the speaker is still choosing the topic, the thesis or the title.
 - **Stage 2** when the storyboard is frozen.
 - **Back to stage 1** when a stage 2 change alters the thesis or the title. Re-check the hook, every act's answer and the ending.
+- **A light talk** (a lightning talk, under about 10 minutes, or no research needed): use the same rules, but compress stage 1 to a one-page brief (audience, thesis, slide list with timings) and skip the asset agent, the 3D work and the appendix. Ask the speaker before scaling up.
 
 Templates for handing work to other agents or tools:
 
@@ -45,7 +46,7 @@ These are the speaker's standing preferences. If the speaker says something diff
 When something is the speaker's decision:
 
 1. Think it through first, and read the keynote's `presentation/review/USER_FEEDBACK.md`.
-2. Ask **every** open question in **one or two rounds**, never one at a time over many turns.
+2. Ask **every** open question in **one or two rounds**, never one at a time over many turns. A round has at most four questions. Ask only the ones whose answer changes the result, and for the rest pick a sensible default and say which one you picked.
 3. Give each question 2–4 options. Put your recommendation first, marked **(Recommended)**, and give each option's trade-off in one line.
 4. For wording choices, show the exact text.
 5. Leave room for optional comments.
@@ -65,6 +66,7 @@ How to ask, by tool:
 ### Record everything
 
 - Log every decision in `presentation/review/USER_FEEDBACK.md` under a dated heading: the speaker's point, the options, the choice, and what was applied. Logged decisions stand.
+- Before acting on any request, check it against the log. If it would undo a logged decision (a line, a theme, a media rule), say so, quote the decision, and ask before changing anything. A vague request such as "make it more modern" counts.
 - Reviews and prompts for other tools go in `presentation/review/` as files, never only in chat.
 
 ### Integrity
