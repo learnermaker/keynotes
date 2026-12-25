@@ -28,6 +28,12 @@
   animation: hint-out 6s forwards;
   pointer-events: none;
 }
+/* The swipe hint is for phones; never show it on the projector. */
+@media (hover: hover) and (pointer: fine) {
+  .hint {
+    display: none;
+  }
+}
 @keyframes hint-out {
   0%,
   80% {
@@ -214,11 +220,19 @@ kbd {
   gap: 14px;
 }
 .ov-item {
+  position: relative;
   background: none;
   border: 2px solid transparent;
   border-radius: 10px;
   padding: 4px;
   text-align: left;
+}
+.ov-hit {
+  position: absolute;
+  inset: 0;
+  background: none;
+  border: 0;
+  border-radius: 8px;
   cursor: pointer;
 }
 .ov-item:hover,

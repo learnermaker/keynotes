@@ -299,7 +299,7 @@ const MAIN: MainDef[] = [
       script: [
         '“A world model may help choose what to do next. But a motor controller cannot wait for a cloud round trip or a slow generative model before responding to a sudden load, collision or slip. Real robots need layered computation.”',
         'High-level compute: understanding, prediction, planning. Real-time control: current/torque, position/velocity, force feedback. Independent safety: e-stop, limits, watchdogs, interlocks and safe states that do not depend on a generative model.',
-        'Optional: press “Simulate model stall” — the planner stops, the real-time loop and the safety layer carry on.',
+        'Optional: press “Stall the model” — the planner stops, the real-time loop and the safety layer carry on.',
         'Cup note: “Remember the empty cup? Your arm shot up and you corrected it in a fraction of a second. That correction is this fast loop. Your planning brain caught up later.”',
       ],
       transition: '“Physical intelligence emerges only when prediction, mechanics, sensing and control work as one system.”',

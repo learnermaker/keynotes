@@ -16,7 +16,7 @@ export function AudienceView({ store }: { store: DeckStore }) {
   const [hint, setHint] = useState(true);
   const now = useNow(hud ? 250 : 5000);
   const slide = SLIDES[s.index];
-  const touchStartX = useRef<number | null>(null);
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
 
   const toggle = (o: Overlay) => setOverlay((cur) => (cur === o ? 'none' : o));
   useDeckKeys(store, {
@@ -34,23 +34,25 @@ export function AudienceView({ store }: { store: DeckStore }) {
   // Touch/swipe navigation for mobile
   useEffect(() => {
     const handleTouchStart = (e: TouchEvent) => {
-      touchStartX.current = e.touches[0].clientX;
+      // A second finger means pinch-zoom, not navigation.
+      touchStart.current = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
     };
 
     const handleTouchEnd = (e: TouchEvent) => {
-      if (touchStartX.current === null) return;
+      const start = touchStart.current;
+      touchStart.current = null;
+      if (!start) return;
       if (s.viewer || overlay !== 'none') return;
       
       // Check if touch target is interactive
       const target = e.target as HTMLElement;
-      if (target.closest('button, a, input, textarea, select, [role="button"], canvas, video, .slide-btn, .viewer, .overlay')) {
-        touchStartX.current = null;
-        return;
-      }
+      if (target.closest('button, a, input, textarea, select, [role="button"], canvas, video, .slide-btn, .viewer, .overlay')) return;
 
       const endX = e.changedTouches[0].clientX;
-      const diff = endX - touchStartX.current;
+      const diff = endX - start.x;
       const threshold = 50; // minimum swipe distance
+      const dy = Math.abs(e.changedTouches[0].clientY - start.y);
+      if (dy > threshold && dy > Math.abs(diff)) return; // vertical scroll, not a tap
       
       if (Math.abs(diff) > threshold) {
         // Swipe detected
@@ -71,8 +73,6 @@ export function AudienceView({ store }: { store: DeckStore }) {
           store.dispatch({ type: 'prev' });
         }
       }
-      
-      touchStartX.current = null;
     };
 
     document.addEventListener('touchstart', handleTouchStart, { passive: true });

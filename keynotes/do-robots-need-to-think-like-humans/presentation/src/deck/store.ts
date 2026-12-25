@@ -1,7 +1,7 @@
 /**
  * Deck state shared between the audience window and the presenter window.
  *
- * - The reducer is pure (see store.test.ts).
+ * - The reducer is pure (see timing.test.ts).
  * - Clocks are timestamp-based, so two windows never drift apart.
  * - Every change is persisted to localStorage (a reload keeps the timer) and
  *   broadcast over BroadcastChannel; the newest revision wins.

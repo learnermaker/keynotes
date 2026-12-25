@@ -93,8 +93,9 @@ export function OverviewOverlay({ current, onPick, onClose }: { current: number;
             {SLIDES.slice(g.from, g.to).map((s, j) => {
               const i = g.from + j;
               return (
-                <button key={s.id} className={`ov-item ${i === current ? 'is-current' : ''}`} onClick={() => onPick(i)} aria-label={`Go to ${s.label}: ${s.title}`}>
-                  <div className="ov-thumb">
+                // Slides contain links and buttons, so the click target sits over the thumbnail instead of wrapping it.
+                <div key={s.id} className={`ov-item ${i === current ? 'is-current' : ''}`}>
+                  <div className="ov-thumb" inert>
                     <Stage>
                       <SlideView index={i} step={s.steps} isStatic />
                     </Stage>
@@ -103,7 +104,8 @@ export function OverviewOverlay({ current, onPick, onClose }: { current: number;
                     <b>{s.label}</b> {s.title}
                     {s.durationSec && <span className="ov-dur">{fmt(s.durationSec)}</span>}
                   </div>
-                </button>
+                  <button className="ov-hit" onClick={() => onPick(i)} aria-label={`Go to ${s.label}: ${s.title}`} />
+                </div>
               );
             })}
           </div>
