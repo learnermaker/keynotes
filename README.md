@@ -38,4 +38,4 @@ Each keynote project keeps research, narrative, media assets, and presentation m
 
 ## Author
 
-**Jim Seelan** — [@jimseelan](https://github.com/learnermaker)
+**Jim Seelan** — [@learnermaker](https://github.com/learnermaker)
